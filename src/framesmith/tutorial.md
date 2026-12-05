@@ -40,8 +40,6 @@ The project's name matters: it becomes the addon's folder (`HelloTest`), its sla
 2. Name it `infoLabel`.
 3. In **Live text**, type: `{player.name} in {zone}, {gold} gold`
 
-![The info label picked, with its Properties](/assets/framesmith/tutorial/livetext.jpg)
-
 Live text keeps itself up to date while you play. (It's further down in Properties, under **Look**.) The words in `{}` are [text tokens](tokens.html); the **{}** button lists all of them.
 
 ### 4. Add the counter
@@ -71,7 +69,7 @@ If something isn't under `helloWindow`, drag it onto the window again (or pick i
 
 It should look about like this: the Toolbox on the left, Elements under it, your window in the middle, Properties on the right.
 
-![HelloTest in the designer](/assets/framesmith/tutorial/design.jpg)
+![The designer (here with the Showcase sample)](/assets/framesmith/1-design.png)
 
 ---
 
@@ -107,7 +105,7 @@ The line at the bottom of the Logic window tells you if any box isn't connected 
 
 All three chains together:
 
-![The three chains in the Logic window](/assets/framesmith/tutorial/logic.jpg)
+![The Logic window (here with the Showcase sample's chains)](/assets/framesmith/2-logic.png)
 
 ---
 
@@ -119,7 +117,7 @@ Press **Test** on the menu bar.
 - The info line shows your real name, zone and gold.
 - Tick **Greet me on login**.
 
-![Test mode: three clicks counted](/assets/framesmith/tutorial/test.jpg)
+![Test mode (here with the Showcase sample)](/assets/framesmith/3-test.png)
 
 Press **Escape** to go back to designing. If something didn't work, open Logic and check the cables and the picked elements.
 
