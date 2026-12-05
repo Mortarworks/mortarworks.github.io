@@ -21,6 +21,24 @@ const SRC = path.join(__dirname, "src");
 const OUT = path.join(__dirname, "docs");
 const PORT = 8795;
 
+// Visitor stats: GoatCounter (no cookies, dashboard with a login at https://<code>.goatcounter.com).
+// Empty = off. Counts page views, plus clicks on links and buttons as events ("click: <where>").
+const GOATCOUNTER = "";
+
+function statsScript() {
+  if (!GOATCOUNTER) return "";
+  return `<script data-goatcounter="https://${GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a, button");
+  if (!a || !window.goatcounter || !window.goatcounter.count) return;
+  var href = a.getAttribute("href") || "";
+  var where = href ? (href.charAt(0) === "#" ? location.pathname + href : href) : (a.getAttribute("aria-label") || a.textContent.trim()).slice(0, 60);
+  window.goatcounter.count({ path: "click: " + where, title: (a.textContent || "").trim().slice(0, 80) + " (on " + location.pathname + ")", event: true });
+});
+</script>`;
+}
+
 marked.use({ gfm: true });
 
 // headings get ids so pages can link to #parts
@@ -95,6 +113,7 @@ function layout(page, nav) {
 <meta name="description" content="${esc(page.meta.description || "WoW Forever addons and tools by Natop (generalwrex).")}">
 <link rel="icon" href="${sec ? sec.icon : "/assets/mortarworks-64.png"}">
 <link rel="stylesheet" href="/assets/style.css">
+${statsScript()}
 </head>
 <body${sec ? ' class="has-side"' : ""}>
 <header class="top">
