@@ -56,6 +56,30 @@ description: WoW Forever addons and tools by Natop (generalwrex): Framesmith, th
   </a>
 </div>
 
+## WoWSims
+
+Big fan of [WoWSims](https://wowsims.com/): a free, open-source set of DPS and gear simulators that supports every Classic release and now WoW Forever. Go check it out.
+
+<div class="cards">
+  <a class="card" href="https://www.wowsims.com/forever/">
+    <h3><img src="/assets/home/gearsync-128.png" alt=""> WoWSims for Forever</h3>
+    <p>Put in your gear, talents and buffs, see your real DPS, compare items and find your best setup. Every class, right in your browser.</p>
+    <span class="more">wowsims.com/forever &rarr;</span>
+  </a>
+  <a class="card" href="https://www.curseforge.com/wow/addons/wowsimsexporter">
+    <h3><img src="/assets/home/gearsync-128.png" alt=""> WowSims Exporter</h3>
+    <p>Exports your character from the game in one click, ready to paste into the sim. Gear Sync brings the results back into the game.</p>
+    <span class="more">CurseForge &rarr;</span>
+  </a>
+  <a class="card" href="https://discord.gg/p3DgvmnDCS">
+    <h3><img src="/assets/home/gearsync-128.png" alt=""> WoWSims Discord</h3>
+    <p>Questions about the sims, bug reports and ideas.</p>
+    <span class="more">Join the Discord &rarr;</span>
+  </a>
+</div>
+
+The sims and the exporter are open source: [github.com/wowsims](https://github.com/wowsims/).
+
 ## Found a problem?
 
 Every project has its own issue list on GitHub. Open the project's page and use **Issues** at the top, or the link at the bottom of any guide page.
