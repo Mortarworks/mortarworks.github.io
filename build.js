@@ -1,0 +1,173 @@
+// Mortarworks site by generalwrex. Created 2026-12-05.
+// Read the LICENSE file before using any of this code.
+//
+// Builds the site from src\ into docs\ (GitHub Pages serves docs\ as it is).
+//   node build.js           build once
+//   node build.js --serve   build, serve http://127.0.0.1:8795/ and rebuild when src\ changes
+//
+// A page is src\<section>\<name>.md (or src\index.md) with a small header:
+//   ---
+//   title: Logic
+//   description: one line for search results
+//   ---
+// Sections and their menus are in src\nav.json.
+
+const fs = require("fs");
+const path = require("path");
+const http = require("http");
+const { marked } = require("marked");
+
+const SRC = path.join(__dirname, "src");
+const OUT = path.join(__dirname, "docs");
+const PORT = 8795;
+
+marked.use({ gfm: true });
+
+// headings get ids so pages can link to #parts
+marked.use({
+  renderer: {
+    heading({ tokens, depth }) {
+      const text = this.parser.parseInline(tokens);
+      const id = text.replace(/<[^>]+>/g, "").toLowerCase().replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      return `<h${depth} id="${id}">${text}</h${depth}>\n`;
+    },
+  },
+});
+
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+function readPage(file) {
+  let text = fs.readFileSync(file, "utf8").replace(/^﻿/, "");
+  const meta = {};
+  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
+  if (m) {
+    for (const line of m[1].split(/\r?\n/)) {
+      const kv = line.match(/^(\w+):\s*(.*)$/);
+      if (kv) meta[kv[1]] = kv[2].trim();
+    }
+    text = text.slice(m[0].length);
+  }
+  return { meta, body: marked.parse(text) };
+}
+
+function urlOf(rel) {
+  rel = rel.replace(/\\/g, "/").replace(/\.md$/, ".html");
+  if (rel === "index.html") return "/";
+  if (rel.endsWith("/index.html")) return "/" + rel.slice(0, -"index.html".length);
+  return "/" + rel;
+}
+
+function layout(page, nav) {
+  const sec = page.section && nav[page.section];
+  const title = [page.meta.title, sec && sec.name, "Mortarworks"].filter(Boolean)
+    .filter((t, i, a) => a.indexOf(t) === i).join(" - ");
+  let side = "", pager = "", links = "", crumb = "";
+  if (sec) {
+    crumb = `<span class="crumb">/ <a href="${sec.pages[0].url}">${esc(sec.name)}</a></span>`;
+    links = `<nav class="links">` +
+      (sec.curse ? `<a href="${sec.curse}">CurseForge</a>` : "") +
+      `<a href="${sec.repo}">GitHub</a><a href="${sec.repo}/issues">Issues</a></nav>` +
+      `<button class="menu" aria-label="Pages" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>`;
+    side = `<aside class="side"><div class="side-title"><img src="${sec.icon}" alt=""> ${esc(sec.name)}</div><nav>` +
+      sec.pages.map(p => p.group
+        ? `<div class="side-group">${esc(p.group)}</div>`
+        : `<a href="${p.url}"${p.url === page.url ? ' class="on"' : ""}>${esc(p.title)}</a>`).join("") +
+      `</nav></aside>`;
+    const list = sec.pages.filter(p => p.url);
+    const i = list.findIndex(p => p.url === page.url);
+    if (i >= 0) {
+      const prev = list[i - 1], next = list[i + 1];
+      pager = `<div class="pager">${prev ? `<a href="${prev.url}">&larr; ${esc(prev.title)}</a>` : "<span></span>"}` +
+        `${next ? `<a href="${next.url}">${esc(next.title)} &rarr;</a>` : ""}</div>`;
+    }
+  }
+  const bug = sec ? ` Found a bug or have an idea? <a href="${sec.repo}/issues/new/choose">Open an issue</a>.` : "";
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(page.meta.description || "WoW Forever addons and tools by Natop (generalwrex).")}">
+<link rel="icon" href="${sec ? sec.icon : "/assets/mortarworks-64.png"}">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body${sec ? ' class="has-side"' : ""}>
+<header class="top">
+<a class="brand" href="/"><img src="/assets/mortarworks-64.png" alt=""> Mortarworks</a>${crumb}
+<span class="grow"></span>${links}
+</header>
+<div class="wrap">${side}
+<main class="content">
+${page.body}${pager}
+<footer>Made by Natop (generalwrex) for WoW Forever.${bug}</footer>
+</main>
+</div>
+</body>
+</html>
+`;
+}
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, out); else out.push(p);
+  }
+  return out;
+}
+
+function build() {
+  const nav = JSON.parse(fs.readFileSync(path.join(SRC, "nav.json"), "utf8"));
+  fs.rmSync(OUT, { recursive: true, force: true });
+  fs.mkdirSync(OUT, { recursive: true });
+  let pages = 0, files = 0;
+  const known = new Set();
+  for (const file of walk(SRC)) {
+    const rel = path.relative(SRC, file);
+    if (rel === "nav.json") continue;
+    const dest = path.join(OUT, rel.replace(/\.md$/, ".html"));
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    if (file.endsWith(".md")) {
+      const { meta, body } = readPage(file);
+      const first = rel.replace(/\\/g, "/").split("/");
+      const page = { meta, body, url: urlOf(rel), section: first.length > 1 ? first[0] : null };
+      known.add(page.url);
+      fs.writeFileSync(dest, layout(page, nav));
+      pages++;
+    } else {
+      fs.copyFileSync(file, dest);
+      known.add("/" + rel.replace(/\\/g, "/"));
+      files++;
+    }
+  }
+  fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
+  // every local link and picture must exist
+  const bad = [];
+  for (const file of walk(OUT).filter(f => f.endsWith(".html"))) {
+    const html = fs.readFileSync(file, "utf8");
+    for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+      const u = m[1];
+      if (!known.has(u) && !known.has(u.replace(/\/$/, "/index.html").replace(/^\/$/, "/")))
+        bad.push(path.relative(OUT, file) + " -> " + u);
+    }
+  }
+  console.log(`built ${pages} pages, ${files} files` + (bad.length ? `\nBROKEN LINKS:\n  ${bad.join("\n  ")}` : ", links ok"));
+  return bad.length;
+}
+
+function serve() {
+  const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".png": "image/png", ".js": "text/javascript", ".svg": "image/svg+xml", ".ico": "image/x-icon" };
+  http.createServer((req, res) => {
+    let u = decodeURIComponent(req.url.split("?")[0]);
+    if (u.endsWith("/")) u += "index.html";
+    const file = path.join(OUT, u);
+    if (!file.startsWith(OUT) || !fs.existsSync(file)) { res.writeHead(404); return res.end("not found"); }
+    res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store" });
+    fs.createReadStream(file).pipe(res);
+  }).listen(PORT, "127.0.0.1", () => console.log(`serving http://127.0.0.1:${PORT}/`));
+  let t;
+  fs.watch(SRC, { recursive: true }, () => { clearTimeout(t); t = setTimeout(() => { try { build(); } catch (e) { console.error(e.message); } }, 150); });
+}
+
+const broken = build();
+if (process.argv.includes("--serve")) serve(); else process.exitCode = broken ? 1 : 0;

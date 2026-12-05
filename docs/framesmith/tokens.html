@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text tokens - Framesmith - Mortarworks</title>
+<meta name="description" content="Every {token} you can use in Framesmith's live text and logic boxes.">
+<link rel="icon" href="/assets/framesmith-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="has-side">
+<header class="top">
+<a class="brand" href="/"><img src="/assets/mortarworks-64.png" alt=""> Mortarworks</a><span class="crumb">/ <a href="/framesmith/">Framesmith</a></span>
+<span class="grow"></span><nav class="links"><a href="https://www.curseforge.com/wow/addons/framesmith">CurseForge</a><a href="https://github.com/Mortarworks/Framesmith">GitHub</a><a href="https://github.com/Mortarworks/Framesmith/issues">Issues</a></nav><button class="menu" aria-label="Pages" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+</header>
+<div class="wrap"><aside class="side"><div class="side-title"><img src="/assets/framesmith-64.png" alt=""> Framesmith</div><nav><a href="/framesmith/">Overview</a><a href="/framesmith/getting-started.html">Getting started</a><div class="side-group">Using it</div><a href="/framesmith/designing.html">Designing</a><a href="/framesmith/logic.html">Logic</a><a href="/framesmith/tokens.html" class="on">Text tokens</a><a href="/framesmith/testing.html">Testing</a><a href="/framesmith/exporting.html">Exporting</a><div class="side-group">More</div><a href="/framesmith/companion.html">Companion app</a><a href="/framesmith/coders.html">For coders</a><a href="/framesmith/commands.html">Commands</a><a href="/framesmith/help.html">Help &amp; FAQ</a></nav></aside>
+<main class="content">
+<h1 id="text-tokens">Text tokens</h1>
+<p>Tokens are words in curly brackets that the game fills in. They work in <strong>live text</strong> on labels, buttons and bars, and in Logic boxes like <strong>Set Text</strong>, <strong>Print</strong> and <strong>Send Chat</strong>.</p>
+<blockquote>
+<p>A label that says <code>Hi {player.name}, you have {gold}</code> shows your real name and gold.</p>
+</blockquote>
+<p>In game, the <strong>{}</strong> button (in Properties and in the Logic window) lists them all and puts one in for you. <code>/fsm tokens</code> prints the list in chat.</p>
+<h2 id="you">You</h2>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{player.name}</code></td>
+<td>your name, first name and surname</td>
+</tr>
+<tr>
+<td><code>{player.level}</code></td>
+<td>your level</td>
+</tr>
+<tr>
+<td><code>{player.health}</code></td>
+<td>your health</td>
+</tr>
+<tr>
+<td><code>{player.healthmax}</code></td>
+<td>your most health</td>
+</tr>
+<tr>
+<td><code>{player.power}</code></td>
+<td>your mana, rage or energy</td>
+</tr>
+<tr>
+<td><code>{player.powermax}</code></td>
+<td>your most mana, rage or energy</td>
+</tr>
+<tr>
+<td><code>{player.class}</code></td>
+<td>your class</td>
+</tr>
+<tr>
+<td><code>{player.race}</code></td>
+<td>your race</td>
+</tr>
+</tbody></table>
+<h2 id="target">Target</h2>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{target.name}</code></td>
+<td>your target&#39;s name</td>
+</tr>
+<tr>
+<td><code>{target.level}</code></td>
+<td>your target&#39;s level</td>
+</tr>
+<tr>
+<td><code>{target.health}</code></td>
+<td>your target&#39;s health</td>
+</tr>
+</tbody></table>
+<h2 id="where-and-when">Where and when</h2>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{zone}</code></td>
+<td>the zone you&#39;re in</td>
+</tr>
+<tr>
+<td><code>{subzone}</code></td>
+<td>the spot in the zone</td>
+</tr>
+<tr>
+<td><code>{realm}</code></td>
+<td>your realm</td>
+</tr>
+<tr>
+<td><code>{time}</code></td>
+<td>the time (hh:mm)</td>
+</tr>
+<tr>
+<td><code>{date}</code></td>
+<td>today&#39;s date</td>
+</tr>
+<tr>
+<td><code>{fps}</code></td>
+<td>frames per second</td>
+</tr>
+</tbody></table>
+<h2 id="bags-money-mail">Bags, money, mail</h2>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{gold}</code></td>
+<td>your gold (whole gold only)</td>
+</tr>
+<tr>
+<td><code>{money}</code></td>
+<td>your money as gold, silver, copper</td>
+</tr>
+<tr>
+<td><code>{bags.free}</code></td>
+<td>free bag slots</td>
+</tr>
+<tr>
+<td><code>{bags.slots}</code></td>
+<td>all bag slots</td>
+</tr>
+<tr>
+<td><code>{mail.count}</code></td>
+<td>letters in your mailbox</td>
+</tr>
+<tr>
+<td><code>{mail.new}</code></td>
+<td>new mail? yes or no</td>
+</tr>
+</tbody></table>
+<h2 id="from-the-chain">From the chain</h2>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{value}</code></td>
+<td>what started this chain: the typed text, the slider&#39;s number...</td>
+</tr>
+<tr>
+<td><code>{args}</code></td>
+<td>everything that came with it</td>
+</tr>
+<tr>
+<td><code>{arg1}</code>, <code>{arg2}</code>...</td>
+<td>a game event&#39;s values, one by one</td>
+</tr>
+</tbody></table>
+<h2 id="your-data">Your data</h2>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{var.NAME}</code></td>
+<td>a variable (change NAME to its name)</td>
+</tr>
+<tr>
+<td><code>{saved.NAME}</code></td>
+<td>a saved value (change NAME to its name)</td>
+</tr>
+<tr>
+<td><code>{elementName}</code></td>
+<td>another element&#39;s value, by its name</td>
+</tr>
+</tbody></table>
+<h2 id="items">Items</h2>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{count.ITEMID}</code></td>
+<td>how many you carry (change ITEMID to the item&#39;s ID)</td>
+</tr>
+<tr>
+<td><code>{total.ITEMID}</code></td>
+<td>how many you have, bank included</td>
+</tr>
+</tbody></table>
+<h2 id="health-and-power-are-secret">Health and power are &quot;secret&quot;</h2>
+<p>On WoW Forever, health and power values are <strong>secret</strong>: addons may show them, but can&#39;t do math on them or glue them into other text the usual way. Framesmith handles that for you. Text and bars show them the way the game allows. If you see a <code>?</code> where a number should be, that spot can&#39;t show a secret value. See <a href="coders.html#secret-values">For coders</a> for what that means in Lua.</p>
+<div class="pager"><a href="/framesmith/logic.html">&larr; Logic</a><a href="/framesmith/testing.html">Testing &rarr;</a></div>
+<footer>Made by Natop (generalwrex) for WoW Forever. Found a bug or have an idea? <a href="https://github.com/Mortarworks/Framesmith/issues/new/choose">Open an issue</a>.</footer>
+</main>
+</div>
+</body>
+</html>

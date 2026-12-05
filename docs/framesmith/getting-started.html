@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started - Framesmith - Mortarworks</title>
+<meta name="description" content="Install Framesmith and make your first addon in a few minutes.">
+<link rel="icon" href="/assets/framesmith-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="has-side">
+<header class="top">
+<a class="brand" href="/"><img src="/assets/mortarworks-64.png" alt=""> Mortarworks</a><span class="crumb">/ <a href="/framesmith/">Framesmith</a></span>
+<span class="grow"></span><nav class="links"><a href="https://www.curseforge.com/wow/addons/framesmith">CurseForge</a><a href="https://github.com/Mortarworks/Framesmith">GitHub</a><a href="https://github.com/Mortarworks/Framesmith/issues">Issues</a></nav><button class="menu" aria-label="Pages" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+</header>
+<div class="wrap"><aside class="side"><div class="side-title"><img src="/assets/framesmith-64.png" alt=""> Framesmith</div><nav><a href="/framesmith/">Overview</a><a href="/framesmith/getting-started.html" class="on">Getting started</a><div class="side-group">Using it</div><a href="/framesmith/designing.html">Designing</a><a href="/framesmith/logic.html">Logic</a><a href="/framesmith/tokens.html">Text tokens</a><a href="/framesmith/testing.html">Testing</a><a href="/framesmith/exporting.html">Exporting</a><div class="side-group">More</div><a href="/framesmith/companion.html">Companion app</a><a href="/framesmith/coders.html">For coders</a><a href="/framesmith/commands.html">Commands</a><a href="/framesmith/help.html">Help &amp; FAQ</a></nav></aside>
+<main class="content">
+<h1 id="getting-started">Getting started</h1>
+<h2 id="install">Install</h2>
+<p>Get Framesmith from <a href="https://www.curseforge.com/wow/addons/framesmith">CurseForge</a>, with the CurseForge app or by unzipping it into <code>World of Warcraft\_forever_\Interface\AddOns</code>. Start the game.</p>
+<h2 id="first-time">First time</h2>
+<p>Type <code>/fsm</code>. A short setup asks two things:</p>
+<ul>
+<li><strong>Simple or Advanced.</strong> Simple keeps the windows clean. Advanced shows every option. You can switch any time in <strong>Tools &gt; Settings</strong>.</li>
+<li><strong>Classic or Modern look.</strong></li>
+</ul>
+<p>Then there&#39;s a short tour. You can see it again with <code>/fsm tour</code>.</p>
+<h2 id="the-screen">The screen</h2>
+<p>While you design, Framesmith puts a few windows around your screen:</p>
+<table>
+<thead>
+<tr>
+<th>Window</th>
+<th>What it&#39;s for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Menu bar</strong> (top)</td>
+<td>File, Edit, View, Tools, Help, plus Undo / Redo, Test, Reload and Done</td>
+</tr>
+<tr>
+<td><strong>Toolbox</strong> (left)</td>
+<td>Every element you can add. Drag one onto the screen.</td>
+</tr>
+<tr>
+<td><strong>Elements</strong></td>
+<td>Everything in your design, as a tree. Pick, reorder, nest.</td>
+</tr>
+<tr>
+<td><strong>Properties</strong> (right)</td>
+<td>Change the picked element: text, size, colors, pictures, what it does...</td>
+</tr>
+<tr>
+<td><strong>History</strong></td>
+<td>Every change by name. Click one to go back to it.</td>
+</tr>
+<tr>
+<td><strong>Status bar</strong></td>
+<td>What&#39;s picked, its size and spot, and a few stats</td>
+</tr>
+</tbody></table>
+<p>Every one of them can be dragged. <strong>View &gt; Reset windows</strong> puts them all back.</p>
+<h2 id="your-first-addon-a-greeting-window">Your first addon: a greeting window</h2>
+<ol>
+<li>Type <code>/fsm</code>. You start with a frame called <code>mainFrame</code>.</li>
+<li>From the <strong>Toolbox</strong>, drag a <strong>Window</strong> onto the screen. In <strong>Properties</strong>, set its title to <code>Hello</code>.</li>
+<li>Drag a <strong>Label</strong> into the window, and a <strong>Button</strong> under it. Set the button&#39;s text to <code>Greet me</code>.</li>
+<li>Open <strong>Tools &gt; Logic</strong>. Add an <strong>On Click</strong> box and pick your button. Add a <strong>Set Text</strong> box, pick your label, and type <code>Hi {player.name}!</code>. Drag a cable from On Click to Set Text.</li>
+<li>Press <strong>Test</strong> and click your button. The label says hi to you, using your real name. Press <strong>Escape</strong> to go back to designing.</li>
+<li><strong>File &gt; Export</strong>, then the <strong>Addon</strong> tabs. Follow <a href="exporting.html">Exporting</a> to turn it into a real addon.</li>
+</ol>
+<p>That&#39;s the whole idea. Everything else is more elements, more boxes, and more ways to get it out.</p>
+<h2 id="samples">Samples</h2>
+<p><strong>File &gt; Samples</strong> (or <code>/fsm sample</code>) opens ready-made projects with their logic wired up. Open one, press Test, then look at how it&#39;s built.</p>
+<table>
+<thead>
+<tr>
+<th>Sample</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Showcase</td>
+<td>Every element and every box in one tabbed window</td>
+</tr>
+<tr>
+<td>LootMe</td>
+<td>A big &quot;loot the boss&quot; banner when a boss or rare you fought dies</td>
+</tr>
+<tr>
+<td>Live player info</td>
+<td>Text that keeps itself up to date</td>
+</tr>
+<tr>
+<td>Remembers its settings</td>
+<td>Saving checkboxes and sliders between sessions</td>
+</tr>
+<tr>
+<td>Settings with a slash command</td>
+<td>A settings window you open with your own <code>/command</code></td>
+</tr>
+<tr>
+<td>Level-up announcer</td>
+<td>Reacting to a game event, optionally telling your guild</td>
+</tr>
+<tr>
+<td>Combat alert</td>
+<td>Showing something when combat starts</td>
+</tr>
+<tr>
+<td>Gold tracker</td>
+<td>How much gold you made since you logged in</td>
+</tr>
+<tr>
+<td>Mail notifier, Bank helper, Junk seller, AH shopping list</td>
+<td>Bags, bank, vendor and Auction House boxes</td>
+</tr>
+<tr>
+<td>Click counter, Slider readout, Greeter, Show more / less, Countdown</td>
+<td>Small ones, good for learning one idea at a time</td>
+</tr>
+</tbody></table>
+<div class="pager"><a href="/framesmith/">&larr; Overview</a><a href="/framesmith/designing.html">Designing &rarr;</a></div>
+<footer>Made by Natop (generalwrex) for WoW Forever. Found a bug or have an idea? <a href="https://github.com/Mortarworks/Framesmith/issues/new/choose">Open an issue</a>.</footer>
+</main>
+</div>
+</body>
+</html>

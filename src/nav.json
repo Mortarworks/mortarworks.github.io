@@ -1,0 +1,23 @@
+{
+  "framesmith": {
+    "name": "Framesmith",
+    "icon": "/assets/framesmith-64.png",
+    "repo": "https://github.com/Mortarworks/Framesmith",
+    "curse": "https://www.curseforge.com/wow/addons/framesmith",
+    "pages": [
+      { "title": "Overview", "url": "/framesmith/" },
+      { "title": "Getting started", "url": "/framesmith/getting-started.html" },
+      { "group": "Using it" },
+      { "title": "Designing", "url": "/framesmith/designing.html" },
+      { "title": "Logic", "url": "/framesmith/logic.html" },
+      { "title": "Text tokens", "url": "/framesmith/tokens.html" },
+      { "title": "Testing", "url": "/framesmith/testing.html" },
+      { "title": "Exporting", "url": "/framesmith/exporting.html" },
+      { "group": "More" },
+      { "title": "Companion app", "url": "/framesmith/companion.html" },
+      { "title": "For coders", "url": "/framesmith/coders.html" },
+      { "title": "Commands", "url": "/framesmith/commands.html" },
+      { "title": "Help & FAQ", "url": "/framesmith/help.html" }
+    ]
+  }
+}
