@@ -97,6 +97,8 @@ Shortcuts: **Ctrl+B** build (write), **Ctrl+E** open in editor, **Ctrl+P** send 
 
 The same error is only listed once, with a count. Use the filter box to find one addon's errors.
 
+**Send to Discord:** for errors from our own addons (Scrollkeeper, Tradekeeper, Bag Painter, WoWSims Gear Sync, Framesmith), this button sends the error to that addon's #bugs channel on the [Mortarworks Discord](https://discord.gg/FcyJtQF74K). A window shows exactly what goes (the error text and how often it happened) and lets you add what you were doing. Nothing about you or your PC is sent.
+
 ### Mock: test without the game
 
 ![The Mock tab](/assets/framesmith/companion/advanced-mock.png)
