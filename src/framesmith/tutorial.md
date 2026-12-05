@@ -69,7 +69,7 @@ If something isn't under `helloWindow`, drag it onto the window again (or pick i
 
 It should look about like this: the Toolbox on the left, Elements under it, your window in the middle, Properties on the right.
 
-![HelloTest in the designer](/assets/framesmith/tutorial/design.jpg)
+![HelloTest in the designer: Toolbox and Elements on the left, Properties and History on the right](/assets/framesmith/tutorial/design.jpg)
 
 ---
 
