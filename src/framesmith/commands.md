@@ -39,6 +39,7 @@ Everything is also in the menus. `/fsm help` lists these in chat. Key bindings a
 | `/fsm options` | Settings |
 | `/fsm bug` | Copy-paste info for a bug report |
 | `/fsm companion` | The Companion app: is it set up, where to get it |
+| `/fsm guide` | This guide's link, to copy |
 | `/fsm about` | Version and more |
 
 `/framesmith` works the same as `/fsm`.
