@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Framesmith Companion - Framesmith - Mortarworks</title>
-<meta name="description" content="The free Windows app that writes Framesmith exports into your AddOns folder.">
+<meta name="description" content="The free Windows app that writes Framesmith exports into your AddOns folder. Setup, a walkthrough of every tab, and fixes for common problems.">
 <link rel="icon" href="/assets/framesmith-64.png">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
@@ -16,35 +16,145 @@
 <div class="wrap"><aside class="side"><div class="side-title"><img src="/assets/framesmith-64.png" alt=""> Framesmith</div><nav><a href="/framesmith/">Overview</a><a href="/framesmith/getting-started.html">Getting started</a><a href="/framesmith/tutorial.html">Tutorial: a test addon</a><div class="side-group">Using it</div><a href="/framesmith/designing.html">Designing</a><a href="/framesmith/properties.html">Elements &amp; properties</a><a href="/framesmith/logic.html">Logic</a><a href="/framesmith/recipes.html">How do I...</a><a href="/framesmith/tokens.html">Text tokens</a><a href="/framesmith/testing.html">Testing</a><a href="/framesmith/exporting.html">Exporting</a><div class="side-group">More</div><a href="/framesmith/companion.html" class="on">Companion app</a><a href="/framesmith/coders.html">For coders</a><a href="/framesmith/commands.html">Commands</a><a href="/framesmith/help.html">Help &amp; FAQ</a></nav></aside>
 <main class="content">
 <h1 id="framesmith-companion">Framesmith Companion</h1>
-<p>The game can&#39;t save files, so normally you copy your code out of the Export window. <strong>Framesmith Companion</strong> is a free Windows app that skips the copying: it writes your exports straight into your AddOns folder and opens them in your code editor.</p>
+<p>The game can&#39;t save files, so normally you copy your code out of the Export window. <strong>Framesmith Companion</strong> is a free Windows app that skips the copying: it writes your exports straight into your AddOns folder, opens them in your code editor, and sends designs you change outside the game back to Framesmith.</p>
 <p>It&#39;s optional. Framesmith works fully without it.</p>
-<p><strong><a href="https://github.com/Mortarworks/FramesmithCompanion/releases">Download the newest version</a></strong></p>
-<p><a class="pic" href="/assets/framesmith/6-companion.png" target="_blank" rel="noopener"><img src="/assets/framesmith/6-companion.png" alt="Framesmith Companion" loading="lazy"></a></p>
-<h2 id="using-it">Using it</h2>
+<p><strong><a href="https://github.com/Mortarworks/FramesmithCompanion/releases">Download the newest version</a></strong> (<code>Framesmith-Companion.exe</code>, one file, no installer)</p>
+<p><a class="pic" href="/assets/framesmith/companion/simple-exports.png" target="_blank" rel="noopener"><img src="/assets/framesmith/companion/simple-exports.png" alt="The Exports tab" loading="lazy"></a></p>
+<h2 id="set-it-up">Set it up</h2>
 <ol>
-<li>In game: <strong>File &gt; Export</strong>, then <strong>Save for the Windows companion</strong>, then <code>/reload</code>. (The game only writes saved data on a reload or logout.)</li>
-<li>Run Framesmith Companion. It finds the game by itself.</li>
-<li>Click <strong>Write to AddOns</strong>. If files are already there, they get backed up first.</li>
-<li>Restart the game the first time; after that a <code>/reload</code> picks up changes.</li>
+<li>Download <code>Framesmith-Companion.exe</code> and put it anywhere you like (a <code>Tools</code> folder, your desktop). Run it.</li>
+<li>The first start asks two things: <strong>Simple</strong> or <strong>Advanced</strong>, and the <strong>Gold</strong> or <strong>IDE</strong> look. Not sure? Pick Simple. The button at the top right switches any time.</li>
+<li>It looks for WoW Forever by itself. If it finds it, you&#39;re done.</li>
 </ol>
-<p><strong>Write new exports by themselves</strong> writes each new export as soon as it shows up.</p>
-<p>In game, <strong>Help &gt; Framesmith Companion</strong> (or <code>/fsm companion</code>) says whether the Companion is set up. Both sides tell you when the other one needs an update.</p>
-<h2 id="your-code-editor">Your code editor</h2>
-<p>The Companion finds the common editors on your PC: VS Code, Cursor, Windsurf, VSCodium, Zed, Sublime Text, Notepad++ and Notepad. Pick one, or point it at any editor. It can open your addon right after writing it.</p>
-<h2 id="changes-made-outside-the-game">Changes made outside the game</h2>
-<p>The <strong>Watching</strong> tab watches your exported addons&#39; <code>Design.lua</code>. Change one outside the game and a small pop-up asks whether to send it back to Framesmith. After a <code>/reload</code>, Framesmith offers to update the project.</p>
-<h2 id="advanced-mode">Advanced mode</h2>
-<p>Advanced mode adds tools for addon makers:</p>
-<p><a class="pic" href="/assets/framesmith/7-companion-advanced.png" target="_blank" rel="noopener"><img src="/assets/framesmith/7-companion-advanced.png" alt="Companion: Advanced mode" loading="lazy"></a></p>
+<p>If it can&#39;t find the game, or you have more than one install, use the two <strong>Browse</strong> buttons on the Exports tab:</p>
 <ul>
-<li><strong>Mock</strong>: run your addon in a fake game and get a list of problems (Lua errors, calls that don&#39;t exist on Forever).</li>
-<li><strong>Errors</strong>: the errors the game saved, each opened in your editor at the right line.</li>
-<li><strong>Tools</strong>: check your <code>.toc</code> and Lua, git commits, release zips, a new addon from scratch, pictures to <code>.tga</code>.</li>
-<li><strong>Data</strong>: look through your saved data files, and the Companion&#39;s backups with Restore.</li>
+<li><strong>Framesmith&#39;s saved data</strong>: <code>World of Warcraft\_forever_\WTF\Account\&lt;YOUR ACCOUNT&gt;\SavedVariables\Framesmith.lua</code></li>
+<li><strong>AddOns folder</strong>: <code>World of Warcraft\_forever_\Interface\AddOns</code></li>
 </ul>
+<p><strong>About &gt; What it uses</strong> shows everything the Companion needs, found or missing, with a button to get anything that&#39;s missing.</p>
+<h2 id="walkthrough-from-design-to-addon">Walkthrough: from design to addon</h2>
+<p>This takes about two minutes. You need a Framesmith project with something in it (the <a href="/framesmith/tutorial.html">tutorial</a> makes one).</p>
+<h3 id="1-export-in-game">1. Export in game</h3>
+<ol>
+<li>In Framesmith: <strong>Export</strong>.</li>
+<li>On an <strong>Addon</strong> tab it saves the whole addon; on <strong>Lua file</strong> just the code. Click <strong>Save for the Windows companion</strong>.</li>
+<li>Type <code>/reload</code>. The game only writes its saved data on a reload or logout, so the Companion can&#39;t see the export before that.</li>
+</ol>
+<h3 id="2-write-it">2. Write it</h3>
+<p>The export shows up in the Companion&#39;s list, with its folder, project, kind, time and files.</p>
+<ol>
+<li>Click it, then <strong>Write to AddOns</strong>.</li>
+<li>If that addon&#39;s files are already there, the Companion backs them up first (see <a href="#undo-a-write">Undo a write</a>).</li>
+<li><strong>First time for a new addon: restart the game.</strong> WoW only finds new addon folders when it starts. After that, a <code>/reload</code> picks up every change.</li>
+</ol>
+<p>Turn on <strong>Write new exports by themselves</strong> and step 2 happens on its own each time you export. It remembers what it already wrote, so starting the Companion doesn&#39;t rewrite everything.</p>
+<h3 id="3-open-it-in-your-editor">3. Open it in your editor</h3>
+<p>Pick your editor in the list. The Companion finds VS Code, VS Code Insiders, Cursor, Windsurf, VSCodium, Zed, Sublime Text, Notepad++ and Notepad, or use <strong>Other...</strong> for any editor .exe. Then <strong>Open in editor</strong>.</p>
+<p>Tick <strong>Open the addon in my editor after writing it</strong> to skip that click. No editor yet? <strong>Get VS Code (free)</strong> is right there.</p>
+<h3 id="4-change-the-design-outside-the-game-optional">4. Change the design outside the game (optional)</h3>
+<p><a class="pic" href="/assets/framesmith/companion/simple-watching.png" target="_blank" rel="noopener"><img src="/assets/framesmith/companion/simple-watching.png" alt="The Watching tab" loading="lazy"></a></p>
+<p>Every exported addon has a <code>Design.lua</code>. If you change it outside the game (by hand, or with another tool), the <strong>Watching</strong> tab notices and a small pop-up in the corner asks if it should go back to Framesmith.</p>
+<ol>
+<li>Say yes (or click <strong>Send to Framesmith now</strong>).</li>
+<li>In game, <code>/reload</code>.</li>
+<li>Framesmith asks what to do with it: <strong>Update</strong> the project (you can undo it), <strong>Open as a new project</strong>, <strong>See it in the code window</strong>, <strong>Not now</strong> (asks again next /reload) or <strong>Ignore this change</strong>.</li>
+</ol>
+<p>Per addon you can choose <strong>always send</strong> or <strong>ask first</strong>. With <strong>Keep watching from the tray when I close this window</strong> on, closing the window keeps the Companion running in the tray.</p>
+<p>In game, <strong>Help &gt; Framesmith Companion</strong> (or <code>/fsm companion</code>) tells you whether the Companion is set up and talking to Framesmith.</p>
+<h2 id="updates">Updates</h2>
+<p><a class="pic" href="/assets/framesmith/companion/simple-about.png" target="_blank" rel="noopener"><img src="/assets/framesmith/companion/simple-about.png" alt="The About tab" loading="lazy"></a></p>
+<p>The Companion checks GitHub for new versions of itself and of Framesmith when it starts and every 6 hours. When there&#39;s something new, a gold bar shows up:</p>
+<ul>
+<li><strong>Open CurseForge</strong> for a new Framesmith.</li>
+<li><strong>Update the companion</strong> for a new Companion. It downloads the new exe from GitHub, checks it (size, SHA-256, and that it really is the Companion), swaps it in and restarts. If any check fails, it keeps the one you have.</li>
+</ul>
+<p>Both checks can be turned off on the About tab. Nothing about you or your PC gets sent.</p>
+<h2 id="advanced-mode">Advanced mode</h2>
+<p>Advanced mode is for addon makers. It renames a few things (Build, Sync, IDE, auto-build), adds an output log with timestamps, and four more tabs. The <strong>IDE</strong> look is a dark editor style; it works in Simple too.</p>
+<table>
+<thead>
+<tr>
+<th>Gold</th>
+<th>IDE</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a class="pic" href="/assets/framesmith/companion/advanced-exports.png" target="_blank" rel="noopener"><img src="/assets/framesmith/companion/advanced-exports.png" alt="Advanced mode, Gold look" loading="lazy"></a></td>
+<td><a class="pic" href="/assets/framesmith/companion/ide-exports.png" target="_blank" rel="noopener"><img src="/assets/framesmith/companion/ide-exports.png" alt="Advanced mode, IDE look" loading="lazy"></a></td>
+</tr>
+</tbody></table>
+<p>Shortcuts: <strong>Ctrl+B</strong> build (write), <strong>Ctrl+E</strong> open in editor, <strong>Ctrl+P</strong> send Design.lua to Framesmith, <strong>F5</strong> reload the list, <strong>Ctrl+K</strong> run the checks, <strong>Ctrl+M</strong> run the mock, <strong>Ctrl+U</strong> check for updates, <strong>Ctrl+1..7</strong> switch tabs.</p>
+<h3 id="errors-fix-lua-errors-fast">Errors: fix Lua errors fast</h3>
+<p><a class="pic" href="/assets/framesmith/companion/advanced-errors.png" target="_blank" rel="noopener"><img src="/assets/framesmith/companion/advanced-errors.png" alt="The Errors tab" loading="lazy"></a></p>
+<ol>
+<li>Play, get an error, <code>/reload</code> (or log out) so the game saves it.</li>
+<li>The Errors tab picks it up by itself and says how many are new. It reads BugGrabber/BugSack&#39;s list and any addon that keeps its own errors (Framesmith does).</li>
+<li><strong>Double-click</strong> an error. Your editor opens right at that file and line.</li>
+</ol>
+<p>The same error is only listed once, with a count. Use the filter box to find one addon&#39;s errors.</p>
+<h3 id="mock-test-without-the-game">Mock: test without the game</h3>
+<p><a class="pic" href="/assets/framesmith/companion/advanced-mock.png" target="_blank" rel="noopener"><img src="/assets/framesmith/companion/advanced-mock.png" alt="The Mock tab" loading="lazy"></a></p>
+<p>The Mock tab runs your addon in <a href="https://github.com/Mortarworks/AddonMockeryForever">Addon Mockery Forever</a>, a fake WoW Forever.</p>
+<ol>
+<li>Pick your addon. The first time it asks to download Node and Mockery (both checked against their SHA-256), then fetches Forever&#39;s API docs. If you already have them, it uses yours.</li>
+<li><strong>Run test</strong> (Ctrl+M). You get a problem count: Lua errors, and calls that don&#39;t exist on Forever.</li>
+<li>The scenes it drew show in the small preview. Click it (or <strong>Open big</strong>) for a big window, or <strong>In browser</strong>.</li>
+<li><strong>Live page</strong> gives you the fake game to click around in. It reloads when your files change.</li>
+</ol>
+<p>Tick <strong>Run the test after every build</strong> and every export gets checked as it&#39;s written. If your addon has a <code>test\</code> or <code>tests\</code> folder with an <code>addonmock.json</code>, the mock plays that scenario.</p>
+<h3 id="tools-checks-git-release-zips">Tools: checks, git, release zips</h3>
+<p><a class="pic" href="/assets/framesmith/companion/advanced-tools.png" target="_blank" rel="noopener"><img src="/assets/framesmith/companion/advanced-tools.png" alt="The Tools tab" loading="lazy"></a></p>
+<p>Pick an addon, then:</p>
+<ul>
+<li><strong>Check TOC + Lua</strong>: a wrong <code>## Interface</code> number, files the .toc lists that don&#39;t exist, files nothing loads, a missing or extra <code>end</code>, unclosed brackets. Each problem has a file and line.</li>
+<li><strong>Git</strong>: commit now or after every build. The repo is kept outside the game folder, so the game folder never gets a <code>.git</code> folder.</li>
+<li><strong>Release zip</strong>: a zip ready for CurseForge, with the version in its name. It can bump <code>## Version</code> first.</li>
+<li><strong>New addon</strong>: a folder with a .toc and a starter .lua (saved data, slash command).</li>
+<li><strong>Image to TGA</strong>: turns a PNG or JPG into a texture WoW can load, and tells you the path to use in code.</li>
+</ul>
+<h3 id="data-saved-data-and-backups">Data: saved data and backups</h3>
+<p><a class="pic" href="/assets/framesmith/companion/advanced-data.png" target="_blank" rel="noopener"><img src="/assets/framesmith/companion/advanced-data.png" alt="The Data tab" loading="lazy"></a></p>
+<ul>
+<li>Browse any addon&#39;s saved data (account or character) as a tree, search it, copy a value. It&#39;s read-only, so you can&#39;t break anything here.</li>
+<li>Every backup the Companion made, with <strong>Restore</strong>, <strong>Open folder</strong> and <strong>Delete</strong>.</li>
+</ul>
+<h2 id="undo-a-write">Undo a write</h2>
+<p>Every time the Companion writes over files, it saves the old ones first.</p>
+<ol>
+<li>Switch to Advanced (top right), open <strong>Data</strong>.</li>
+<li>Find the backup by addon name and time.</li>
+<li><strong>Restore</strong>. What&#39;s there now gets backed up too, so you can&#39;t lose anything this way.</li>
+<li><code>/reload</code> in game.</li>
+</ol>
+<h2 id="when-something-goes-wrong">When something goes wrong</h2>
+<p><strong>My export doesn&#39;t show up in the list.</strong>
+You need a <code>/reload</code> (or logout) after <strong>Save for the Windows companion</strong>: that&#39;s when the game writes the file. Then click <strong>Refresh</strong>. Still nothing? Check that <strong>Framesmith&#39;s saved data</strong> points at the right account folder, since every account under <code>WTF\Account</code> has its own <code>Framesmith.lua</code>.</p>
+<p><strong>I wrote it, but the addon isn&#39;t in game.</strong>
+New addon folders only show up after a full game restart. Also check the AddOns list on the character screen: the addon might be turned off, or marked out of date (<strong>Load out of date AddOns</strong> fixes that).</p>
+<p><strong>My changes don&#39;t show up in game.</strong>
+<code>/reload</code> after each write. If you edited the code in your editor and then wrote the export again, the export wins: your hand edits get replaced (they&#39;re in the backup, see <a href="#undo-a-write">Undo a write</a>). Put hand-written code in its own file that Framesmith doesn&#39;t export.</p>
+<p><strong>The pop-up never asks about my Design.lua change.</strong>
+The Watching tab only watches addons the Companion wrote. Click <strong>Look again</strong>. If you closed the window, the tray option has to be on to keep watching.</p>
+<p><strong>Framesmith says the Companion needs an update (or the other way around).</strong>
+Update whichever one is older: Framesmith from CurseForge, the Companion with <strong>Update the companion</strong> on the About tab.</p>
+<p><strong>It says .NET Framework is too old.</strong>
+Install .NET Framework 4.8 from Microsoft (the Companion offers the link). Windows 10 and 11 already have it.</p>
+<p><strong>The Mock download fails with a path that&#39;s too long.</strong>
+Your user folder is deep enough to hit Windows&#39; 260-character limit. Set an environment variable <code>FRAMESMITH_DATA</code> to a short folder like <code>C:\FSM</code>, then start the Companion again.</p>
+<p><strong>The Mock preview is blank or opens in my browser.</strong>
+The preview needs Microsoft Edge WebView2 (Windows 10 and 11 have it). Without it, the page opens in your browser instead. Everything else works the same.</p>
+<p><strong>Windows SmartScreen warns about the exe.</strong>
+It&#39;s a new, unsigned app, so SmartScreen doesn&#39;t know it yet. Click <strong>More info &gt; Run anyway</strong>. The source is public if you want to check it, or build it yourself.</p>
+<p><strong>Something else.</strong>
+Report it on <a href="https://github.com/Mortarworks/FramesmithCompanion/issues">the Companion&#39;s issue list</a>. The output log (Advanced) has a <strong>Copy</strong> button: paste that in.</p>
 <h2 id="needs">Needs</h2>
-<p>Windows with .NET Framework 4.5 or newer (Windows 10 and 11 have it). It updates itself from GitHub and never sends anything about you.</p>
-<p>Source: <a href="https://github.com/Mortarworks/FramesmithCompanion">Mortarworks/FramesmithCompanion</a>. Problems with the Companion go to <a href="https://github.com/Mortarworks/FramesmithCompanion/issues">its own issue list</a>.</p>
+<ul>
+<li>Windows with .NET Framework 4.5 or newer (4.8 recommended; Windows 10 and 11 have it).</li>
+<li>WoW Forever with Framesmith.</li>
+<li>Optional: a code editor, Git (Tools &gt; Git), Node + Addon Mockery Forever (the Mock tab downloads both), WebView2 (the Mock preview).</li>
+</ul>
+<p>Settings live in <code>%APPDATA%\Framesmith Companion\settings.txt</code>. The Companion never runs code from saved data or designs; it reads them as plain text, and it refuses to write anywhere outside the addon folder an export names.</p>
+<p>Source: <a href="https://github.com/Mortarworks/FramesmithCompanion">Mortarworks/FramesmithCompanion</a> (MIT).</p>
 <div class="pager"><a href="/framesmith/exporting.html">&larr; Exporting</a><a href="/framesmith/coders.html">For coders &rarr;</a></div>
 <footer>Made by Natop (generalwrex) for WoW Forever. Found a bug or have an idea? <a href="https://github.com/Mortarworks/Framesmith/issues/new/choose">Open an issue</a>.</footer>
 </main>

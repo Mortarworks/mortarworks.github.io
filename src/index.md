@@ -1,25 +1,61 @@
 ---
 title: Mortarworks
-description: WoW Forever addons and tools by Natop (generalwrex).
+description: WoW Forever addons and tools by Natop (generalwrex): Framesmith, the in-game addon UI designer, its Windows companion, Addon Mockery Forever, Scrollkeeper and WoWSims Gear Sync.
 ---
 
-# Mortarworks
+<section class="hero">
+  <img class="hero-logo" src="/assets/mortarworks-256.png" alt="">
+  <div>
+    <h1>Mortarworks</h1>
+    <p class="lead">Addons and tools for <strong>WoW Forever</strong>. Build your own addon windows right in the game, test them without the game, and use them with the addons I play with every day.</p>
+    <p class="buttons">
+      <a class="btn" href="/framesmith/getting-started.html">Get started with Framesmith</a>
+      <a class="btn ghost" href="/framesmith/tutorial.html">Build your first addon</a>
+    </p>
+  </div>
+</section>
 
-<p class="lead">Addons and tools for WoW Forever, made by Natop (generalwrex).</p>
+<a class="shot" href="/framesmith/"><img src="/assets/home/framesmith-hero.jpg" alt="Framesmith in game: Toolbox and Elements on the left, the design in the middle, Properties and History on the right"></a>
+<p class="caption">Framesmith in game: drag parts from the Toolbox, set them up in Properties, press Test.</p>
 
-<div class="cards">
+## Make your own addons
+
+<div class="cards big">
   <a class="card" href="/framesmith/">
+    <img class="thumb" src="/assets/home/framesmith-card.jpg" alt="" loading="lazy">
     <h3><img src="/assets/framesmith-64.png" alt=""> Framesmith</h3>
-    <p>Build addon windows right on the game screen. Drag, connect boxes, press Test, export a working addon. No code needed.</p>
+    <p>Design addon windows right on the game screen. Drag parts in, connect logic boxes, press Test, then export a working addon. No code needed, but it's all there if you want it.</p>
+    <span class="more">Guides &rarr;</span>
   </a>
   <a class="card" href="/framesmith/companion.html">
+    <img class="thumb" src="/assets/home/companion-card.jpg" alt="" loading="lazy">
     <h3><img src="/assets/framesmith-64.png" alt=""> Framesmith Companion</h3>
-    <p>A free Windows app that writes your Framesmith exports straight into your AddOns folder, plus tools for addon makers.</p>
+    <p>A free Windows app that writes your exports straight into your AddOns folder and opens them in your editor. Advanced mode adds saved errors, TOC and Lua checks, git and release zips.</p>
+    <span class="more">Setup and walkthrough &rarr;</span>
+  </a>
+  <a class="card" href="https://github.com/Mortarworks/AddonMockeryForever">
+    <img class="thumb" src="/assets/home/mockery-card.jpg" alt="" loading="lazy">
+    <h3><img src="/assets/mortarworks-64.png" alt=""> Addon Mockery Forever</h3>
+    <p>A fake WoW Forever client for building addons. Runs your addon with Forever's real API, flags calls that don't exist, and gives you a live page to click around in. Only needs Node.</p>
+    <span class="more">GitHub &rarr;</span>
   </a>
 </div>
 
-More projects will show up here as they move over.
+## Addons to play with
+
+<div class="cards">
+  <a class="card" href="https://www.curseforge.com/wow/addons/scrollkeeper">
+    <h3><img src="/assets/home/scrollkeeper-128.png" alt=""> Scrollkeeper</h3>
+    <p>Everything for the mage Comprehension and Decipher scrolls: what you have, what you still need, where to find it, and a board to trade with other mages.</p>
+    <span class="more">CurseForge &rarr;</span>
+  </a>
+  <a class="card" href="https://www.curseforge.com/wow/addons/wowsims-gear-sync">
+    <h3><img src="/assets/home/gearsync-128.png" alt=""> WoWSims Gear Sync</h3>
+    <p>The in-game side of wowsims.com: bring your sim's gear sets in, see what you still need, swap sets with one click and share them with others.</p>
+    <span class="more">CurseForge &rarr;</span>
+  </a>
+</div>
 
 ## Found a problem?
 
-Every project has its own issue list on GitHub. Open the project's page and use **Issues** at the top.
+Every project has its own issue list on GitHub. Open the project's page and use **Issues** at the top, or the link at the bottom of any guide page.

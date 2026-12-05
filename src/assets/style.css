@@ -57,6 +57,27 @@ kbd { background: var(--panel); border: 1px solid var(--line); border-bottom-wid
 .card h3 img { width: 36px; height: 36px; border: none; }
 .card p { margin: 0; color: var(--dim); }
 
+.card .thumb { display: block; width: calc(100% + 36px); max-width: none; margin: -18px -18px 14px; aspect-ratio: 16 / 9;
+  object-fit: cover; object-position: center; border: none; border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; }
+.card { display: flex; flex-direction: column; overflow: hidden; transition: border-color .15s, transform .15s; }
+.card:hover { transform: translateY(-2px); }
+.card .more { margin-top: auto; padding-top: 12px; color: var(--gold); font-size: 14px; font-weight: 600; }
+.cards.big { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+
+.hero { display: flex; align-items: center; gap: 28px; margin: 8px 0 24px; padding: 28px; border: 1px solid var(--line); border-radius: 14px;
+  background: radial-gradient(ellipse at 15% 20%, #2a2112 0%, transparent 60%), linear-gradient(180deg, #1d1a20, #141216); }
+.hero h1 { font-size: 42px; margin: 0 0 8px; }
+.hero .lead { margin: 0 0 16px; max-width: 640px; }
+.hero-logo { width: 140px; height: 140px; flex: none; border: none !important; filter: drop-shadow(0 6px 18px rgba(226,185,79,.25)); }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.btn { display: inline-block; padding: 9px 18px; border-radius: 8px; background: var(--gold); color: #1a1408; font-weight: 700; }
+.btn:hover { background: #f0c75e; text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold-dim); }
+.btn.ghost:hover { background: #1f1b14; }
+a.shot { display: block; }
+a.shot img { display: block; width: 100%; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+p.caption { margin: 8px 0 0; text-align: center; color: var(--dim); font-size: 14px; }
+
 .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); }
 footer { margin-top: 28px; color: var(--dim); font-size: 14px; }
 
@@ -69,4 +90,7 @@ footer { margin-top: 28px; color: var(--dim); font-size: 14px; }
   body.nav-open .side { display: block; }
   .content { padding: 18px 16px 32px; }
   h1 { font-size: 28px; }
+  .hero { flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px 16px; }
+  .hero h1 { font-size: 32px; }
+  .hero-logo { width: 84px; height: 84px; }
 }
