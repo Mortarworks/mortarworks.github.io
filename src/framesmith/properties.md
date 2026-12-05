@@ -15,6 +15,8 @@ Pick an element and the **Properties** panel shows its settings in sections:
 
 Every element also has a **Tooltip**: text shown when the mouse is over it.
 
+![A label picked, with its Properties](/assets/framesmith/tutorial/livetext.jpg)
+
 Hover any setting in game for a longer explanation.
 
 ## Frame

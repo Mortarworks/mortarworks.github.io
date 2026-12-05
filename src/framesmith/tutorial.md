@@ -40,7 +40,9 @@ The project's name matters: it becomes the addon's folder (`HelloTest`), its sla
 2. Name it `infoLabel`.
 3. In **Live text**, type: `{player.name} in {zone}, {gold} gold`
 
-Live text keeps itself up to date while you play. The words in `{}` are [text tokens](tokens.html); the **{}** button lists all of them.
+![The info label picked, with its Properties](/assets/framesmith/tutorial/livetext.jpg)
+
+Live text keeps itself up to date while you play. (It's further down in Properties, under **Look**.) The words in `{}` are [text tokens](tokens.html); the **{}** button lists all of them.
 
 ### 4. Add the counter
 
@@ -66,6 +68,10 @@ helloWindow
 ```
 
 If something isn't under `helloWindow`, drag it onto the window again (or pick it and use **In** in the Elements panel).
+
+It should look about like this: the Toolbox on the left, Elements under it, your window in the middle, Properties on the right.
+
+![HelloTest in the designer](/assets/framesmith/tutorial/design.jpg)
 
 ---
 
@@ -97,7 +103,11 @@ It reads: *When countButton is clicked, add 1 to count, then set countLabel to "
 5. Add **Print** and type `Welcome back, {player.name}!`
 6. Connect: On Load → Set Variable → Load Value → If Checked, and If Checked's **yes** dot → Print. Leave **no** empty.
 
-The line at the bottom of the Logic window tells you if any box isn't connected yet. **Tidy up** lines everything up.
+The line at the bottom of the Logic window tells you if any box isn't connected yet. **Tidy** lines everything up.
+
+All three chains together:
+
+![The three chains in the Logic window](/assets/framesmith/tutorial/logic.jpg)
 
 ---
 
@@ -109,6 +119,8 @@ Press **Test** on the menu bar.
 - The info line shows your real name, zone and gold.
 - Tick **Greet me on login**.
 
+![Test mode: three clicks counted](/assets/framesmith/tutorial/test.jpg)
+
 Press **Escape** to go back to designing. If something didn't work, open Logic and check the cables and the picked elements.
 
 ---
@@ -117,7 +129,9 @@ Press **Escape** to go back to designing. If something didn't work, open Logic a
 
 ### 1. Export
 
-**File > Export**, then the **Addon: .toc** tab. The window tells you the file names to use.
+**File > Export**, then the **Addon: .toc** tab. The line under the tabs tells you the folder and file names to use.
+
+![The Export window](/assets/framesmith/4-export.png)
 
 ### 2. Make the folder
 

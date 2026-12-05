@@ -22,6 +22,8 @@ Then there's a short tour. You can see it again with `/fsm tour`.
 
 While you design, Framesmith puts a few windows around your screen:
 
+![The designer: Toolbox and Elements left, Properties and History right, the menu bar on top](/assets/framesmith/tutorial/design.jpg)
+
 | Window | What it's for |
 |---|---|
 | **Menu bar** (top) | File, Edit, View, Tools, Help, plus Undo / Redo, Test, Reload and Done |

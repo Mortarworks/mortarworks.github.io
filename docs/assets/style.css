@@ -46,6 +46,8 @@ th { background: var(--panel); color: var(--gold); }
 blockquote { margin: 16px 0; padding: 10px 16px; background: var(--panel); border-left: 3px solid var(--gold); border-radius: 0 6px 6px 0; }
 blockquote p { margin: 4px 0; }
 .content img { border: 1px solid var(--line); border-radius: 8px; }
+a.pic { display: inline-block; cursor: zoom-in; }
+a.pic:hover img { border-color: var(--gold-dim); }
 kbd { background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; font-size: 14px; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 20px 0; }

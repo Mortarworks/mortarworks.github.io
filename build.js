@@ -31,6 +31,10 @@ marked.use({
       const id = text.replace(/<[^>]+>/g, "").toLowerCase().replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
       return `<h${depth} id="${id}">${text}</h${depth}>\n`;
     },
+    // pictures open full size when clicked
+    image({ href, title, text }) {
+      return `<a class="pic" href="${href}" target="_blank" rel="noopener"><img src="${href}" alt="${esc(text)}"${title ? ` title="${esc(title)}"` : ""} loading="lazy"></a>`;
+    },
   },
 });
 
