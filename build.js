@@ -88,7 +88,7 @@ function layout(page, nav) {
     crumb = `<span class="crumb">/ <a href="${sec.pages[0].url}">${esc(sec.name)}</a></span>`;
     links = `<nav class="links">` +
       (sec.curse ? `<a href="${sec.curse}">CurseForge</a>` : "") +
-      `<a href="${sec.repo}">GitHub</a><a href="${sec.repo}/issues">Issues</a></nav>` +
+      `<a href="${sec.repo}">GitHub</a><a href="${sec.repo}/issues">Issues</a><a href="https://discord.gg/FcyJtQF74K">Discord</a></nav>` +
       `<button class="menu" aria-label="Pages" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>`;
     side = `<aside class="side"><div class="side-title"><img src="${sec.icon}" alt=""> ${esc(sec.name)}</div><nav>` +
       sec.pages.map(p => p.group
@@ -110,7 +110,7 @@ function layout(page, nav) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(page.meta.description || "WoW Forever addons and tools by Natop (generalwrex).")}">
+<meta name="description" content="${esc(page.meta.description || "WoW Forever addons and tools by generalwrex (Natop in game).")}">
 <link rel="icon" href="${sec ? sec.icon : "/assets/mortarworks-64.png"}">
 <link rel="stylesheet" href="/assets/style.css">${statsScript() ? "\n" + statsScript() : ""}
 </head>
@@ -122,7 +122,7 @@ function layout(page, nav) {
 <div class="wrap">${side}
 <main class="content">
 ${page.body}${pager}
-<footer>Made by Natop (generalwrex) for WoW Forever.${bug}</footer>
+<footer>Made by generalwrex (Natop in game) for WoW Forever. Come hang out on <a href="https://discord.gg/FcyJtQF74K">Discord</a>.${bug}</footer>
 </main>
 </div>
 </body>

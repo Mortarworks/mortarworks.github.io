@@ -1,6 +1,6 @@
 ---
 title: Mortarworks
-description: WoW Forever addons and tools by Natop (generalwrex): Framesmith, the in-game addon UI designer, its Windows companion, Addon Mockery Forever, Scrollkeeper and WoWSims Gear Sync.
+description: WoW Forever addons and tools by generalwrex (Natop in game): Framesmith, the in-game addon UI designer, its Windows companion, Addon Mockery Forever, Scrollkeeper and WoWSims Gear Sync.
 ---
 
 <section class="hero">
@@ -11,6 +11,7 @@ description: WoW Forever addons and tools by Natop (generalwrex): Framesmith, th
     <p class="buttons">
       <a class="btn" href="/framesmith/getting-started.html">Get started with Framesmith</a>
       <a class="btn ghost" href="/framesmith/tutorial.html">Build your first addon</a>
+      <a class="btn ghost" href="https://discord.gg/FcyJtQF74K">Join the Discord</a>
     </p>
   </div>
 </section>
@@ -80,6 +81,10 @@ Big fan of [WoWSims](https://wowsims.com/): a free, open-source set of DPS and g
 
 The sims and the exporter are open source: [github.com/wowsims](https://github.com/wowsims/).
 
+## Come say hi
+
+The [Mortarworks Discord](https://discord.gg/FcyJtQF74K) has help and bug channels for every addon, plus general chat, screenshots and pets. Pick the addons you use when you join and you'll only see those.
+
 ## Found a problem?
 
-Every project has its own issue list on GitHub. Open the project's page and use **Issues** at the top, or the link at the bottom of any guide page.
+Ask in that addon's **bugs** channel on Discord, or open an issue on its GitHub page (**Issues** at the top of any guide page).
