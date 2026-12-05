@@ -22,7 +22,7 @@ Then there's a short tour. You can see it again with `/fsm tour`.
 
 While you design, Framesmith puts a few windows around your screen:
 
-![The designer: Toolbox and Elements left, Properties and History right](/assets/framesmith/1-design.png)
+![The designer: Toolbox and Elements left, Properties and History right](/assets/framesmith/tutorial/design.jpg)
 
 | Window | What it's for |
 |---|---|

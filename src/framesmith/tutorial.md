@@ -69,7 +69,7 @@ If something isn't under `helloWindow`, drag it onto the window again (or pick i
 
 It should look about like this: the Toolbox on the left, Elements under it, your window in the middle, Properties on the right.
 
-![The designer (here with the Showcase sample)](/assets/framesmith/1-design.png)
+![HelloTest in the designer](/assets/framesmith/tutorial/design.jpg)
 
 ---
 
@@ -105,7 +105,7 @@ The line at the bottom of the Logic window tells you if any box isn't connected 
 
 All three chains together:
 
-![The Logic window (here with the Showcase sample's chains)](/assets/framesmith/2-logic.png)
+![HelloTest's three chains in the Logic window](/assets/framesmith/tutorial/logic.jpg)
 
 ---
 
@@ -117,7 +117,7 @@ Press **Test** on the menu bar.
 - The info line shows your real name, zone and gold.
 - Tick **Greet me on login**.
 
-![Test mode (here with the Showcase sample)](/assets/framesmith/3-test.png)
+![HelloTest in test mode: three clicks counted, the box ticked](/assets/framesmith/tutorial/test.jpg)
 
 Press **Escape** to go back to designing. If something didn't work, open Logic and check the cables and the picked elements.
 
@@ -127,9 +127,13 @@ Press **Escape** to go back to designing. If something didn't work, open Logic a
 
 ### 1. Export
 
-**File > Export**, then the **Addon: .toc** tab. The line under the tabs tells you the folder and file names to use.
+**File > Export addon...**, then the **Addon: .toc** tab. The line under the tabs tells you the folder and file names to use. The `.toc` is already filled in: the game version, title, version and saved data.
 
-![The Export window](/assets/framesmith/4-export.png)
+![The Addon: .toc tab for HelloTest](/assets/framesmith/tutorial/export-toc.jpg)
+
+The **Addon: .lua** tab has the code, with every element and logic box as plain, commented Lua:
+
+![The Addon: .lua tab for HelloTest](/assets/framesmith/tutorial/export-lua.jpg)
 
 ### 2. Make the folder
 
