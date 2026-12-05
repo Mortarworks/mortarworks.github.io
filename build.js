@@ -43,7 +43,7 @@ function readPage(file) {
   if (m) {
     for (const line of m[1].split(/\r?\n/)) {
       const kv = line.match(/^(\w+):\s*(.*)$/);
-      if (kv) meta[kv[1]] = kv[2].trim();
+      if (kv) meta[kv[1]] = kv[2].trim().replace(/^"(.*)"$/, "$1");
     }
     text = text.slice(m[0].length);
   }

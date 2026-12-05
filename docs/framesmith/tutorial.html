@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial: a test addon - Framesmith - Mortarworks</title>
+<meta name="description" content="Build a small working WoW Forever addon with Framesmith, step by step, from an empty screen to the AddOns list.">
+<link rel="icon" href="/assets/framesmith-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="has-side">
+<header class="top">
+<a class="brand" href="/"><img src="/assets/mortarworks-64.png" alt=""> Mortarworks</a><span class="crumb">/ <a href="/framesmith/">Framesmith</a></span>
+<span class="grow"></span><nav class="links"><a href="https://www.curseforge.com/wow/addons/framesmith">CurseForge</a><a href="https://github.com/Mortarworks/Framesmith">GitHub</a><a href="https://github.com/Mortarworks/Framesmith/issues">Issues</a></nav><button class="menu" aria-label="Pages" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+</header>
+<div class="wrap"><aside class="side"><div class="side-title"><img src="/assets/framesmith-64.png" alt=""> Framesmith</div><nav><a href="/framesmith/">Overview</a><a href="/framesmith/getting-started.html">Getting started</a><a href="/framesmith/tutorial.html" class="on">Tutorial: a test addon</a><div class="side-group">Using it</div><a href="/framesmith/designing.html">Designing</a><a href="/framesmith/properties.html">Elements &amp; properties</a><a href="/framesmith/logic.html">Logic</a><a href="/framesmith/recipes.html">How do I...</a><a href="/framesmith/tokens.html">Text tokens</a><a href="/framesmith/testing.html">Testing</a><a href="/framesmith/exporting.html">Exporting</a><div class="side-group">More</div><a href="/framesmith/companion.html">Companion app</a><a href="/framesmith/coders.html">For coders</a><a href="/framesmith/commands.html">Commands</a><a href="/framesmith/help.html">Help &amp; FAQ</a></nav></aside>
+<main class="content">
+<h1 id="tutorial-a-test-addon">Tutorial: a test addon</h1>
+<p>This builds a small, real addon from nothing in about 15 minutes. It doesn&#39;t do anything important; it shows every part of Framesmith once, so you know where things are.</p>
+<p><strong>What it&#39;ll do:</strong></p>
+<ul>
+<li>A window called <strong>Hello Test</strong> that opens with <code>/hellotest</code></li>
+<li>A line that always shows your name, zone and gold</li>
+<li>A <strong>Click me</strong> button that counts your clicks</li>
+<li>A <strong>Greet me on login</strong> checkbox, remembered between sessions, that says hi when you log in</li>
+</ul>
+<p>You don&#39;t need to know any Lua.</p>
+<hr>
+<h2 id="part-1-design-it">Part 1: Design it</h2>
+<h3 id="1-make-a-project">1. Make a project</h3>
+<p>Type <code>/fsm new HelloTest</code>.</p>
+<p>The project&#39;s name matters: it becomes the addon&#39;s folder (<code>HelloTest</code>), its slash command (<code>/hellotest</code>) and its saved data (<code>HelloTestDB</code>). You can change all of them later in <strong>Tools &gt; .toc</strong>.</p>
+<h3 id="2-add-the-window">2. Add the window</h3>
+<ol>
+<li>Drag a <strong>Window</strong> from the <strong>Toolbox</strong> onto the middle of your screen.</li>
+<li>In <strong>Properties</strong>, under <strong>Name</strong>, call it <code>helloWindow</code>. (Names are how logic boxes find things. Short, no spaces.)</li>
+<li>Set <strong>Title</strong> to <code>Hello Test</code>.</li>
+<li>Make sure <strong>Drag to move</strong> and <strong>Escape closes it</strong> are ticked.</li>
+<li>Drag the gold grip in its bottom-right corner until it&#39;s about 300 wide and 180 tall. The <strong>status bar</strong> at the bottom shows the size while you drag.</li>
+</ol>
+<h3 id="3-add-the-info-line">3. Add the info line</h3>
+<ol>
+<li>Drag a <strong>Label</strong> into the window, near the top. Dropping it on the window puts it <em>inside</em> the window.</li>
+<li>Name it <code>infoLabel</code>.</li>
+<li>In <strong>Live text</strong>, type: <code>{player.name} in {zone}, {gold} gold</code></li>
+</ol>
+<p>Live text keeps itself up to date while you play. The words in <code>{}</code> are <a href="tokens.html">text tokens</a>; the <strong>{}</strong> button lists all of them.</p>
+<h3 id="4-add-the-counter">4. Add the counter</h3>
+<ol>
+<li>Drag a <strong>Button</strong> under the info line. Name it <code>countButton</code>, set <strong>Text</strong> to <code>Click me</code>, and set <strong>On click</strong> to <code>none</code> (logic will handle it).</li>
+<li>Drag a <strong>Label</strong> next to the button. Name it <code>countLabel</code> and set <strong>Text</strong> to <code>0 clicks</code>.</li>
+</ol>
+<h3 id="5-add-the-checkbox">5. Add the checkbox</h3>
+<p>Drag a <strong>Checkbox</strong> under the button. Name it <code>greetBox</code> and set its <strong>Label</strong> to <code>Greet me on login</code>.</p>
+<h3 id="6-tidy-it-up">6. Tidy it up</h3>
+<p>Drag things until they look right. Lines show up when edges line up with each other. To line several up exactly, Ctrl+click them and use <strong>Edit &gt; Line up...</strong>.</p>
+<p>Your <strong>Elements</strong> panel should now show:</p>
+<pre><code>helloWindow
+  infoLabel
+  countButton
+  countLabel
+  greetBox
+</code></pre>
+<p>If something isn&#39;t under <code>helloWindow</code>, drag it onto the window again (or pick it and use <strong>In</strong> in the Elements panel).</p>
+<hr>
+<h2 id="part-2-make-it-do-things">Part 2: Make it do things</h2>
+<p>Open <strong>Tools &gt; Logic</strong>. The list on the left has every box; click one to add it. Each box reads as a sentence: <strong>click the sentence</strong> to pick the element or type the text. To connect two boxes, <strong>drag from the right dot</strong> of one <strong>to the left dot</strong> of the next.</p>
+<h3 id="chain-1-count-clicks">Chain 1: count clicks</h3>
+<ol>
+<li>Add <strong>On Click</strong>. Click its sentence and pick <code>countButton</code>.</li>
+<li>Add <strong>Add to Variable</strong>. Click it and change the variable&#39;s name to <code>count</code>, the number to <code>1</code>.</li>
+<li>Add <strong>Set Text</strong>. Pick <code>countLabel</code>, and type <code>{var.count} clicks</code>.</li>
+<li>Connect them: On Click → Add to Variable → Set Text.</li>
+</ol>
+<p>It reads: <em>When countButton is clicked, add 1 to count, then set countLabel to &quot;{var.count} clicks&quot;.</em></p>
+<h3 id="chain-2-remember-the-checkbox">Chain 2: remember the checkbox</h3>
+<ol>
+<li>Add <strong>On Change</strong> and pick <code>greetBox</code>.</li>
+<li>Add <strong>Save Value</strong>. Change the saved name to <code>greet</code>. Leave the text as <code>{value}</code> (that&#39;s the checkbox&#39;s new state).</li>
+<li>Connect them.</li>
+</ol>
+<h3 id="chain-3-on-login-load-it-and-maybe-say-hi">Chain 3: on login, load it and maybe say hi</h3>
+<ol>
+<li>Add <strong>On Load</strong>.</li>
+<li>Add <strong>Set Variable</strong>: name <code>count</code>, value <code>0</code>. (So the counter starts at 0.)</li>
+<li>Add <strong>Load Value</strong>: saved name <code>greet</code>, element <code>greetBox</code>. This ticks the checkbox if it was ticked last time.</li>
+<li>Add <strong>If Checked</strong> and pick <code>greetBox</code>. A branch has two out dots: <strong>yes</strong> and <strong>no</strong>.</li>
+<li>Add <strong>Print</strong> and type <code>Welcome back, {player.name}!</code></li>
+<li>Connect: On Load → Set Variable → Load Value → If Checked, and If Checked&#39;s <strong>yes</strong> dot → Print. Leave <strong>no</strong> empty.</li>
+</ol>
+<p>The line at the bottom of the Logic window tells you if any box isn&#39;t connected yet. <strong>Tidy up</strong> lines everything up.</p>
+<hr>
+<h2 id="part-3-try-it">Part 3: Try it</h2>
+<p>Press <strong>Test</strong> on the menu bar.</p>
+<ul>
+<li>Click <strong>Click me</strong> a few times. The count goes up.</li>
+<li>The info line shows your real name, zone and gold.</li>
+<li>Tick <strong>Greet me on login</strong>.</li>
+</ul>
+<p>Press <strong>Escape</strong> to go back to designing. If something didn&#39;t work, open Logic and check the cables and the picked elements.</p>
+<hr>
+<h2 id="part-4-make-it-a-real-addon">Part 4: Make it a real addon</h2>
+<h3 id="1-export">1. Export</h3>
+<p><strong>File &gt; Export</strong>, then the <strong>Addon: .toc</strong> tab. The window tells you the file names to use.</p>
+<h3 id="2-make-the-folder">2. Make the folder</h3>
+<p>Open <code>World of Warcraft\_forever_\Interface\AddOns</code> and make a folder called <code>HelloTest</code>.</p>
+<h3 id="3-save-the-files">3. Save the files</h3>
+<p>For each Addon tab (<strong>Addon: .toc</strong>, then <strong>Addon: .lua</strong>):</p>
+<ol>
+<li>Click in the code box, press <kbd>Ctrl</kbd>+<kbd>A</kbd>, then <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li>
+<li>Paste into a text editor (Notepad is fine) and save it into the <code>HelloTest</code> folder with the name the window shows: <code>HelloTest.toc</code> and <code>HelloTest.lua</code>.</li>
+</ol>
+<p>In Notepad, set <strong>Save as type</strong> to <strong>All files</strong>, or you&#39;ll get <code>HelloTest.toc.txt</code>.</p>
+<p>Or skip this whole step with the <a href="companion.html">Companion app</a>: <strong>Save for the Windows companion</strong>, <code>/reload</code>, then <strong>Write to AddOns</strong>.</p>
+<h3 id="4-restart-the-game">4. Restart the game</h3>
+<p>New addon folders only show up after a restart. On the character screen, <strong>AddOns</strong> should list <strong>HelloTest</strong>.</p>
+<h3 id="5-use-it">5. Use it</h3>
+<p>Log in and type <code>/hellotest</code>. Your window opens. Tick <strong>Greet me on login</strong>, <code>/reload</code>, and it says hi.</p>
+<p>That&#39;s a real addon now. Framesmith doesn&#39;t need to be running for it to work.</p>
+<hr>
+<h2 id="where-to-go-from-here">Where to go from here</h2>
+<ul>
+<li><strong>Change it later</strong>: open the project again with <code>/fsm open HelloTest</code>, change things, export again, save over the old files, <code>/reload</code>.</li>
+<li><strong>Split it into files</strong>: <strong>Tools &gt; Files</strong>. See <a href="exporting.html#one-file-or-many">Exporting</a>.</li>
+<li><strong>Look at the code</strong>: open <code>HelloTest.lua</code>. It&#39;s commented and every logic box is there as plain Lua. <a href="coders.html">For coders</a> explains how it&#39;s laid out.</li>
+<li><strong>More ideas</strong>: the <a href="recipes.html">How do I...</a> page has small chains for common things, and <strong>File &gt; Samples</strong> has whole projects to take apart.</li>
+</ul>
+<div class="pager"><a href="/framesmith/getting-started.html">&larr; Getting started</a><a href="/framesmith/designing.html">Designing &rarr;</a></div>
+<footer>Made by Natop (generalwrex) for WoW Forever. Found a bug or have an idea? <a href="https://github.com/Mortarworks/Framesmith/issues/new/choose">Open an issue</a>.</footer>
+</main>
+</div>
+</body>
+</html>

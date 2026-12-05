@@ -20,7 +20,7 @@ You don't need to know Lua. If you do, every box shows its code and you can writ
 3. **[Try it.](testing.html)** Press Test and your design works for real. Escape puts everything back.
 4. **[Get it out.](exporting.html)** Export a whole addon (`.toc` and all), a `.lua` file, or a string to share.
 
-New here? Start with **[Getting started](getting-started.html)**: it walks you through your first addon in a few minutes.
+New here? Start with **[Getting started](getting-started.html)**, then build a whole working addon with the **[tutorial](tutorial.html)**. **[How do I...](recipes.html)** has small chains for common jobs.
 
 ## Get it
 

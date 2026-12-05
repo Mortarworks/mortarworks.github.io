@@ -7,9 +7,12 @@
     "pages": [
       { "title": "Overview", "url": "/framesmith/" },
       { "title": "Getting started", "url": "/framesmith/getting-started.html" },
+      { "title": "Tutorial: a test addon", "url": "/framesmith/tutorial.html" },
       { "group": "Using it" },
       { "title": "Designing", "url": "/framesmith/designing.html" },
+      { "title": "Elements & properties", "url": "/framesmith/properties.html" },
       { "title": "Logic", "url": "/framesmith/logic.html" },
+      { "title": "How do I...", "url": "/framesmith/recipes.html" },
       { "title": "Text tokens", "url": "/framesmith/tokens.html" },
       { "title": "Testing", "url": "/framesmith/testing.html" },
       { "title": "Exporting", "url": "/framesmith/exporting.html" },

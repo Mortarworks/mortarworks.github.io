@@ -44,6 +44,8 @@ Every one of them can be dragged. **View > Reset windows** puts them all back.
 
 That's the whole idea. Everything else is more elements, more boxes, and more ways to get it out.
 
+Ready for a real one? **[Tutorial: a test addon](tutorial.html)** builds a whole addon, with a counter, a saved setting and a slash command, and takes it all the way into your AddOns list.
+
 ## Samples
 
 **File > Samples** (or `/fsm sample`) opens ready-made projects with their logic wired up. Open one, press Test, then look at how it's built.

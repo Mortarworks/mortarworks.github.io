@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elements &amp; properties - Framesmith - Mortarworks</title>
+<meta name="description" content="Every Framesmith element and what each of its properties does.">
+<link rel="icon" href="/assets/framesmith-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="has-side">
+<header class="top">
+<a class="brand" href="/"><img src="/assets/mortarworks-64.png" alt=""> Mortarworks</a><span class="crumb">/ <a href="/framesmith/">Framesmith</a></span>
+<span class="grow"></span><nav class="links"><a href="https://www.curseforge.com/wow/addons/framesmith">CurseForge</a><a href="https://github.com/Mortarworks/Framesmith">GitHub</a><a href="https://github.com/Mortarworks/Framesmith/issues">Issues</a></nav><button class="menu" aria-label="Pages" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+</header>
+<div class="wrap"><aside class="side"><div class="side-title"><img src="/assets/framesmith-64.png" alt=""> Framesmith</div><nav><a href="/framesmith/">Overview</a><a href="/framesmith/getting-started.html">Getting started</a><a href="/framesmith/tutorial.html">Tutorial: a test addon</a><div class="side-group">Using it</div><a href="/framesmith/designing.html">Designing</a><a href="/framesmith/properties.html" class="on">Elements &amp; properties</a><a href="/framesmith/logic.html">Logic</a><a href="/framesmith/recipes.html">How do I...</a><a href="/framesmith/tokens.html">Text tokens</a><a href="/framesmith/testing.html">Testing</a><a href="/framesmith/exporting.html">Exporting</a><div class="side-group">More</div><a href="/framesmith/companion.html">Companion app</a><a href="/framesmith/coders.html">For coders</a><a href="/framesmith/commands.html">Commands</a><a href="/framesmith/help.html">Help &amp; FAQ</a></nav></aside>
+<main class="content">
+<h1 id="elements-properties">Elements &amp; properties</h1>
+<p>Pick an element and the <strong>Properties</strong> panel shows its settings in sections:</p>
+<ul>
+<li><strong>Name</strong>: the element&#39;s name. Logic boxes and Run Lua find it by this. Short, no spaces.</li>
+<li><strong>Size &amp; place</strong>: width, height, and its anchor: which of its 9 points sticks to which point of its <strong>frame</strong> (or a sibling), and how far away.</li>
+<li><strong>Look</strong>: the settings below, different for each element.</li>
+<li><strong>Layer</strong>: strata and level (what&#39;s drawn on top), start hidden, see-through.</li>
+<li><strong>Line up</strong>: shows instead when several elements are picked.</li>
+</ul>
+<p>Every element also has a <strong>Tooltip</strong>: text shown when the mouse is over it.</p>
+<p>Hover any setting in game for a longer explanation.</p>
+<h2 id="frame">Frame</h2>
+<p>A plain box to hold other things.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Background</td>
+<td>Its look: <code>none</code>, <code>flat</code>, <code>tooltip</code> or <code>dialog</code></td>
+</tr>
+<tr>
+<td>Fill color / Edge color</td>
+<td>Colors of the background</td>
+</tr>
+<tr>
+<td>Drag to move</td>
+<td>Players can drag it</td>
+</tr>
+<tr>
+<td>Clip children</td>
+<td>Things inside it are cut off at its edges</td>
+</tr>
+</tbody></table>
+<h2 id="window">Window</h2>
+<p>A frame with a title bar and a close button.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Title</td>
+<td>The text on the title bar</td>
+</tr>
+<tr>
+<td>Look</td>
+<td>Which game window style it copies</td>
+</tr>
+<tr>
+<td>Drag to move</td>
+<td>Players can drag it by the title</td>
+</tr>
+<tr>
+<td>Escape closes it</td>
+<td>Pressing Escape closes it, like the game&#39;s own windows</td>
+</tr>
+</tbody></table>
+<h2 id="button">Button</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Text</td>
+<td>What&#39;s written on it. Long text ends in &quot;...&quot; instead of spilling out.</td>
+</tr>
+<tr>
+<td>Style</td>
+<td>Panel button, close X, icon button or plain</td>
+</tr>
+<tr>
+<td>Icon</td>
+<td>The picture, for icon buttons</td>
+</tr>
+<tr>
+<td>On click</td>
+<td>A quick action without logic: <code>none</code>, <code>say</code> (prints its text), <code>close window</code>, <code>toggle next</code></td>
+</tr>
+<tr>
+<td>Live text</td>
+<td>Text that keeps itself up to date</td>
+</tr>
+</tbody></table>
+<h2 id="label">Label</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Text</td>
+<td>The text</td>
+</tr>
+<tr>
+<td>Font</td>
+<td>Which game font and size</td>
+</tr>
+<tr>
+<td>Line up / Up/down</td>
+<td>Left, center, right; top, middle, bottom</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>Text color</td>
+</tr>
+<tr>
+<td>Wrap lines</td>
+<td>Long text goes onto more lines instead of being cut</td>
+</tr>
+<tr>
+<td>Live text</td>
+<td>Text that keeps itself up to date, like <code>{zone}</code></td>
+</tr>
+</tbody></table>
+<h2 id="checkbox">Checkbox</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Label</td>
+<td>The text next to it</td>
+</tr>
+<tr>
+<td>Ticked</td>
+<td>Whether it starts ticked</td>
+</tr>
+</tbody></table>
+<h2 id="text-box">Text box</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Starting text</td>
+<td>What&#39;s in it at first</td>
+</tr>
+<tr>
+<td>Numbers only</td>
+<td>Only numbers can be typed</td>
+</tr>
+<tr>
+<td>Max letters</td>
+<td>How long the text can be</td>
+</tr>
+</tbody></table>
+<p><strong>Text area</strong> is the same with several lines.</p>
+<h2 id="bar">Bar</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Min / Max / Value</td>
+<td>The range and how full it is</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>Bar color</td>
+</tr>
+<tr>
+<td>Bar art</td>
+<td>Which game bar texture</td>
+</tr>
+<tr>
+<td>Show numbers</td>
+<td>Write the value on the bar</td>
+</tr>
+<tr>
+<td>Live value / Live max</td>
+<td>Keep it up to date, like <code>{player.health}</code> and <code>{player.healthmax}</code></td>
+</tr>
+</tbody></table>
+<h2 id="picture">Picture</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Picture</td>
+<td>An icon or texture: pick one from the icon picker, or type a path or file ID</td>
+</tr>
+<tr>
+<td>Tint</td>
+<td>Color it</td>
+</tr>
+<tr>
+<td>Trim icon edge</td>
+<td>Cut off the border game icons have</td>
+</tr>
+<tr>
+<td>Round</td>
+<td>A round picture, like a portrait</td>
+</tr>
+<tr>
+<td>Portrait of</td>
+<td>A live portrait of a unit (player, target...)</td>
+</tr>
+<tr>
+<td>Gray</td>
+<td>Grayed out</td>
+</tr>
+</tbody></table>
+<h2 id="slider">Slider</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Label</td>
+<td>Text above it</td>
+</tr>
+<tr>
+<td>Min / Max / Value</td>
+<td>The range and where it starts</td>
+</tr>
+<tr>
+<td>Step</td>
+<td>How much one notch moves</td>
+</tr>
+<tr>
+<td>Up and down</td>
+<td>A vertical slider</td>
+</tr>
+</tbody></table>
+<h2 id="dropdown">Dropdown</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Choices</td>
+<td>The list, one per line</td>
+</tr>
+<tr>
+<td>Picked</td>
+<td>Which one is picked at first</td>
+</tr>
+</tbody></table>
+<p><strong>Radio group</strong> works the same, with <strong>Options</strong> and <strong>Picked</strong>.</p>
+<h2 id="scroll-list">Scroll list</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inside height</td>
+<td>How tall the scrolling part is</td>
+</tr>
+<tr>
+<td>Background, Fill color, Edge color</td>
+<td>Its look</td>
+</tr>
+</tbody></table>
+<p>Rows inside it can be clicked.</p>
+<h2 id="tabs">Tabs</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tab names</td>
+<td>One per line; each tab gets its own page</td>
+</tr>
+<tr>
+<td>Showing page</td>
+<td>Which page you&#39;re designing right now</td>
+</tr>
+</tbody></table>
+<p>Drop elements onto a page to put them on that tab.</p>
+<h2 id="item-slot">Item slot</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Item ID</td>
+<td>Which item it shows (with its tooltip)</td>
+</tr>
+<tr>
+<td>Show how many</td>
+<td>Shows how many you have</td>
+</tr>
+</tbody></table>
+<h2 id="model-and-paperdoll">Model and Paperdoll</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Unit</td>
+<td>Whose model: player, target...</td>
+</tr>
+<tr>
+<td>Turned (degrees)</td>
+<td>Which way the model faces (Model)</td>
+</tr>
+<tr>
+<td>Slot size / Show the model</td>
+<td>Gear slot size, and whether the character shows in the middle (Paperdoll)</td>
+</tr>
+</tbody></table>
+<h2 id="divider-and-color-swatch">Divider and Color swatch</h2>
+<p>A <strong>Divider</strong> is a line with a <strong>Color</strong>. A <strong>Color swatch</strong> shows a color with a <strong>Label</strong>; players click it to pick a color.</p>
+<div class="pager"><a href="/framesmith/designing.html">&larr; Designing</a><a href="/framesmith/logic.html">Logic &rarr;</a></div>
+<footer>Made by Natop (generalwrex) for WoW Forever. Found a bug or have an idea? <a href="https://github.com/Mortarworks/Framesmith/issues/new/choose">Open an issue</a>.</footer>
+</main>
+</div>
+</body>
+</html>

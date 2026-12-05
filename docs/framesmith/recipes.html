@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do I... - Framesmith - Mortarworks</title>
+<meta name="description" content="Small Framesmith logic chains for common addon jobs.">
+<link rel="icon" href="/assets/framesmith-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="has-side">
+<header class="top">
+<a class="brand" href="/"><img src="/assets/mortarworks-64.png" alt=""> Mortarworks</a><span class="crumb">/ <a href="/framesmith/">Framesmith</a></span>
+<span class="grow"></span><nav class="links"><a href="https://www.curseforge.com/wow/addons/framesmith">CurseForge</a><a href="https://github.com/Mortarworks/Framesmith">GitHub</a><a href="https://github.com/Mortarworks/Framesmith/issues">Issues</a></nav><button class="menu" aria-label="Pages" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+</header>
+<div class="wrap"><aside class="side"><div class="side-title"><img src="/assets/framesmith-64.png" alt=""> Framesmith</div><nav><a href="/framesmith/">Overview</a><a href="/framesmith/getting-started.html">Getting started</a><a href="/framesmith/tutorial.html">Tutorial: a test addon</a><div class="side-group">Using it</div><a href="/framesmith/designing.html">Designing</a><a href="/framesmith/properties.html">Elements &amp; properties</a><a href="/framesmith/logic.html">Logic</a><a href="/framesmith/recipes.html" class="on">How do I...</a><a href="/framesmith/tokens.html">Text tokens</a><a href="/framesmith/testing.html">Testing</a><a href="/framesmith/exporting.html">Exporting</a><div class="side-group">More</div><a href="/framesmith/companion.html">Companion app</a><a href="/framesmith/coders.html">For coders</a><a href="/framesmith/commands.html">Commands</a><a href="/framesmith/help.html">Help &amp; FAQ</a></nav></aside>
+<main class="content">
+<h1 id="how-do-i">How do I...</h1>
+<p>Short chains for common jobs. Arrows mean &quot;connect a cable from this box to the next&quot;. Element names are examples; use your own.</p>
+<h2 id="open-and-close-my-window-with-a-slash-command">Open and close my window with a slash command</h2>
+<blockquote>
+<p><strong>Slash Command</strong> <code>/mything</code> → <strong>Toggle</strong> <code>myWindow</code></p>
+</blockquote>
+<p>An exported addon already gets one slash command that opens its windows (set it in <strong>Tools &gt; .toc</strong>). Add this when you want more.</p>
+<h2 id="close-a-window-from-a-button">Close a window from a button</h2>
+<p>Pick the button, and in <strong>Properties</strong> set <strong>On click</strong> to <code>close window</code>. No logic needed.</p>
+<p>Or with logic: <strong>On Click</strong> <code>closeButton</code> → <strong>Hide</strong> <code>myWindow</code>.</p>
+<h2 id="show-more-less">Show more / less</h2>
+<p>Set a button&#39;s <strong>On click</strong> to <code>toggle next</code>: it shows and hides the element right after it in the Elements list.</p>
+<h2 id="do-something-with-what-was-typed-after-the-command">Do something with what was typed after the command</h2>
+<blockquote>
+<p><strong>Slash Command</strong> <code>/mything</code> → <strong>If Value Is</strong> <code>{value}</code> <code>is</code> <code>reset</code><br>
+&nbsp;&nbsp;&nbsp;yes → <strong>Set Variable</strong> <code>count</code> to <code>0</code><br>
+&nbsp;&nbsp;&nbsp;no → <strong>Toggle</strong> <code>myWindow</code></p>
+</blockquote>
+<p><code>{value}</code> is the text after the command: <code>/mything reset</code> gives <code>reset</code>.</p>
+<h2 id="show-something-only-in-combat">Show something only in combat</h2>
+<blockquote>
+<p><strong>On Game Event</strong> <code>PLAYER_REGEN_DISABLED</code> → <strong>Show</strong> <code>combatAlert</code><br>
+<strong>On Game Event</strong> <code>PLAYER_REGEN_ENABLED</code> → <strong>Hide</strong> <code>combatAlert</code></p>
+</blockquote>
+<h2 id="tell-my-guild-when-i-level-up">Tell my guild when I level up</h2>
+<blockquote>
+<p><strong>On Game Event</strong> <code>PLAYER_LEVEL_UP</code> → <strong>Send Chat</strong> <code>Ding {arg1}!</code> to <code>GUILD</code></p>
+</blockquote>
+<p><code>{arg1}</code> is the event&#39;s first value, here the new level. <code>/fsm events</code> shows what each event sends.</p>
+<h2 id="show-a-message-for-a-few-seconds">Show a message for a few seconds</h2>
+<blockquote>
+<p><strong>Show</strong> <code>banner</code> → <strong>Wait</strong> <code>5</code> → <strong>Hide</strong> <code>banner</code></p>
+</blockquote>
+<h2 id="remember-a-setting-between-sessions">Remember a setting between sessions</h2>
+<blockquote>
+<p><strong>On Change</strong> <code>mySlider</code> → <strong>Save Value</strong> <code>size</code> = <code>{value}</code><br>
+<strong>On Load</strong> → <strong>Load Value</strong> <code>size</code> into <code>mySlider</code></p>
+</blockquote>
+<p>Works for checkboxes, sliders, text boxes, dropdowns and more. The saved data is set up in the <code>.toc</code> for you.</p>
+<h2 id="count-something">Count something</h2>
+<blockquote>
+<p><strong>On Click</strong> <code>plusButton</code> → <strong>Add to Variable</strong> <code>count</code> <code>1</code> → <strong>Set Text</strong> <code>countLabel</code> <code>{var.count}</code></p>
+</blockquote>
+<p>Variables last until a <code>/reload</code>. To keep the number, <strong>Save Value</strong> it too.</p>
+<h2 id="a-health-bar">A health bar</h2>
+<p>No logic needed. Add a <strong>Bar</strong>, set <strong>Live value</strong> to <code>{player.health}</code> and <strong>Live max</strong> to <code>{player.healthmax}</code>. Health is a <a href="coders.html#secret-values">secret value</a> on Forever, and bars are allowed to show it.</p>
+<h2 id="text-that-updates-by-itself">Text that updates by itself</h2>
+<p>Use <strong>Live text</strong> on a label or button: <code>{zone} - {time}</code>. It refreshes twice a second; no timer box needed.</p>
+<h2 id="do-something-every-few-seconds">Do something every few seconds</h2>
+<blockquote>
+<p><strong>Every N Seconds</strong> <code>10</code> → <strong>Print</strong> <code>{bags.free} bag slots free</code></p>
+</blockquote>
+<h2 id="sell-gray-items-when-i-open-a-vendor">Sell gray items when I open a vendor</h2>
+<blockquote>
+<p><strong>On Game Event</strong> <code>MERCHANT_SHOW</code> → <strong>Move Items</strong> <code>sell junk</code></p>
+</blockquote>
+<h2 id="put-stuff-in-the-bank">Put stuff in the bank</h2>
+<blockquote>
+<p><strong>On Game Event</strong> <code>BANKFRAME_OPENED</code> → <strong>Move Items</strong> <code>bags to bank</code> <code>cloth</code></p>
+</blockquote>
+<p><code>cloth</code> matches any item with &quot;cloth&quot; in its name. An item ID or <code>*</code> (everything) works too.</p>
+<h2 id="a-big-banner-when-a-boss-dies">A big banner when a boss dies</h2>
+<blockquote>
+<p><strong>On Game Event</strong> <code>ENCOUNTER_END</code> → <strong>If Value Is</strong> <code>{arg5}</code> <code>is</code> <code>1</code><br>
+&nbsp;&nbsp;&nbsp;yes → <strong>Set Text</strong> <code>bossName</code> <code>{arg2}</code> → <strong>Show</strong> <code>banner</code></p>
+</blockquote>
+<p><code>{arg5}</code> is 1 when you won, <code>{arg2}</code> is the boss&#39;s name. The <strong>LootMe</strong> sample does this fully, rares included.</p>
+<h2 id="something-the-boxes-can-39-t-do">Something the boxes can&#39;t do</h2>
+<p>Use a <strong>Run Lua</strong> box. It can use your elements by name: <code>myLabel:SetText(UnitLevel(&quot;player&quot;))</code>. The <a href="coders.html">code window</a> has snippets to start from.</p>
+<div class="pager"><a href="/framesmith/logic.html">&larr; Logic</a><a href="/framesmith/tokens.html">Text tokens &rarr;</a></div>
+<footer>Made by Natop (generalwrex) for WoW Forever. Found a bug or have an idea? <a href="https://github.com/Mortarworks/Framesmith/issues/new/choose">Open an issue</a>.</footer>
+</main>
+</div>
+</body>
+</html>
