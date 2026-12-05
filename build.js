@@ -23,7 +23,7 @@ const PORT = 8795;
 
 // Visitor stats: GoatCounter (no cookies, dashboard with a login at https://<code>.goatcounter.com).
 // Empty = off. Counts page views, plus clicks on links and buttons as events ("click: <where>").
-const GOATCOUNTER = "";
+const GOATCOUNTER = "mortarworks";
 
 function statsScript() {
   if (!GOATCOUNTER) return "";

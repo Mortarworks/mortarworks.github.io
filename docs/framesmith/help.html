@@ -7,6 +7,16 @@
 <meta name="description" content="Answers to common Framesmith questions, and how to report a bug.">
 <link rel="icon" href="/assets/framesmith-64.png">
 <link rel="stylesheet" href="/assets/style.css">
+<script data-goatcounter="https://mortarworks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a, button");
+  if (!a || !window.goatcounter || !window.goatcounter.count) return;
+  var href = a.getAttribute("href") || "";
+  var where = href ? (href.charAt(0) === "#" ? location.pathname + href : href) : (a.getAttribute("aria-label") || a.textContent.trim()).slice(0, 60);
+  window.goatcounter.count({ path: "click: " + where, title: (a.textContent || "").trim().slice(0, 80) + " (on " + location.pathname + ")", event: true });
+});
+</script>
 </head>
 <body class="has-side">
 <header class="top">

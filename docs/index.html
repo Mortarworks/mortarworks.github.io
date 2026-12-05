@@ -7,6 +7,16 @@
 <meta name="description" content="WoW Forever addons and tools by Natop (generalwrex): Framesmith, the in-game addon UI designer, its Windows companion, Addon Mockery Forever, Scrollkeeper and WoWSims Gear Sync.">
 <link rel="icon" href="/assets/mortarworks-64.png">
 <link rel="stylesheet" href="/assets/style.css">
+<script data-goatcounter="https://mortarworks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a, button");
+  if (!a || !window.goatcounter || !window.goatcounter.count) return;
+  var href = a.getAttribute("href") || "";
+  var where = href ? (href.charAt(0) === "#" ? location.pathname + href : href) : (a.getAttribute("aria-label") || a.textContent.trim()).slice(0, 60);
+  window.goatcounter.count({ path: "click: " + where, title: (a.textContent || "").trim().slice(0, 80) + " (on " + location.pathname + ")", event: true });
+});
+</script>
 </head>
 <body>
 <header class="top">
