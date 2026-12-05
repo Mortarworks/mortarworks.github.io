@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing - Framesmith - Mortarworks</title>
+<meta name="description" content="Elements, nesting, anchors, guides and properties in Framesmith.">
+<link rel="icon" href="/assets/framesmith-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="has-side">
+<header class="top">
+<a class="brand" href="/"><img src="/assets/mortarworks-64.png" alt=""> Mortarworks</a><span class="crumb">/ <a href="/framesmith/">Framesmith</a></span>
+<span class="grow"></span><nav class="links"><a href="https://www.curseforge.com/wow/addons/framesmith">CurseForge</a><a href="https://github.com/Mortarworks/Framesmith">GitHub</a><a href="https://github.com/Mortarworks/Framesmith/issues">Issues</a></nav><button class="menu" aria-label="Pages" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+</header>
+<div class="wrap"><aside class="side"><div class="side-title"><img src="/assets/framesmith-64.png" alt=""> Framesmith</div><nav><a href="/framesmith/">Overview</a><a href="/framesmith/getting-started.html">Getting started</a><a href="/framesmith/tutorial.html">Tutorial: a test addon</a><div class="side-group">Using it</div><a href="/framesmith/designing.html" class="on">Designing</a><a href="/framesmith/properties.html">Elements &amp; properties</a><a href="/framesmith/logic.html">Logic</a><a href="/framesmith/recipes.html">How do I...</a><a href="/framesmith/tokens.html">Text tokens</a><a href="/framesmith/testing.html">Testing</a><a href="/framesmith/exporting.html">Exporting</a><div class="side-group">More</div><a href="/framesmith/companion.html">Companion app</a><a href="/framesmith/coders.html">For coders</a><a href="/framesmith/commands.html">Commands</a><a href="/framesmith/help.html">Help &amp; FAQ</a></nav></aside>
+<main class="content">
+<h1 id="designing">Designing</h1>
+<p>Everything you place is a real game frame, right on your screen. What you see while designing is what your addon will look like.</p>
+<p><a class="pic" href="/assets/framesmith/1-design.png" target="_blank" rel="noopener"><img src="/assets/framesmith/1-design.png" alt="Designing right on the game screen" loading="lazy"></a></p>
+<h2 id="adding-elements">Adding elements</h2>
+<p>Open the <strong>Toolbox</strong> (left). Every element is a tile with a small real one of it, grouped, with a search box.</p>
+<ul>
+<li><strong>Drag</strong> a tile to where you want it.</li>
+<li><strong>Click</strong> a tile to add it inside the picked frame.</li>
+</ul>
+<h2 id="the-elements">The elements</h2>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Frame</td>
+<td>A plain box to hold other things</td>
+</tr>
+<tr>
+<td>Window</td>
+<td>A frame with a title bar, a close button, and it can be dragged</td>
+</tr>
+<tr>
+<td>Button</td>
+<td>Panel button, close X, icon button, or plain</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Text</td>
+</tr>
+<tr>
+<td>Checkbox</td>
+<td>On / off</td>
+</tr>
+<tr>
+<td>Text box</td>
+<td>One line the player types into</td>
+</tr>
+<tr>
+<td>Text area</td>
+<td>Several lines to type into</td>
+</tr>
+<tr>
+<td>Radio group</td>
+<td>Pick one of a few choices</td>
+</tr>
+<tr>
+<td>Color swatch</td>
+<td>Shows a color, click it to pick one</td>
+</tr>
+<tr>
+<td>Bar</td>
+<td>A status bar, like a health or progress bar</td>
+</tr>
+<tr>
+<td>Picture</td>
+<td>An icon or texture. Can be round, or a live portrait of a unit.</td>
+</tr>
+<tr>
+<td>Divider</td>
+<td>A line</td>
+</tr>
+<tr>
+<td>Slider</td>
+<td>Pick a number by dragging</td>
+</tr>
+<tr>
+<td>Dropdown</td>
+<td>Pick from a list</td>
+</tr>
+<tr>
+<td>Scroll list</td>
+<td>A list that scrolls. Rows can be clicked.</td>
+</tr>
+<tr>
+<td>Tabs</td>
+<td>Several pages in one frame</td>
+</tr>
+<tr>
+<td>Item slot</td>
+<td>Shows an item, with its count and tooltip</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>A 3D model</td>
+</tr>
+<tr>
+<td>Paperdoll</td>
+<td>Your character with their gear</td>
+</tr>
+</tbody></table>
+<h2 id="ready-made-pieces">Ready-made pieces</h2>
+<p>The Toolbox also has whole pieces, already put together:</p>
+<ul>
+<li><strong>Settings window</strong>, <strong>Yes / No dialog</strong>, <strong>List window</strong>, <strong>Tabbed window</strong>, <strong>Tooltip box</strong></li>
+<li><strong>Unit frame</strong>: looks like the game&#39;s player frame, with a round portrait, live name, health and mana</li>
+<li><strong>Action bar</strong></li>
+</ul>
+<p>Use one as it is, or as a starting point. Your own pieces can be saved too, and so can <strong>styles</strong> (colors and fonts you reuse).</p>
+<h2 id="moving-and-sizing">Moving and sizing</h2>
+<ul>
+<li>Drag an element to move it. Drag the <strong>gold grips</strong> on its sides and corners to resize it.</li>
+<li>Everything <strong>snaps to the grid</strong>. Change the grid size (2 to 64 px) in the View menu or with <code>/fsm grid 8</code>.</li>
+<li>While you drag, <strong>guide lines</strong> show when your edges or middles line up with another element. <strong>Gold dots</strong> mark where two sides touch.</li>
+<li><strong>Arrow keys</strong> move the picked element 1 px. Hold <strong>Shift</strong> for a whole grid step.</li>
+<li><strong>Edit &gt; Line up...</strong> lines up edges or middles, spreads things out with even gaps, or makes them the same size.</li>
+</ul>
+<h2 id="picking-several">Picking several</h2>
+<p><strong>Ctrl+click</strong> or <strong>Shift+click</strong> adds to what&#39;s picked. <strong>Ctrl+A</strong> picks everything. Right-click an element for its menu.</p>
+<h2 id="nesting">Nesting</h2>
+<p>Drop an element onto a frame to put it <strong>inside</strong> that frame. It then moves with it, hides with it, and is clipped to it. Hold <strong>Alt</strong> while dropping to keep it out.</p>
+<p>The <strong>Elements</strong> panel shows the tree. Use <strong>Up / Down</strong> to reorder, <strong>In / Out</strong> to nest, and <strong>Copy / Delete</strong>.</p>
+<h2 id="anchors">Anchors</h2>
+<p>An anchor says which of an element&#39;s 9 points (corners, sides, middle) sticks to which point of its frame or of a sibling. Set it in <strong>Properties</strong>. Anchoring to a sibling keeps things together when one of them changes size.</p>
+<h2 id="properties">Properties</h2>
+<p>The <strong>Properties</strong> panel changes the picked element:</p>
+<ul>
+<li>Text, fonts, size, colors (with a color picker)</li>
+<li>Pictures, with an icon picker that has pages and a search</li>
+<li>What a button does, and a tooltip</li>
+<li>Layer (strata and level), start hidden, see-through</li>
+<li><strong>Live text</strong>: text that keeps itself up to date, like <code>{player.health}</code> (see <a href="tokens.html">Text tokens</a>)</li>
+</ul>
+<h2 id="projects">Projects</h2>
+<p>Each design is a <strong>project</strong>, saved as you go. <strong>File &gt; Projects</strong> (or <code>/fsm projects</code>) opens, copies, renames and deletes them.</p>
+<h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+<p>Shortcuts only work while your mouse is over your design or Framesmith&#39;s windows, so they never get in the way of playing.</p>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td>
+<td>Undo</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Y</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td>
+<td>Redo</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd></td>
+<td>Copy / paste</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>D</kbd></td>
+<td>Duplicate</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>A</kbd></td>
+<td>Pick everything</td>
+</tr>
+<tr>
+<td><kbd>Delete</kbd></td>
+<td>Delete what&#39;s picked</td>
+</tr>
+<tr>
+<td>Arrow keys</td>
+<td>Move 1 px (with <kbd>Shift</kbd>: one grid step)</td>
+</tr>
+<tr>
+<td><kbd>Escape</kbd></td>
+<td>Pick nothing</td>
+</tr>
+</tbody></table>
+<div class="pager"><a href="/framesmith/tutorial.html">&larr; Tutorial: a test addon</a><a href="/framesmith/properties.html">Elements &amp; properties &rarr;</a></div>
+<footer>Made by Natop (generalwrex) for WoW Forever. Found a bug or have an idea? <a href="https://github.com/Mortarworks/Framesmith/issues/new/choose">Open an issue</a>.</footer>
+</main>
+</div>
+</body>
+</html>

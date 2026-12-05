@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exporting - Framesmith - Mortarworks</title>
+<meta name="description" content="Turn your Framesmith design into a real addon, a .lua file or a shareable string.">
+<link rel="icon" href="/assets/framesmith-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="has-side">
+<header class="top">
+<a class="brand" href="/"><img src="/assets/mortarworks-64.png" alt=""> Mortarworks</a><span class="crumb">/ <a href="/framesmith/">Framesmith</a></span>
+<span class="grow"></span><nav class="links"><a href="https://www.curseforge.com/wow/addons/framesmith">CurseForge</a><a href="https://github.com/Mortarworks/Framesmith">GitHub</a><a href="https://github.com/Mortarworks/Framesmith/issues">Issues</a></nav><button class="menu" aria-label="Pages" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+</header>
+<div class="wrap"><aside class="side"><div class="side-title"><img src="/assets/framesmith-64.png" alt=""> Framesmith</div><nav><a href="/framesmith/">Overview</a><a href="/framesmith/getting-started.html">Getting started</a><a href="/framesmith/tutorial.html">Tutorial: a test addon</a><div class="side-group">Using it</div><a href="/framesmith/designing.html">Designing</a><a href="/framesmith/properties.html">Elements &amp; properties</a><a href="/framesmith/logic.html">Logic</a><a href="/framesmith/recipes.html">How do I...</a><a href="/framesmith/tokens.html">Text tokens</a><a href="/framesmith/testing.html">Testing</a><a href="/framesmith/exporting.html" class="on">Exporting</a><div class="side-group">More</div><a href="/framesmith/companion.html">Companion app</a><a href="/framesmith/coders.html">For coders</a><a href="/framesmith/commands.html">Commands</a><a href="/framesmith/help.html">Help &amp; FAQ</a></nav></aside>
+<main class="content">
+<h1 id="exporting">Exporting</h1>
+<p>The game can&#39;t save files, so Framesmith shows you the code and you copy it out. The free <a href="companion.html">Companion app</a> can do the copying for you.</p>
+<p><a class="pic" href="/assets/framesmith/4-export.png" target="_blank" rel="noopener"><img src="/assets/framesmith/4-export.png" alt="The Export window" loading="lazy"></a></p>
+<p>Open <strong>File &gt; Export</strong> (or <code>/fsm export</code>). It has tabs:</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Lua file</strong></td>
+<td>Your design as Lua, to paste into an addon you already have</td>
+</tr>
+<tr>
+<td><strong>Addon: .toc</strong></td>
+<td>The <code>.toc</code> file for a whole new addon</td>
+</tr>
+<tr>
+<td><strong>Addon: .lua</strong></td>
+<td>The code for that addon</td>
+</tr>
+<tr>
+<td><strong>Design string</strong></td>
+<td>A design string to share. Others paste it into <strong>Import</strong>.</td>
+</tr>
+</tbody></table>
+<p>The code is clean and commented, so you can read it and keep working on it by hand.</p>
+<h2 id="playing-with-what-you-made">Playing with what you made</h2>
+<ol>
+<li><strong>File &gt; Export</strong>, then the <strong>Addon</strong> tabs.</li>
+<li>Make a folder with your addon&#39;s name in <code>World of Warcraft\_forever_\Interface\AddOns</code>.</li>
+<li>Save each file from the Export window into that folder, with the name the window shows (click in the box, <kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>C</kbd>, paste into a text editor, save).</li>
+<li>Restart the game. Your addon is in the AddOns list like any other.</li>
+</ol>
+<p>After that, changes to files that already exist only need a <code>/reload</code>.</p>
+<h2 id="one-file-or-many">One file or many</h2>
+<p><strong>Tools &gt; Files</strong> (or <code>/fsm files</code>) picks how the addon&#39;s code is laid out:</p>
+<ul>
+<li><strong>One file</strong>: everything in one <code>.lua</code>. Simplest.</li>
+<li><strong>Split into files</strong>: startup in <code>Core\Init.lua</code>, a <code>UI\&lt;Window&gt;.lua</code> per window, and your logic in <code>Core\Logic.lua</code>. Every path can be changed.</li>
+</ul>
+<p>The <code>.toc</code> lists the files in the right order for you.</p>
+<h2 id="the-toc">The .toc</h2>
+<p><strong>Tools &gt; .toc</strong> (or <code>/fsm toc</code>) edits the <code>.toc</code>: title, notes, author, version, saved data, icon, category, dependencies and every other field a <code>.toc</code> can have. There are ready-made templates, or you can type the <code>.toc</code> by hand.</p>
+<h2 id="more-you-can-add">More you can add</h2>
+<ul>
+<li><strong>Translations</strong> (Tools &gt; Translations): your texts in other languages.</li>
+<li><strong>A minimap button</strong> and an addon compartment entry for your addon.</li>
+<li><strong>Publishing files</strong>: <code>.pkgmeta</code>, a GitHub release workflow, README and CHANGELOG, for putting your addon on CurseForge.</li>
+<li><strong>What changed since the export</strong> (Tools menu): so you know what to copy again.</li>
+</ul>
+<h2 id="import">Import</h2>
+<p><strong>File &gt; Import</strong> (or <code>/fsm import</code>) reads a design back in: exported code, a design string, or an exported addon&#39;s <code>Design.lua</code>. Nothing you import ever runs; Framesmith only reads it.</p>
+<p>Exported addons keep their design in <strong>Design.lua</strong> (it isn&#39;t loaded by the game), so you can pick the project back up any time.</p>
+<div class="pager"><a href="/framesmith/testing.html">&larr; Testing</a><a href="/framesmith/companion.html">Companion app &rarr;</a></div>
+<footer>Made by Natop (generalwrex) for WoW Forever. Found a bug or have an idea? <a href="https://github.com/Mortarworks/Framesmith/issues/new/choose">Open an issue</a>.</footer>
+</main>
+</div>
+</body>
+</html>
