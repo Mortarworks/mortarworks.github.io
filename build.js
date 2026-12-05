@@ -112,8 +112,7 @@ function layout(page, nav) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(page.meta.description || "WoW Forever addons and tools by Natop (generalwrex).")}">
 <link rel="icon" href="${sec ? sec.icon : "/assets/mortarworks-64.png"}">
-<link rel="stylesheet" href="/assets/style.css">
-${statsScript()}
+<link rel="stylesheet" href="/assets/style.css">${statsScript() ? "\n" + statsScript() : ""}
 </head>
 <body${sec ? ' class="has-side"' : ""}>
 <header class="top">
