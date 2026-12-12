@@ -49,7 +49,7 @@
 </div>
 <aside>
   <div class="card"><h3>Prints (your sliced files)</h3><div id="files"></div>
-    <div class="btns" style="margin-top:8px"><button class="go" id="play">▶ Fake print it</button><button id="pause">❚❚ Pause</button><button class="stop" id="stop">■ Stop</button></div><label id="mirrorrow" style="display:none!important;display:flex;gap:8px;align-items:center;margin-top:8px;cursor:pointer"><input type="checkbox" id="mirror"> Link to my real printer (read-only)</label></div>
+    <div class="btns" style="margin-top:8px"><button class="go" id="play">▶ Fake print it</button><button id="pause">❚❚ Pause</button><button class="stop" id="stop">■ Stop</button></div><label id="mirrorrow" style="display:flex;gap:8px;align-items:center;margin-top:8px;cursor:pointer"><input type="checkbox" id="mirror"> Link to Natop's real printer (watch only)</label></div>
   <div class="card"><h3>Speed</h3>
     <input type="range" id="speed" min="0" max="3.7" step="0.01" value="2">
     <div class="row"><span id="speedv"></span><span id="speedeta" class="warn"></span></div>
@@ -60,7 +60,7 @@
     <div class="row"><span>Filament</span><span><input type="color" id="fil" value="#f2efe8"> <button id="rainbow">🌈 rainbow layers</button></span></div>
     <div class="row"><span>Swatches</span><span class="btns" id="sw"></span></div></div>
   <div class="card"><h3>Printer buttons (fake)</h3>
-    <div class="btns"><button data-g="G28">Home</button><button data-g="BED_MESH_CALIBRATE">Mesh</button>
+    <div class="btns"><button data-g="G28&#10;G90&#10;G1 Z210 F1200">Home</button><button data-g="BED_MESH_CALIBRATE">Mesh</button>
       <button data-g="G91&#10;G1 Z-10 F600&#10;G90">Bed up 10</button><button data-g="G91&#10;G1 Z10 F600&#10;G90">Bed down 10</button>
       <button data-g="M104 S220&#10;M140 S55">Heat PLA</button><button data-g="M104 S0&#10;M140 S0">Cool</button></div>
     <div class="row" style="margin-top:6px"><span>Nozzle</span><span id="tn"></span></div>
@@ -244,8 +244,8 @@ addEventListener('resize', resize); resize();
 let S = null, page = 'home', toast = '', toastT = 0;
 const gcode = g => fetch('/printer/gcode/script?script=' + encodeURIComponent(g));
 const SCREEN_BTNS = {
-  home: [['Home', () => gcode('G28')], ['Heat PLA', () => gcode('M104 S220\nM140 S55')], ['Cool', () => gcode('M104 S0\nM140 S0')], ['Move', () => page = 'move'], ['Print', () => page = 'files'], ['Mesh', () => gcode('BED_MESH_CALIBRATE')]],
-  move: [['Bed ↑ 1', () => gcode('G91\nG1 Z-1 F600\nG90')], ['Bed ↑ 10', () => gcode('G91\nG1 Z-10 F600\nG90')], ['Bed ↓ 10', () => gcode('G91\nG1 Z10 F600\nG90')], ['Bed ↓ 50', () => gcode('G91\nG1 Z50 F600\nG90')], ['Home', () => gcode('G28')], ['◀ Back', () => page = 'home']],
+  home: [['Home', () => gcode('G28\nG90\nG1 Z210 F1200')], ['Heat PLA', () => gcode('M104 S220\nM140 S55')], ['Cool', () => gcode('M104 S0\nM140 S0')], ['Move', () => page = 'move'], ['Print', () => page = 'files'], ['Mesh', () => gcode('BED_MESH_CALIBRATE')]],
+  move: [['Bed ↑ 1', () => gcode('G91\nG1 Z-1 F600\nG90')], ['Bed ↑ 10', () => gcode('G91\nG1 Z-10 F600\nG90')], ['Bed ↓ 10', () => gcode('G91\nG1 Z10 F600\nG90')], ['Bed ↓ 50', () => gcode('G91\nG1 Z50 F600\nG90')], ['Home', () => gcode('G28\nG90\nG1 Z210 F1200')], ['◀ Back', () => page = 'home']],
   printing: [['Pause', () => fetch('/sim/ctl?do=pause')], ['Resume', () => fetch('/sim/ctl?do=resume')], ['Stop', () => fetch('/sim/ctl?do=stop')], ['Faster', () => fetch('/sim/ctl?speed=' + Math.min(5000, (S?.speed || 100) * 2))], ['Slower', () => fetch('/sim/ctl?speed=' + Math.max(1, (S?.speed || 100) / 2))], ['◀ Back', () => page = 'home']],
 };
 function screenButtons() {
