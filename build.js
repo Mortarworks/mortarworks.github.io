@@ -18,7 +18,10 @@ const http = require("http");
 const { marked } = require("marked");
 
 const SRC = path.join(__dirname, "src");
-const OUT = path.join(__dirname, "docs");
+// A preview copy can live under a folder of the real site: BASE=/newsite OUT=preview\newsite node build.js
+// (every local link gets the folder in front, and the pages ask search engines not to list them).
+const BASE = (process.env.BASE || "").replace(/\/$/, "");
+const OUT = process.env.OUT ? path.resolve(process.env.OUT) : path.join(__dirname, "docs");
 const PORT = Number(process.env.PORT) || 8795;
 
 // The real address of the site. mortarworks.github.io serves the same files as a backup;
@@ -117,7 +120,7 @@ function layout(page, nav) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(page.meta.description || "Mortarworks: WoW Forever addons, tools for addon makers and Android apps by generalwrex (Natop in game).")}">
+${BASE ? '<meta name="robots" content="noindex">\n' : ""}<meta name="description" content="${esc(page.meta.description || "Mortarworks: WoW Forever addons, tools for addon makers and Android apps by generalwrex (Natop in game).")}">
 <link rel="canonical" href="${SITE}${page.url}">
 <link rel="icon" href="${sec ? sec.icon : "/assets/mortarworks-64.png"}">
 <link rel="stylesheet" href="/assets/style.css">${statsScript() ? "\n" + statsScript() : ""}
@@ -180,6 +183,12 @@ function build() {
       if (!known.has(u) && !known.has(u.replace(/\/$/, "/index.html").replace(/^\/$/, "/")))
         bad.push(path.relative(OUT, file) + " -> " + u);
     }
+  }
+  if (BASE) for (const file of walk(OUT).filter(f => f.endsWith(".html") || f.endsWith(".css"))) {
+    const text = fs.readFileSync(file, "utf8")
+      .replace(/(href|src)="\/(?!\/)/g, `$1="${BASE}/`)
+      .replace(/url\(\/(?!\/)/g, `url(${BASE}/`);
+    fs.writeFileSync(file, text);
   }
   console.log(`built ${pages} pages, ${files} files` + (bad.length ? `\nBROKEN LINKS:\n  ${bad.join("\n  ")}` : ", links ok"));
   return bad.length;
