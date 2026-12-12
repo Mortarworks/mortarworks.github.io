@@ -26,6 +26,7 @@ const PORT = Number(process.env.PORT) || 8795;
 
 // The real address of the site. mortarworks.github.io serves the same files as a backup;
 // every page names this one as canonical so search results point here.
+const CSS_V = require("crypto").createHash("md5").update(fs.readFileSync(path.join(__dirname, "src", "assets", "style.css"))).digest("hex").slice(0, 8);
 const SITE = "https://mortarworks.dev";
 
 // Visitor stats: GoatCounter (no cookies, dashboard with a login at https://<code>.goatcounter.com).
@@ -123,7 +124,7 @@ function layout(page, nav) {
 ${BASE ? '<meta name="robots" content="noindex">\n' : ""}<meta name="description" content="${esc(page.meta.description || "Mortarworks: WoW Forever addons, tools for addon makers and Android apps by generalwrex (Natop in game).")}">
 <link rel="canonical" href="${SITE}${page.url}">
 <link rel="icon" href="${sec ? sec.icon : "/assets/mortarworks-64.png"}">
-<link rel="stylesheet" href="/assets/style.css">${statsScript() ? "\n" + statsScript() : ""}
+<link rel="stylesheet" href="/assets/style.css?v=${CSS_V}">${statsScript() ? "\n" + statsScript() : ""}
 </head>
 <body${sec ? ' class="has-side"' : ""}>
 <header class="top">
