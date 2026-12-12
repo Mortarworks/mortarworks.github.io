@@ -1,25 +1,40 @@
 ---
 title: Mortarworks
-description: WoW Forever addons and tools by generalwrex (Natop in game): Framesmith, the in-game addon UI designer, its Windows companion, Addon Mockery Forever, Scrollkeeper and WoWSims Gear Sync.
+description: Mortarworks is where everything generalwrex (Natop in game) makes lives: WoW Forever addons, tools for making addons, and apps like the Tonekeeper equalizer for Android.
 ---
 
 <section class="hero">
   <img class="hero-logo" src="/assets/mortarworks-256.png" alt="">
   <div>
     <h1>Mortarworks</h1>
-    <p class="lead">Addons and tools for <strong>WoW Forever</strong>. Build your own addon windows right in the game, test them without the game, and use them with the addons I play with every day.</p>
+    <p class="lead">Hi, I'm generalwrex (Natop in game). Mortarworks is where everything I make lives: addons for <strong>WoW Forever</strong>, tools for building your own, and apps for your phone. More on the way.</p>
     <p class="buttons">
-      <a class="btn" href="/framesmith/getting-started.html">Get started with Framesmith</a>
-      <a class="btn ghost" href="/framesmith/tutorial.html">Build your first addon</a>
+      <a class="btn" href="/projects.html">See all projects</a>
       <a class="btn ghost" href="https://discord.gg/FcyJtQF74K">Join the Discord</a>
     </p>
   </div>
 </section>
 
-<a class="shot" href="/framesmith/"><img src="/assets/home/framesmith-hero.jpg" alt="Framesmith in game: Toolbox and Elements on the left, the design in the middle, Properties and History on the right"></a>
-<p class="caption">Framesmith in game: drag parts from the Toolbox, set them up in Properties, press Test.</p>
+## WoW Forever addons
 
-## Make your own addons
+<p class="area-intro">Addons I play with every day. Free on CurseForge.</p>
+
+<div class="cards">
+  <a class="card" href="https://www.curseforge.com/wow/addons/scrollkeeper">
+    <h3><img src="/assets/home/scrollkeeper-128.png" alt=""> Scrollkeeper</h3>
+    <p>Everything for the mage Comprehension and Decipher scrolls: what you have, what you still need, where to find it, and a board to trade with other mages.</p>
+    <span class="more">CurseForge &rarr;</span>
+  </a>
+  <a class="card" href="https://www.curseforge.com/wow/addons/wowsims-gear-sync">
+    <h3><img src="/assets/home/gearsync-128.png" alt=""> WoWSims Gear Sync</h3>
+    <p>The in-game side of wowsims.com: bring your sim's gear sets in, see what you still need, swap sets with one click and share them with others.</p>
+    <span class="more">CurseForge &rarr;</span>
+  </a>
+</div>
+
+## Make your own WoW addons
+
+<p class="area-intro">Design addon windows in the game, test them without it.</p>
 
 <div class="cards big">
   <a class="card" href="/framesmith/">
@@ -42,19 +57,23 @@ description: WoW Forever addons and tools by generalwrex (Natop in game): Frames
   </a>
 </div>
 
-## Addons to play with
+<a class="shot" href="/framesmith/"><img src="/assets/home/framesmith-hero.jpg" alt="Framesmith in game: Toolbox and Elements on the left, the design in the middle, Properties and History on the right" loading="lazy"></a>
+<p class="caption">Framesmith in game: drag parts from the Toolbox, set them up in Properties, press Test.</p>
+
+## Apps
+
+<p class="area-intro">Stuff that isn't WoW.</p>
 
 <div class="cards">
-  <a class="card" href="https://www.curseforge.com/wow/addons/scrollkeeper">
-    <h3><img src="/assets/home/scrollkeeper-128.png" alt=""> Scrollkeeper</h3>
-    <p>Everything for the mage Comprehension and Decipher scrolls: what you have, what you still need, where to find it, and a board to trade with other mages.</p>
-    <span class="more">CurseForge &rarr;</span>
+  <a class="card" href="/tonekeeper/">
+    <h3><img src="/assets/tonekeeper-64.png" alt=""> Tonekeeper</h3>
+    <p>An audiophile equalizer for Android: 30-band EQ over the live spectrum, Smart EQ, multiband compressor, VU meters, per-song and per-device sound. No ads, ever.</p>
+    <span class="more">Coming to Google Play &rarr;</span>
   </a>
-  <a class="card" href="https://www.curseforge.com/wow/addons/wowsims-gear-sync">
-    <h3><img src="/assets/home/gearsync-128.png" alt=""> WoWSims Gear Sync</h3>
-    <p>The in-game side of wowsims.com: bring your sim's gear sets in, see what you still need, swap sets with one click and share them with others.</p>
-    <span class="more">CurseForge &rarr;</span>
-  </a>
+  <div class="soon">
+    <h3 style="margin-top:0">More coming</h3>
+    <p>I've got more projects cooking. They'll show up here and on the <a href="/projects.html">projects page</a> when they're ready.</p>
+  </div>
 </div>
 
 ## WoWSims
@@ -83,18 +102,8 @@ The sims and the exporter are open source: [github.com/wowsims](https://github.c
 
 ## Come say hi
 
-The [Mortarworks Discord](https://discord.gg/FcyJtQF74K) has help and bug channels for every addon, plus general chat, screenshots and pets. Pick the addons you use when you join and you'll only see those.
-
-## Apps
-
-<div class="cards">
-  <a class="card" href="/tonekeeper/">
-    <h3><img src="/assets/tonekeeper-64.png" alt=""> Tonekeeper</h3>
-    <p>An audiophile equalizer for Android: 30-band EQ over the live spectrum, Smart EQ, multiband compressor, VU meters, per-song and per-device sound. No ads, ever.</p>
-    <span class="more">Coming to Google Play &rarr;</span>
-  </a>
-</div>
+The [Mortarworks Discord](https://discord.gg/FcyJtQF74K) has help and bug channels for every project, plus general chat, screenshots and pets. Pick the projects you use when you join and you'll only see those.
 
 ## Found a problem?
 
-Ask in that addon's **bugs** channel on Discord, or open an issue on its GitHub page (**Issues** at the top of any guide page).
+Ask in that project's **bugs** channel on Discord, or open an issue on its GitHub page (**Issues** at the top of any guide page).

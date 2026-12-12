@@ -94,3 +94,14 @@ footer { margin-top: 28px; color: var(--dim); font-size: 14px; }
   .hero h1 { font-size: 32px; }
   .hero-logo { width: 84px; height: 84px; }
 }
+
+/* site-wide links in the top bar (shown on phones too) */
+.top a.all { font-size: 14px; color: var(--text); }
+.top a.all:hover, .top a.all[aria-current] { color: var(--gold); }
+.has-side .top a.all + .links { border-left: 1px solid var(--line); padding-left: 16px; }
+
+/* home: one row per area */
+.area-intro { color: var(--dim); margin: -4px 0 0; }
+.tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); color: var(--dim); margin-left: 6px; vertical-align: middle; font-weight: 400; }
+.soon { border: 1px dashed var(--line); border-radius: 10px; padding: 16px 18px; color: var(--dim); background: transparent; }
+td img { border: none !important; vertical-align: -4px; margin-right: 4px; }

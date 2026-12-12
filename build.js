@@ -19,7 +19,11 @@ const { marked } = require("marked");
 
 const SRC = path.join(__dirname, "src");
 const OUT = path.join(__dirname, "docs");
-const PORT = 8795;
+const PORT = Number(process.env.PORT) || 8795;
+
+// The real address of the site. mortarworks.github.io serves the same files as a backup;
+// every page names this one as canonical so search results point here.
+const SITE = "https://mortarworks.dev";
 
 // Visitor stats: GoatCounter (no cookies, dashboard with a login at https://<code>.goatcounter.com).
 // Empty = off. Counts page views, plus clicks on links and buttons as events ("click: <where>").
@@ -114,19 +118,20 @@ function layout(page, nav) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(page.meta.description || "WoW Forever addons and tools by generalwrex (Natop in game).")}">
+<meta name="description" content="${esc(page.meta.description || "Mortarworks: WoW Forever addons, tools for addon makers and Android apps by generalwrex (Natop in game).")}">
+<link rel="canonical" href="${SITE}${page.url}">
 <link rel="icon" href="${sec ? sec.icon : "/assets/mortarworks-64.png"}">
 <link rel="stylesheet" href="/assets/style.css">${statsScript() ? "\n" + statsScript() : ""}
 </head>
 <body${sec ? ' class="has-side"' : ""}>
 <header class="top">
 <a class="brand" href="/"><img src="/assets/mortarworks-64.png" alt=""> Mortarworks</a>${crumb}
-<span class="grow"></span>${links}
+<span class="grow"></span><a class="all" href="/projects.html"${page.url === "/projects.html" ? ' aria-current="page"' : ""}>Projects</a>${sec ? "" : `<a class="all" href="https://discord.gg/FcyJtQF74K">Discord</a>`}${links}
 </header>
 <div class="wrap">${side}
 <main class="content">
 ${page.body}${pager}
-<footer>Made by generalwrex (Natop in game) for WoW Forever. Come hang out on <a href="https://discord.gg/FcyJtQF74K">Discord</a>.${bug}</footer>
+<footer>Made by generalwrex (Natop in game) at Mortarworks. Come hang out on <a href="https://discord.gg/FcyJtQF74K">Discord</a>.${bug}</footer>
 </main>
 </div>
 </body>
