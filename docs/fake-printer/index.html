@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Fake Forge Printer</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0d0f12; color: #d8dde3; font: 14px/1.4 "Segoe UI", system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  header { padding: 8px 16px; border-bottom: 1px solid #222831; display: flex; gap: 12px; align-items: center; flex: none; }
+  header b { color: #f0b54a; font-size: 16px; } .tag { background: #3a2a10; color: #f0b54a; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 390px; min-height: 0; }
+  #view { position: relative; min-height: 0; }
+  #view canvas { display: block; width: 100%; height: 100%; }
+  #hud { position: absolute; left: 14px; top: 12px; pointer-events: none; text-shadow: 0 1px 3px #000; }
+  #hud .big { font-size: 28px; font-weight: 700; } #hud .sub { color: #aab3bd; }
+  #tip { position: absolute; right: 14px; top: 12px; color: #6d7782; font-size: 12px; text-align: right; pointer-events: none; }
+  #views { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 6px; flex-wrap: wrap; }
+  #prog { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #1a1f25; } #prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #f0b54a, #d23a2a); }
+  aside { border-left: 1px solid #222831; overflow-y: auto; padding: 10px 12px; }
+  .card { background: #14181d; border: 1px solid #222831; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+  h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: .08em; color: #8b95a1; text-transform: uppercase; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 2px 0; gap: 8px; }
+  .bad { color: #ff6b6b; } .ok { color: #6bd68b; } .warn { color: #f0b54a; }
+  button, select, input[type=color] { background: #1c222a; color: #d8dde3; border: 1px solid #2c3540; border-radius: 6px; padding: 5px 10px; cursor: pointer; font: inherit; }
+  button:hover { border-color: #f0b54a; } button.go { background: #2a4a2a; border-color: #3d6b3d; } button.stop { background: #4a2222; border-color: #6b3333; }
+  button.on { background: #3a2a10; border-color: #f0b54a; color: #f0b54a; }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg { display: inline-flex; } .seg button { border-radius: 0; padding: 3px 8px; font-size: 12px; } .seg button:first-child { border-radius: 6px 0 0 6px; } .seg button:last-child { border-radius: 0 6px 6px 0; }
+  #files { max-height: 210px; overflow-y: auto; }
+  #files div { padding: 5px 8px; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+  #files div:hover { background: #1c222a; } #files div.sel { background: #3a2a10; color: #f0b54a; }
+  #files small { color: #6d7782; white-space: nowrap; }
+  input[type=range] { width: 100%; accent-color: #f0b54a; }
+  #log { height: 130px; overflow: auto; font: 11px Consolas, monospace; background: #0b0d10; border-radius: 6px; padding: 6px; }
+  #log div.err { color: #ff6b6b; } #log div.cmd { color: #8fc1ff; }
+  .conf { position: fixed; width: 9px; height: 14px; top: -20px; z-index: 9; animation: fall 2.6s linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<header><b>Forge Printer</b><span class="tag">FAKE: nothing real moves</span><span id="state"></span><span style="flex:1"></span>
+  start bed <select id="gap"><option value="214">at the bottom</option><option value="60">60 mm down</option><option value="5">5 mm under the nozzle</option></select>
+  <button id="reset">Reset printer</button></header>
+<main>
+<div id="view">
+  <div id="hud"><div class="big" id="pct">ready</div><div class="sub" id="hudsub">pick a print on the right</div></div>
+  <div id="tip">drag = spin · right-drag = slide · wheel = zoom<br>click the printer's screen to use it</div>
+  <div id="views"><button data-v="front">Front</button><button data-v="top">Top</button><button data-v="part">Close on part</button><button data-v="screen">Screen</button><button data-v="guts">Guts</button>
+    <button id="spin">⟳ spin</button></div>
+  <div id="prog"><i id="progb"></i></div>
+</div>
+<aside>
+  <div class="card"><h3>Prints (your sliced files)</h3><div id="files"></div>
+    <div class="btns" style="margin-top:8px"><button class="go" id="play">▶ Fake print it</button><button id="pause">❚❚ Pause</button><button class="stop" id="stop">■ Stop</button></div><label id="mirrorrow" style="display:none!important;display:flex;gap:8px;align-items:center;margin-top:8px;cursor:pointer"><input type="checkbox" id="mirror"> Link to my real printer (read-only)</label></div>
+  <div class="card"><h3>Speed</h3>
+    <input type="range" id="speed" min="0" max="3.7" step="0.01" value="2">
+    <div class="row"><span id="speedv"></span><span id="speedeta" class="warn"></span></div>
+    <div class="btns"><button data-s="1">1x real</button><button data-s="10">10x</button><button data-s="100">100x</button><button data-s="1000">1000x</button><button data-s="5000">ludicrous</button></div></div>
+  <div class="card"><h3>See through</h3><div id="parts"></div>
+    <div class="btns" style="margin-top:6px"><button id="allx">X-ray all</button><button id="allsolid">All solid</button></div></div>
+  <div class="card"><h3>Look</h3>
+    <div class="row"><span>Filament</span><span><input type="color" id="fil" value="#f2efe8"> <button id="rainbow">🌈 rainbow layers</button></span></div>
+    <div class="row"><span>Swatches</span><span class="btns" id="sw"></span></div></div>
+  <div class="card"><h3>Printer buttons (fake)</h3>
+    <div class="btns"><button data-g="G28">Home</button><button data-g="BED_MESH_CALIBRATE">Mesh</button>
+      <button data-g="G91&#10;G1 Z-10 F600&#10;G90">Bed up 10</button><button data-g="G91&#10;G1 Z10 F600&#10;G90">Bed down 10</button>
+      <button data-g="M104 S220&#10;M140 S55">Heat PLA</button><button data-g="M104 S0&#10;M140 S0">Cool</button></div>
+    <div class="row" style="margin-top:6px"><span>Nozzle</span><span id="tn"></span></div>
+    <div class="row"><span>Bed</span><span id="tb"></span></div>
+    <div class="row"><span>Bed under nozzle</span><span id="gapv"></span></div>
+    <div class="row"><span>Load cell</span><span id="loadv"></span></div>
+    <div class="row"><span>Printer thinks Z</span><span id="kz"></span></div></div>
+  <div class="card"><h3>What it was told</h3><div id="log"></div></div>
+</aside>
+</main>
+<script src="sim.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const $ = id => document.getElementById(id);
+const view = $('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio); renderer.shadowMap.enabled = true;
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0d0f12);
+scene.fog = new THREE.Fog(0x0d0f12, 1000, 2000);
+const cam = new THREE.PerspectiveCamera(40, 1, 1, 4000);
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x302820, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(250, 500, 350); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -300, right: 300, top: 300, bottom: -300 }); scene.add(sun);
+const strip = new THREE.PointLight(0xbfd6ff, 0.6, 600); strip.position.set(0, 300, 120); scene.add(strip);
+
+// ---- parts you can show / x-ray / hide ----
+const GROUPS = {};
+const PART_NAMES = { housing: 'Top housing + screen', frame: 'Frame posts', base: 'Base shell', guts: 'Control board + PSU', motion: 'Gantry + head', rods: 'Z rods', bed: 'Bed', part: 'The print' };
+for (const k in PART_NAMES) { GROUPS[k] = new THREE.Group(); GROUPS[k].userData.mats = []; scene.add(GROUPS[k]); }
+function M(c, grp, o = {}) { const m = new THREE.MeshStandardMaterial({ color: c, roughness: .6, metalness: .2, ...o }); m.userData.op = 1; GROUPS[grp].userData.mats.push(m); return m; }
+function box(w, h, d, mat, x, y, z, parent) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m;
+}
+function cyl(r, h, mat, x, y, z, parent, rot) { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 20), mat); m.position.set(x, y, z); if (rot) m.rotation.set(...rot); m.castShadow = true; parent.add(m); return m; }
+// nozzle tip sits at height TIP; the bed's top surface is TIP - gap. Printer X/Y 0..220 -> three x = X-110, z = 110-Y
+const TIP = 240;
+const floor = new THREE.Mesh(new THREE.CircleGeometry(900, 64), new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -62; floor.receiveShadow = true; scene.add(floor);
+
+// base shell (hollow box: 5 walls so you can x-ray into it)
+{ const g = GROUPS.base, m = M(0x1b1d20, 'base');
+  box(380, 4, 360, m, 0, -2, 0, g); box(380, 4, 360, m, 0, -60, 0, g); box(4, 60, 360, m, -188, -31, 0, g); box(4, 60, 360, m, 188, -31, 0, g);
+  box(380, 60, 4, m, 0, -31, -178, g); box(380, 60, 4, m, 0, -31, 178, g);
+  for (const x of [-170, 170]) for (const z of [-160, 160]) cyl(10, 6, M(0x111111, 'base'), x, -64, z, g); }
+// the guts: mainboard, MCU, stepper drivers, PSU, fan, ribbon, blinking LEDs
+const leds = [];
+{ const g = GROUPS.guts;
+  box(170, 3, 120, M(0x0d5a2a, 'guts', { roughness: .4 }), -60, -52, 20, g);                         // PCB
+  const mcu = box(26, 4, 26, M(0x161616, 'guts'), -90, -49, 0, g);                                      // MCU
+  { const c = document.createElement('canvas'); c.width = 128; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#161616'; x.fillRect(0, 0, 128, 128); x.fillStyle = '#bbb'; x.font = 'bold 18px monospace'; x.fillText('STM32', 30, 60); x.font = '13px monospace'; x.fillText('F407VGT6', 26, 84);
+    const lab = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true })); lab.rotation.x = -Math.PI / 2; lab.position.set(-90, -46.9, 0); g.add(lab); GROUPS.guts.userData.mats.push(lab.material); lab.material.userData.op = 1; }
+  for (let i = 0; i < 4; i++) { box(14, 3, 18, M(0x222222, 'guts'), -40 + i * 22, -49, 50, g); box(10, 6, 10, M(0x5a6068, 'guts', { metalness: .9 }), -40 + i * 22, -45, 50, g); }  // stepper drivers + heatsinks
+  for (let i = 0; i < 6; i++) box(10, 8, 6, M(0xeeeeee, 'guts'), -130 + i * 14, -46, 75, g);              // white connectors
+  for (let i = 0; i < 3; i++) cyl(5, 12, M(0x1a3a8a, 'guts'), 5 + i * 12, -44, -25, g);                // caps
+  for (let i = 0; i < 4; i++) { const m = new THREE.MeshBasicMaterial({ color: [0x00ff66, 0x3399ff, 0xff3333, 0xffaa00][i], transparent: true }); m.userData.op = 1; GROUPS.guts.userData.mats.push(m);
+    const l = new THREE.Mesh(new THREE.SphereGeometry(2.2, 10, 8), m); l.position.set(-130 + i * 8, -48, -25); g.add(l); leds.push(l); }
+  box(110, 40, 80, M(0x8a9098, 'guts', { metalness: .7 }), 110, -32, -60, g);                          // PSU
+  { const c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#8a9098'; x.fillRect(0, 0, 256, 96); x.fillStyle = '#222'; x.font = 'bold 26px Segoe UI'; x.fillText('24V  350W', 40, 45); x.font = '16px Segoe UI'; x.fillText('⚡ HIGH VOLTAGE', 60, 75);
+    const lab = new THREE.Mesh(new THREE.PlaneGeometry(100, 38), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true })); lab.rotation.x = -Math.PI / 2; lab.position.set(110, -11.8, -60); g.add(lab); GROUPS.guts.userData.mats.push(lab.material); lab.material.userData.op = 1; }
+  const fan = new THREE.Group(); fan.position.set(110, -32, 30); g.add(fan); box(60, 40, 12, M(0x111111, 'guts'), 0, 0, 0, fan);
+  const blades = new THREE.Group(); blades.position.set(0, 0, 7); fan.add(blades);
+  for (let i = 0; i < 7; i++) { const b = box(4, 22, 1.5, M(0x333333, 'guts'), 0, 9, 0, new THREE.Group()); const p = b.parent; p.rotation.z = i / 7 * Math.PI * 2; blades.add(p); }
+  GROUPS.guts.userData.fan = blades;
+  box(60, 1, 14, M(0x9a9a9a, 'guts'), -60, -48, -70, g); box(14, 1, 60, M(0x9a9a9a, 'guts'), -30, -20, -130, g); // ribbon to the head
+}
+// frame posts + Z rods
+{ const g = GROUPS.frame, m = M(0x1b1d20, 'frame'); for (const [x, z] of [[-180, -170], [180, -170], [-180, 170], [180, 170]]) box(18, 300, 18, m, x, 150, z, g); }
+{ const g = GROUPS.rods, a = M(0xb9bec4, 'rods', { metalness: .8, roughness: .3 }); for (const x of [-60, 60]) cyl(4, 300, a, x, 150, -160, g); cyl(5, 300, M(0x6d7378, 'rods', { metalness: .9 }), 0, 150, -160, g); }
+// top housing + label + touch screen
+const scr = document.createElement('canvas'); scr.width = 480; scr.height = 288; const scrTex = new THREE.CanvasTexture(scr);
+let screenFace;
+{ const g = GROUPS.housing, m = M(0x16181b, 'housing');
+  box(380, 46, 4, m, 0, 318, 178, g); box(380, 46, 4, m, 0, 318, -178, g); box(4, 46, 360, m, -188, 318, 0, g); box(4, 46, 360, m, 188, 318, 0, g);
+  const c = document.createElement('canvas'); c.width = 512; c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#16181b'; x.fillRect(0, 0, 512, 64); x.fillStyle = '#e8e8e8'; x.font = 'bold 34px Segoe UI'; x.fillText('Adventurer 5M', 20, 44);
+  const lm = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true }); lm.userData.op = 1; g.userData.mats.push(lm);
+  const lab = new THREE.Mesh(new THREE.PlaneGeometry(150, 19), lm); lab.position.set(-10, 312, 180.5); g.add(lab);
+  const screen = new THREE.Group(); box(100, 62, 6, M(0x0e0f11, 'housing'), 0, 0, 0, screen);
+  box(30, 50, 14, M(0x0e0f11, 'housing'), 52, 0, -10, screen);   // bracket onto the front-right post
+  const sm = new THREE.MeshBasicMaterial({ map: scrTex, transparent: true }); sm.userData.op = 1; g.userData.mats.push(sm);
+  screenFace = new THREE.Mesh(new THREE.PlaneGeometry(92, 55), sm); screenFace.position.z = 3.1; screen.add(screenFace);
+  screen.position.set(130, 322, 196); screen.rotation.set(-0.08, -0.12, 0); g.add(screen); }   // front-right post at the top, like his
+// CoreXY: Y rails, gantry moves in Y, head in X
+const alu = M(0xb9bec4, 'motion', { metalness: .8, roughness: .3 });
+for (const x of [-165, 165]) cyl(4, 330, alu, x, 290, 0, GROUPS.motion, [Math.PI / 2, 0, 0]);
+const gantry = new THREE.Group(); GROUPS.motion.add(gantry);
+box(345, 14, 22, M(0x0f1012, 'motion'), 0, 290, 0, gantry); cyl(3, 330, alu, 0, 278, 14, gantry, [0, 0, Math.PI / 2]);
+const head = new THREE.Group(); gantry.add(head);
+// print head like his 5M (from his front photo): tall rounded light-grey shell, swirl-grille fan up top, warning sticker,
+// darker lower band with an arch opening; black nozzle block (0.4) + brass tip inside the arch; pink clips on the X rod
+{ const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); return new THREE.CanvasTexture(c); };
+  const flat = (geo, map, x, y, z) => { const m = new THREE.MeshBasicMaterial({ map, transparent: true }); m.userData.op = 1; GROUPS.motion.userData.mats.push(m); const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); head.add(o); return o; };
+  const shell = new THREE.Mesh(new RoundedBoxGeometry(46, 60, 44, 4, 8), M(0xbcc0c4, 'motion', { roughness: .55 })); shell.position.set(0, TIP + 48, 0); shell.castShadow = true; head.add(shell);
+  const band = new THREE.Mesh(new RoundedBoxGeometry(47, 16, 45, 3, 5), M(0x9ca0a5, 'motion', { roughness: .6 })); band.position.set(0, TIP + 17, 0); band.castShadow = true; head.add(band);
+  flat(new THREE.CircleGeometry(16, 48), tex(256, 256, g => { g.fillStyle = '#bcc0c4'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#5d6166'; g.lineWidth = 2;
+    for (let i = 0; i < 40; i++) { const a0 = i / 40 * Math.PI * 2; g.beginPath(); for (let t = 0; t <= 1; t += .05) { const r = 62 + t * 62, a = a0 + t * 1.1; g.lineTo(128 + r * Math.cos(a), 128 + r * Math.sin(a)); } g.stroke(); }
+    g.fillStyle = '#26282b'; g.beginPath(); g.arc(128, 128, 60, 0, 7); g.fill(); g.fillStyle = '#3a3d41'; g.beginPath(); g.arc(128, 128, 4, 0, 7); g.fill(); }), 0, TIP + 56, 22.1);
+  flat(new THREE.PlaneGeometry(28, 6), tex(280, 60, g => { g.fillStyle = '#f4f4f4'; g.fillRect(0, 0, 280, 60);
+    for (let i = 0; i < 3; i++) { const x = 60 + i * 80; g.fillStyle = '#f2d01e'; g.beginPath(); g.moveTo(x, 8); g.lineTo(x + 24, 52); g.lineTo(x - 24, 52); g.closePath(); g.fill(); g.strokeStyle = '#111'; g.lineWidth = 3; g.stroke(); } }), 0, TIP + 33, 22.1);
+  flat(new THREE.PlaneGeometry(16, 15), tex(64, 60, g => { g.fillStyle = '#0c0c0d'; g.beginPath(); g.moveTo(0, 60); g.lineTo(0, 28); g.arc(32, 28, 32, Math.PI, 0); g.lineTo(64, 60); g.fill(); }), 0, TIP + 16.5, 22.6);
+  const blk = box(11, 10, 11, M(0x1a1a1b, 'motion', { roughness: .4 }), 0, TIP + 10, 2, head);
+  flat(new THREE.PlaneGeometry(6, 6), tex(64, 64, g => { g.fillStyle = '#1a1a1b'; g.fillRect(0, 0, 64, 64); g.strokeStyle = '#888'; g.lineWidth = 3; g.beginPath(); g.moveTo(32, 6); g.lineTo(56, 44); g.lineTo(8, 44); g.closePath(); g.stroke(); g.fillStyle = '#999'; g.font = 'bold 15px Segoe UI'; g.textAlign = 'center'; g.fillText('0.4', 32, 60); }), 0, TIP + 10, 7.6);
+  cyl(2.2, 3, M(0xc9a24a, 'motion', { metalness: .9, roughness: .25 }), 0, TIP + 4.5, 2, head);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(3, 3, 6), M(0xc9a24a, 'motion', { metalness: .9, roughness: .25 })); tip.rotation.x = Math.PI; tip.position.set(0, TIP + 1.5, 2); head.add(tip);
+  for (const x of [-24.5, 24.5]) box(3, 5, 6, M(0xd6336c, 'motion'), x, 278, 14, head);   // small pink clips on the lower rod, flush with the head
+}
+const hot = new THREE.PointLight(0xff6020, 0, 60); hot.position.set(0, TIP + 2, 0); head.add(hot);
+// bed + his camera mount
+const bed = GROUPS.bed;
+box(250, 10, 250, M(0x8d9298, 'bed'), 0, -11, 0, bed);
+const peiTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#2c2621'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${150 + Math.random() * 80},${140 + Math.random() * 70},${150 + Math.random() * 90},.18)`; g.fillRect(Math.random() * 512, Math.random() * 512, 1.5, 1.5); }
+  g.fillStyle = '#ddd'; g.font = 'bold 30px Segoe UI'; g.fillText('FLASHFORGE', 160, 440); return new THREE.CanvasTexture(c); })();
+box(230, 4, 230, M(0xffffff, 'bed', { map: peiTex, roughness: .5, metalness: .3 }), 0, -2, 0, bed);
+// his webcam rides on the bed: white mount on the front-left, looking back across the bed at the nozzle
+
+
+// the print (child of the bed so it rides with it)
+const MAX = 800000;
+const pos = new Float32Array(MAX * 6), col = new Float32Array(MAX * 6), zs = new Float32Array(MAX);
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.setDrawRange(0, 0);
+const lineMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true }); lineMat.userData.op = 1; GROUPS.part.userData.mats.push(lineMat);
+const part = new THREE.LineSegments(geo, lineMat); part.frustumCulled = false; GROUPS.part.add(part);
+// path playback: waypoints = each line's start then end; cum = distance along the path (travel moves included)
+const cum = new Float64Array(MAX * 2), tw = new Float64Array(MAX * 2); let headD = 0, wp = 0, playT = 0, lastNow = performance.now();
+let nseg = 0, shown = 0, maxZ = 1, printId = -1, fetching = false, rainbow = false, fil = new THREE.Color('#f2efe8');
+function colorOf(z, out) {
+  if (rainbow) out.setHSL((z / Math.max(maxZ, 1)) * 0.85, 0.85, 0.58);
+  else { out.copy(fil); out.multiplyScalar((z * 5) % 1 < .5 ? 1 : .85); }
+  return out;
+}
+const tmpC = new THREE.Color();
+function recolor() { for (let i = 0; i < nseg; i++) { colorOf(zs[i], tmpC); col.set([tmpC.r, tmpC.g, tmpC.b, tmpC.r, tmpC.g, tmpC.b], i * 6); } geo.attributes.color.needsUpdate = true; }
+function addSegs(list) {
+  for (const s of list) {
+    if (nseg >= MAX) break;
+    const [x0, y0, x1, y1, z] = s, o = nseg * 6;
+    pos[o] = x0 - 110; pos[o + 1] = z; pos[o + 2] = 110 - y0; pos[o + 3] = x1 - 110; pos[o + 4] = z; pos[o + 5] = 110 - y1;
+    zs[nseg] = z; if (z > maxZ) maxZ = z;
+    { const i = nseg * 2, px = nseg ? pos[o - 3] : pos[o], py = nseg ? pos[o - 2] : z, pz = nseg ? pos[o - 1] : pos[o + 2];
+      cum[i] = (nseg ? cum[i - 1] : 0) + Math.hypot(pos[o] - px, z - py, pos[o + 2] - pz);
+      cum[i + 1] = cum[i] + Math.hypot(pos[o + 3] - pos[o], pos[o + 5] - pos[o + 2]);
+      // printer time at each waypoint: line end time from the server, start time split by travel vs line length
+      const tEnd = s[5] ?? (nseg ? tw[i - 1] + 0.05 : 0), tPrev = nseg ? tw[i - 1] : 0, trav = cum[i] - (nseg ? cum[i - 1] : 0), len = cum[i + 1] - cum[i];
+      tw[i] = tPrev + (tEnd - tPrev) * (trav / Math.max(1e-6, trav + len)); tw[i + 1] = Math.max(tEnd, tw[i]); }
+    colorOf(z, tmpC); col.set([tmpC.r, tmpC.g, tmpC.b, tmpC.r, tmpC.g, tmpC.b], o); nseg++;
+  }
+  geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;   // revealed as the nozzle gets there (animation loop)
+}
+// show / x-ray / hide per part
+const looks = JSON.parse(localStorage.getItem('fakeLooks') || '{}');
+function setLook(k, mode) {
+  looks[k] = mode; localStorage.setItem('fakeLooks', JSON.stringify(looks));
+  const g = GROUPS[k]; g.visible = mode !== 'hide';
+  for (const m of g.userData.mats) { const x = mode === 'xray'; m.transparent = true; m.opacity = x ? 0.18 : 1; m.depthWrite = !x; m.needsUpdate = true; }
+  g.traverse(o => { if (o.isMesh) o.castShadow = mode === 'solid'; });
+  document.querySelectorAll(`#parts [data-k="${k}"] button`).forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+}
+$('parts').innerHTML = Object.entries(PART_NAMES).map(([k, n]) => `<div class="row" data-k="${k}"><span>${n}</span><span class="seg"><button data-m="solid">solid</button><button data-m="xray">x-ray</button><button data-m="hide">hide</button></span></div>`).join('');
+document.querySelectorAll('#parts [data-k]').forEach(r => r.querySelectorAll('button').forEach(b => b.onclick = () => setLook(r.dataset.k, b.dataset.m)));
+for (const k in PART_NAMES) setLook(k, looks[k] || 'solid');
+$('allx').onclick = () => { for (const k in PART_NAMES) if (k !== 'part' && k !== 'guts') setLook(k, 'xray'); setLook('part', 'solid'); setLook('guts', 'solid'); };
+$('allsolid').onclick = () => { for (const k in PART_NAMES) setLook(k, 'solid'); };
+// camera presets
+const VIEWS = { front: [[0, 330, 820], [0, 170, 0]], top: [[0, 900, 1], [0, 0, 0]], cam: [[-232, 60, 100], [10, 15, -20], 1], part: [[0, 140, 220], [0, 20, 0], 1],
+  screen: [[140, 335, 330], [130, 322, 196]], guts: [[0, 230, 380], [0, -40, 0]] };
+function setView(v) { const [p, t, onBed] = VIEWS[v]; const b = onBed ? bed.position.y : 0; cam.position.set(p[0], p[1] + b, p[2]); ctl.target.set(t[0], t[1] + b, t[2]);
+  if (v === 'guts') { setLook('base', 'xray'); setLook('guts', 'solid'); } }
+setView('front');
+window.fp = { cam, ctl, bed, THREE };   // for poking at it from devtools
+document.querySelectorAll('#views [data-v]').forEach(b => b.onclick = () => setView(b.dataset.v));
+$('spin').onclick = () => { ctl.autoRotate = !ctl.autoRotate; ctl.autoRotateSpeed = 1.5; $('spin').classList.toggle('on', ctl.autoRotate); };
+function resize() { const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+
+// ---- touch screen: drawn on a canvas, clicks raycast onto it ----
+let S = null, page = 'home', toast = '', toastT = 0;
+const gcode = g => fetch('/printer/gcode/script?script=' + encodeURIComponent(g));
+const SCREEN_BTNS = {
+  home: [['Home', () => gcode('G28')], ['Heat PLA', () => gcode('M104 S220\nM140 S55')], ['Cool', () => gcode('M104 S0\nM140 S0')], ['Move', () => page = 'move'], ['Print', () => page = 'files'], ['Mesh', () => gcode('BED_MESH_CALIBRATE')]],
+  move: [['Bed ↑ 1', () => gcode('G91\nG1 Z-1 F600\nG90')], ['Bed ↑ 10', () => gcode('G91\nG1 Z-10 F600\nG90')], ['Bed ↓ 10', () => gcode('G91\nG1 Z10 F600\nG90')], ['Bed ↓ 50', () => gcode('G91\nG1 Z50 F600\nG90')], ['Home', () => gcode('G28')], ['◀ Back', () => page = 'home']],
+  printing: [['Pause', () => fetch('/sim/ctl?do=pause')], ['Resume', () => fetch('/sim/ctl?do=resume')], ['Stop', () => fetch('/sim/ctl?do=stop')], ['Faster', () => fetch('/sim/ctl?speed=' + Math.min(5000, (S?.speed || 100) * 2))], ['Slower', () => fetch('/sim/ctl?speed=' + Math.max(1, (S?.speed || 100) / 2))], ['◀ Back', () => page = 'home']],
+};
+function screenButtons() {
+  if (S && (S.pstate === 'printing' || S.pstate === 'paused') && page !== 'move') return SCREEN_BTNS.printing;
+  if (page === 'files') return files.slice(0, 5).map(f => [f.name.replace(/\.gcode$/, '').slice(0, 16), () => { sel = f.path; play(); page = 'home'; }]).concat([['◀ Back', () => page = 'home']]);
+  return SCREEN_BTNS[page] || SCREEN_BTNS.home;
+}
+const BTN_RECTS = i => [16 + (i % 3) * 152, 120 + Math.floor(i / 3) * 80, 144, 70];
+function drawScreen() {
+  const g = scr.getContext('2d');
+  g.fillStyle = '#111820'; g.fillRect(0, 0, 480, 288);
+  g.fillStyle = '#1b2633'; g.fillRect(0, 0, 480, 34);
+  g.font = '15px Segoe UI'; g.fillStyle = '#8fc1ff'; g.textAlign = 'left'; g.fillText('Forge Printer', 12, 23);
+  g.textAlign = 'right'; g.fillStyle = '#ffb27a'; g.fillText(S ? `🔥 ${S.nozzle.toFixed(0)}°  ▭ ${S.bed.toFixed(0)}°` : '', 468, 23);
+  g.textAlign = 'left';
+  if (S && (S.pstate === 'printing' || S.pstate === 'paused')) {
+    g.fillStyle = '#e8e8e8'; g.font = 'bold 18px Segoe UI'; g.fillText(S.file.replace(/\.gcode$/, '').slice(0, 30), 14, 62);
+    g.fillStyle = '#2a3442'; g.fillRect(14, 74, 452, 14); g.fillStyle = '#f0b54a'; g.fillRect(14, 74, 452 * S.progress, 14);
+    g.fillStyle = '#aab3bd'; g.font = '14px Segoe UI'; g.fillText(`${Math.round(S.progress * 100)}%  ·  Z ${S.layer.toFixed(2)}  ·  ${Math.round(S.speed)}x${S.pstate === 'paused' ? '  ·  PAUSED' : ''}`, 14, 108);
+  } else {
+    g.fillStyle = '#e8e8e8'; g.font = 'bold 22px Segoe UI'; g.fillText(page === 'files' ? 'Pick a print' : page === 'move' ? 'Move the bed' : (S?.pstate === 'done' ? 'Print done! 🎉' : 'Ready'), 14, 72);
+    g.fillStyle = '#aab3bd'; g.font = '14px Segoe UI'; g.fillText(S ? (S.homed ? 'homed ' + S.homed : 'not homed') + `  ·  bed ${Math.max(0, S.gap).toFixed(1)} mm under nozzle` : '', 14, 100);
+  }
+  screenButtons().forEach(([t], i) => { const [x, y, w, h] = BTN_RECTS(i);
+    g.fillStyle = hoverBtn === i ? '#3a4a5e' : '#24303e'; g.beginPath(); g.roundRect(x, y, w, h, 10); g.fill();
+    g.fillStyle = /Stop/.test(t) ? '#ff8a8a' : '#e8e8e8'; g.font = 'bold 17px Segoe UI'; g.textAlign = 'center'; g.fillText(t, x + w / 2, y + h / 2 + 6); g.textAlign = 'left'; });
+  if (toast && performance.now() - toastT < 1200) { g.fillStyle = 'rgba(240,181,74,.92)'; g.beginPath(); g.roundRect(140, 240, 200, 36, 8); g.fill(); g.fillStyle = '#111'; g.font = 'bold 15px Segoe UI'; g.textAlign = 'center'; g.fillText(toast, 240, 264); g.textAlign = 'left'; }
+  scrTex.needsUpdate = true;
+}
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+let hoverBtn = -1, downAt = null;
+function screenHit(e) {
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(mouse, cam);
+  if (!GROUPS.housing.visible) return -1;
+  const h = ray.intersectObject(screenFace)[0]; if (!h) return -1;
+  const px = h.uv.x * 480, py = (1 - h.uv.y) * 288;
+  return screenButtons().findIndex((_, i) => { const [x, y, w, hh] = BTN_RECTS(i); return px >= x && px <= x + w && py >= y && py <= y + hh; });
+}
+renderer.domElement.addEventListener('pointermove', e => { hoverBtn = screenHit(e); renderer.domElement.style.cursor = hoverBtn >= 0 ? 'pointer' : ''; });
+renderer.domElement.addEventListener('pointerdown', e => downAt = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return;   // a drag, not a tap
+  const i = screenHit(e); if (i < 0) return;
+  const b = screenButtons()[i]; toast = b[0]; toastT = performance.now(); b[1]();
+});
+
+// smooth motion toward the server's state
+const tgt = { x: 110, y: 110, gap: 214 }, cur = { ...tgt };
+let frame = 0;
+renderer.setAnimationLoop(() => {
+  const now = performance.now(), dt = Math.min(0.1, (now - lastNow) / 1000); lastNow = now;
+  const tLast = nseg ? tw[nseg * 2 - 1] : 0, spd = S ? S.speed : 100;
+  if (nseg && (playT < tLast || shown < nseg)) {   // play the print back in printer time x speed, ~0.3 s behind the server so it never stalls
+    if (S && S.pstate === 'paused') {} else playT += dt * spd;
+    if (playT < tLast - spd * 1.0) { playT = tLast - spd * 0.3; wp = 0; }          // fell behind (or joined mid-print): catch up
+    if (playT > tLast) playT = tLast;
+    if (S && S.pstate !== 'printing' && S.pstate !== 'paused') playT = tLast;       // done/stopped: show it all
+    while (wp + 1 < nseg * 2 && tw[wp + 1] <= playT) wp++;
+    const f = wp + 1 < nseg * 2 ? Math.min(1, (playT - tw[wp]) / Math.max(1e-9, tw[wp + 1] - tw[wp])) : 1;
+    const A = (wp >> 1) * 6 + (wp & 1) * 3, nb = wp + 1, B = (nb >> 1) * 6 + (nb & 1) * 3;
+    const lerp = (a, b) => a + (Math.min(nb, nseg * 2 - 1) === wp ? 0 : (b - a) * f);
+    cur.x = lerp(pos[A], pos[B]) + 110; cur.y = 110 - lerp(pos[A + 2], pos[B + 2]); cur.gap = lerp(pos[A + 1], pos[B + 1]);
+    shown = (wp + 1) >> 1; geo.setDrawRange(0, shown * 2);
+  } else if (!S || S.pstate !== 'printing') for (const k in tgt) cur[k] += (tgt[k] - cur[k]) * 0.35;
+  head.position.x = cur.x - 110; gantry.position.z = 110 - cur.y; bed.position.y = TIP - cur.gap; GROUPS.part.position.y = bed.position.y;
+  frame++;
+  const busy = S && (S.busy || S.pstate === 'printing');
+  GROUPS.guts.userData.fan.rotation.z += busy ? 0.6 : 0.15;
+  leds[0].visible = true; leds[1].visible = busy ? frame % 6 < 3 : frame % 60 < 30; leds[2].visible = !!(S && S.error); leds[3].visible = !!(S && (S.nozzle > 50 || S.bed > 40));
+  if (frame % 4 === 0) drawScreen();
+  ctl.update();
+  const W = renderer.domElement.clientWidth, H = renderer.domElement.clientHeight;
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); renderer.render(scene, cam);
+
+});
+
+// ---- side panel ----
+let files = [], sel = null, lastState = '';
+async function loadFiles() {
+  files = await (await fetch('/sim/files')).json();
+  $('files').innerHTML = files.map((f, i) => `<div data-i="${i}" class="${sel === f.path ? 'sel' : ''}" title="${f.folder}"><span>${f.name.replace(/\.gcode$/, '')}</span><small>${(f.size / 1e6).toFixed(1)} MB · ${new Date(f.mtime * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</small></div>`).join('') || '<i>no .gcode files</i>';
+  $('files').querySelectorAll('div[data-i]').forEach(d => { d.onclick = () => { sel = files[d.dataset.i].path; loadFiles(); }; d.ondblclick = play; });
+}
+async function play() { if (!sel && files[0]) sel = files[0].path; if (sel) await fetch('/sim/print?file=' + encodeURIComponent(sel)); }
+$('play').onclick = play;
+$('pause').onclick = () => fetch('/sim/ctl?do=' + ($('pause').dataset.p === 'paused' ? 'resume' : 'pause'));
+$('stop').onclick = () => fetch('/sim/ctl?do=stop');
+$('reset').onclick = () => fetch('/sim/reset?gap=' + $('gap').value);
+const speedOf = () => Math.round(10 ** +$('speed').value);
+let est = 0;
+function showSpeed() { const s = speedOf(); $('speedv').textContent = s + 'x'; $('speedeta').textContent = est ? `${fmt(est)} print → ${fmt(est / s)}` : ''; }
+$('speed').oninput = () => { showSpeed(); fetch('/sim/ctl?speed=' + speedOf()); };
+document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { $('speed').value = Math.log10(+b.dataset.s); $('speed').oninput(); });
+document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => gcode(b.dataset.g));
+$('sw').innerHTML = ['#f2efe8', '#a01818', '#1b1b1b', '#c9a24a', '#004867', '#3d8b3d', '#e86fb0'].map(c => `<button data-c="${c}" style="background:${c};width:24px;height:22px;padding:0"></button>`).join('');
+$('fil').oninput = e => { fil = new THREE.Color(e.target.value); rainbow = false; $('rainbow').classList.remove('on'); recolor(); };
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { $('fil').value = b.dataset.c; $('fil').oninput({ target: $('fil') }); });
+$('rainbow').onclick = () => { rainbow = !rainbow; $('rainbow').classList.toggle('on', rainbow); recolor(); };
+function fmt(s) { s = Math.round(s); if (s < 60) return s + ' s'; if (s < 3600) return Math.floor(s / 60) + ' min ' + (s % 60) + ' s'; return Math.floor(s / 3600) + ' h ' + Math.floor(s % 3600 / 60) + ' min'; }
+function confetti() { for (let i = 0; i < 120; i++) { const d = document.createElement('div'); d.className = 'conf'; d.style.left = Math.random() * 100 + 'vw'; d.style.background = `hsl(${Math.random() * 360},90%,60%)`; d.style.animationDelay = Math.random() * .8 + 's'; document.body.appendChild(d); setTimeout(() => d.remove(), 3600); } }
+async function poll() {
+  try {
+    const s = S = await (await fetch('/sim/state')).json();
+    tgt.x = s.x; tgt.y = s.y; tgt.gap = Math.max(-0.4, s.gap);
+    if (s.print_id !== printId) { printId = s.print_id; nseg = 0; shown = 0; headD = 0; wp = 0; playT = 0; maxZ = 1; geo.setDrawRange(0, 0); }
+    if (!fetching && s.segs > nseg) { fetching = true; try { const p = await (await fetch('/sim/path?from=' + nseg)).json(); if (p.print_id === printId && p.from === nseg) addSegs(p.segs); } finally { fetching = false; } }
+    if (s.pstate === 'done' && lastState === 'printing') confetti();
+    lastState = s.pstate; est = s.est; showSpeed();
+    if (document.activeElement !== $('mirror')) $('mirror').checked = !!s.mirror;
+    document.querySelector('.tag') && (document.querySelector('.tag').textContent = s.mirror ? 'LIVE: your real printer, read-only' : 'FAKE: nothing real moves');
+    if (document.activeElement !== $('speed') && Math.abs(speedOf() - s.speed) > 1) { $('speed').value = Math.log10(s.speed); showSpeed(); }
+    const pct = Math.round(s.progress * 100);
+    $('progb').style.width = pct + '%';
+    $('pause').textContent = s.pstate === 'paused' ? '▶ Resume' : '❚❚ Pause'; $('pause').dataset.p = s.pstate;
+    if (s.pstate === 'idle') { $('pct').textContent = 'ready'; $('hudsub').textContent = 'pick a print on the right, then ▶'; }
+    else { $('pct').textContent = { printing: pct + '%', paused: 'paused ' + pct + '%', done: 'done! 🎉', stopped: 'stopped', stopping: 'stopping…' }[s.pstate] || s.pstate;
+      $('hudsub').innerHTML = `${s.file}<br>layer Z ${s.layer.toFixed(2)} mm · printer time ${fmt(s.sim_t)}${s.est ? ' of ' + fmt(s.est) : ''}`; }
+    hot.intensity = s.nozzle > 150 ? 2 * (s.nozzle / 220) : 0;
+    $('tn').textContent = s.nozzle.toFixed(0) + ' / ' + s.tn + ' °C'; $('tb').textContent = s.bed.toFixed(0) + ' / ' + s.tb + ' °C';
+    $('gapv').textContent = s.gap <= 0 ? 'TOUCHING' : s.gap.toFixed(1) + ' mm'; $('gapv').className = s.gap <= 0 ? 'bad' : s.gap < 5 ? 'warn' : '';
+    $('loadv').textContent = Math.round(s.load) + ' g'; $('loadv').className = s.load > 100 ? 'bad' : 'ok';
+    $('kz').textContent = s.kz.toFixed(2) + (s.homed ? ' (homed ' + s.homed + ')' : ' (not homed)');
+    $('state').innerHTML = s.error ? `<span class="bad">ERROR: ${s.error}</span>` : (s.busy ? '<span class="warn">moving…</span>' : '<span class="ok">idle</span>');
+    const lg = $('log'), atEnd = lg.scrollTop + lg.clientHeight >= lg.scrollHeight - 5;
+    lg.innerHTML = s.log.slice(-80).map(l => `<div class="${l.m.startsWith('!!') ? 'err' : l.m.startsWith('>>') ? 'cmd' : ''}">${new Date(l.t * 1000).toLocaleTimeString()} ${l.m}</div>`).join('');
+    if (atEnd) lg.scrollTop = lg.scrollHeight;
+  } catch (e) {}
+  setTimeout(poll, 120);
+}
+$('mirror').onchange = e => fetch('/sim/mirror?on=' + (e.target.checked ? 1 : 0));
+loadFiles(); setInterval(loadFiles, 15000); poll();
+</script></body></html>

@@ -1,0 +1,68 @@
+[
+ {
+  "name": "Strange Brew coaster",
+  "path": "prints/strange-brew-coaster.bin",
+  "size": 1149912,
+  "mtime": 1797099794.1103532,
+  "folder": "samples",
+  "est": 2716,
+  "tn": 220.0,
+  "tb": 55.0,
+  "segs": 47913
+ },
+ {
+  "name": "Coaster hoop + label + plate",
+  "path": "prints/coaster-hoop-label-plate.bin",
+  "size": 1469016,
+  "mtime": 1797102765.3982008,
+  "folder": "samples",
+  "est": 2440,
+  "tn": 220.0,
+  "tb": 55.0,
+  "segs": 61209
+ },
+ {
+  "name": "Horde coaster",
+  "path": "prints/horde-coaster.bin",
+  "size": 1755048,
+  "mtime": 1797099191.9251893,
+  "folder": "samples",
+  "est": 3531,
+  "tn": 220.0,
+  "tb": 55.0,
+  "segs": 73127
+ },
+ {
+  "name": "Mortarworks keychain",
+  "path": "prints/mortarworks-keychain.bin",
+  "size": 388080,
+  "mtime": 1796782176.3783374,
+  "folder": "samples",
+  "est": 1205,
+  "tn": 220.0,
+  "tb": 55.0,
+  "segs": 16170
+ },
+ {
+  "name": "Pi case fit test",
+  "path": "prints/pi-case-fit-test.bin",
+  "size": 321192,
+  "mtime": 1796864003.4893565,
+  "folder": "samples",
+  "est": 827,
+  "tn": 220.0,
+  "tb": 55.0,
+  "segs": 13383
+ },
+ {
+  "name": "Test square",
+  "path": "prints/test-square.bin",
+  "size": 29472,
+  "mtime": 1796652048.3833609,
+  "folder": "samples",
+  "est": 237,
+  "tn": 0,
+  "tb": 0,
+  "segs": 1228
+ }
+]
