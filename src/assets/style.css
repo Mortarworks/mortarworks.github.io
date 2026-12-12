@@ -241,3 +241,5 @@ td img { border: none !important; vertical-align: -4px; margin-right: 4px; }
   .sc-band-text { width: 100%; top: auto; padding: 20px; }
   .sc-over { padding: 30px 14px 12px; }
 }
+/* room for descenders (the g in games) under the gold text */
+#mw-word { padding: 0 .06em .16em 0; margin-bottom: -.16em; }
