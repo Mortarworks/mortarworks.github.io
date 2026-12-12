@@ -1,0 +1,12 @@
+# Test pages we share (tests.mortarworks.dev, 2026-12-12): one fixed address instead of changing Tailscale URLs.
+# Lives in /srv/tests. www/ is a bind mount (wrex writes to it, scp a folder in): new folders show up without a restart.
+services:
+  web:
+    image: nginx:alpine
+    container_name: tests-web
+    restart: unless-stopped
+    volumes:
+      - ./www:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:8085:80"

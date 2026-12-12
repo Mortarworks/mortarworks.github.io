@@ -1,0 +1,12 @@
+# The Mortarworks website (mortarworks.dev). Same stack on mortarworks-vps (main) and forgepi (backup). Lives in /srv/site.
+# Files come from the site repo's docs/ (L:\AISANDBOX\Mortarworks\site): deploy.ps1 copies the committed copy.
+# GitHub Pages (Mortarworks/mortarworks.github.io) keeps serving the same files as the backup.
+services:
+  web:
+    image: nginx:alpine
+    container_name: site-web
+    restart: unless-stopped
+    volumes:
+      - ./www:/usr/share/nginx/html:ro
+    ports:
+      - "127.0.0.1:8084:80"
