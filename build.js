@@ -88,7 +88,9 @@ function layout(page, nav) {
     crumb = `<span class="crumb">/ <a href="${sec.pages[0].url}">${esc(sec.name)}</a></span>`;
     links = `<nav class="links">` +
       (sec.curse ? `<a href="${sec.curse}">CurseForge</a>` : "") +
-      `<a href="${sec.repo}">GitHub</a><a href="${sec.repo}/issues">Issues</a><a href="https://discord.gg/FcyJtQF74K">Discord</a></nav>` +
+      (sec.play ? `<a href="${sec.play}">Google Play</a>` : "") +
+      (sec.repo ? `<a href="${sec.repo}">GitHub</a><a href="${sec.repo}/issues">Issues</a>` : "") +
+      `<a href="https://discord.gg/FcyJtQF74K">Discord</a></nav>` +
       `<button class="menu" aria-label="Pages" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>`;
     side = `<aside class="side"><div class="side-title"><img src="${sec.icon}" alt=""> ${esc(sec.name)}</div><nav>` +
       sec.pages.map(p => p.group
@@ -103,7 +105,9 @@ function layout(page, nav) {
         `${next ? `<a href="${next.url}">${esc(next.title)} &rarr;</a>` : ""}</div>`;
     }
   }
-  const bug = sec ? ` Found a bug or have an idea? <a href="${sec.repo}/issues/new/choose">Open an issue</a>.` : "";
+  // Sections without a public repo (apps) send bugs to the Discord instead.
+  const bug = !sec ? "" : sec.repo ? ` Found a bug or have an idea? <a href="${sec.repo}/issues/new/choose">Open an issue</a>.`
+    : ` Found a bug or have an idea? Tell me on <a href="https://discord.gg/FcyJtQF74K">Discord</a>.`;
   return `<!doctype html>
 <html lang="en">
 <head>

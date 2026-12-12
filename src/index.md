@@ -85,6 +85,16 @@ The sims and the exporter are open source: [github.com/wowsims](https://github.c
 
 The [Mortarworks Discord](https://discord.gg/FcyJtQF74K) has help and bug channels for every addon, plus general chat, screenshots and pets. Pick the addons you use when you join and you'll only see those.
 
+## Apps
+
+<div class="cards">
+  <a class="card" href="/tonekeeper/">
+    <h3><img src="/assets/tonekeeper-64.png" alt=""> Tonekeeper</h3>
+    <p>An audiophile equalizer for Android: 30-band EQ over the live spectrum, Smart EQ, multiband compressor, VU meters, per-song and per-device sound. No ads, ever.</p>
+    <span class="more">Coming to Google Play &rarr;</span>
+  </a>
+</div>
+
 ## Found a problem?
 
 Ask in that addon's **bugs** channel on Discord, or open an issue on its GitHub page (**Issues** at the top of any guide page).

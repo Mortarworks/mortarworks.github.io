@@ -22,5 +22,13 @@
       { "title": "Commands", "url": "/framesmith/commands.html" },
       { "title": "Help & FAQ", "url": "/framesmith/help.html" }
     ]
+  },
+  "tonekeeper": {
+    "name": "Tonekeeper",
+    "icon": "/assets/tonekeeper-64.png",
+    "pages": [
+      { "title": "Overview", "url": "/tonekeeper/" },
+      { "title": "Privacy policy", "url": "/tonekeeper/privacy.html" }
+    ]
   }
 }

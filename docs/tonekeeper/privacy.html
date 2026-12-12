@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy - Tonekeeper - Mortarworks</title>
+<meta name="description" content="Tonekeeper's privacy policy. It collects nothing, has no ads and no accounts, and everything stays on your phone.">
+<link rel="icon" href="/assets/tonekeeper-64.png">
+<link rel="stylesheet" href="/assets/style.css">
+<script data-goatcounter="https://mortarworks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a, button");
+  if (!a || !window.goatcounter || !window.goatcounter.count) return;
+  var href = a.getAttribute("href") || "";
+  var where = href ? (href.charAt(0) === "#" ? location.pathname + href : href) : (a.getAttribute("aria-label") || a.textContent.trim()).slice(0, 60);
+  window.goatcounter.count({ path: "click: " + where, title: (a.textContent || "").trim().slice(0, 80) + " (on " + location.pathname + ")", event: true });
+});
+</script>
+</head>
+<body class="has-side">
+<header class="top">
+<a class="brand" href="/"><img src="/assets/mortarworks-64.png" alt=""> Mortarworks</a><span class="crumb">/ <a href="/tonekeeper/">Tonekeeper</a></span>
+<span class="grow"></span><nav class="links"><a href="https://discord.gg/FcyJtQF74K">Discord</a></nav><button class="menu" aria-label="Pages" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+</header>
+<div class="wrap"><aside class="side"><div class="side-title"><img src="/assets/tonekeeper-64.png" alt=""> Tonekeeper</div><nav><a href="/tonekeeper/">Overview</a><a href="/tonekeeper/privacy.html" class="on">Privacy policy</a></nav></aside>
+<main class="content">
+<h1 id="tonekeeper-privacy-policy">Tonekeeper privacy policy</h1>
+<p><em>Effective December 11, 2026.</em></p>
+<p>The short version: <strong>Tonekeeper collects nothing.</strong> No accounts, no ads, no tracking, no analytics. Your settings and presets stay on your phone.</p>
+<h2 id="what-tonekeeper-does-not-do">What Tonekeeper does not do</h2>
+<ul>
+<li>It doesn&#39;t collect, store or send any personal data.</li>
+<li>It doesn&#39;t show ads, now or ever, in the free version or in Pro.</li>
+<li>It doesn&#39;t use analytics, crash reporting or tracking services.</li>
+<li>It doesn&#39;t need an account or a sign-in.</li>
+<li>It doesn&#39;t record you. It never uses the microphone.</li>
+</ul>
+<h2 id="permissions-and-why-each-one-is-there">Permissions, and why each one is there</h2>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Audio level (&quot;record audio&quot;)</strong></td>
+<td>Android requires this permission for any app that shows meters of what your phone is playing. Tonekeeper uses it only to draw the spectrum, level and VU meters and to let Smart EQ hear the song&#39;s balance. It reads the audio your phone plays, never the microphone, and nothing is saved or sent anywhere. You can say no: the EQ still works, the meters just stay off.</td>
+</tr>
+<tr>
+<td><strong>Change audio settings</strong></td>
+<td>To apply the equalizer and effects to your phone&#39;s sound.</td>
+</tr>
+<tr>
+<td><strong>Notifications</strong></td>
+<td>To show the &quot;Tonekeeper is on&quot; notification with its Turn off and Next preset buttons. Android needs that notification for an app that keeps working in the background.</td>
+</tr>
+<tr>
+<td><strong>Run in the background / start at boot</strong></td>
+<td>So your sound stays the way you set it after you leave the app or restart the phone.</td>
+</tr>
+<tr>
+<td><strong>Bluetooth (nearby devices)</strong></td>
+<td>Only to read the name of the headphones or speaker you&#39;re using, so each one can have its own preset.</td>
+</tr>
+<tr>
+<td><strong>Notification access</strong> (optional, you turn it on yourself)</td>
+<td>Only to read the title and artist of the song playing, so your favorite songs can have their own sound. Tonekeeper doesn&#39;t read your other notifications, and the song info never leaves your phone.</td>
+</tr>
+<tr>
+<td><strong>Internet</strong></td>
+<td>Used only by Google Play to buy and check Tonekeeper Pro. Tonekeeper itself sends nothing.</td>
+</tr>
+</tbody></table>
+<h2 id="buying-pro">Buying Pro</h2>
+<p>Tonekeeper Pro is bought through Google Play. Google handles the payment under <a href="https://policies.google.com/privacy">Google&#39;s privacy policy</a>. Tonekeeper only asks Google Play whether Pro is owned on this device. It never sees your payment details.</p>
+<h2 id="your-data">Your data</h2>
+<p>Everything you make in Tonekeeper (settings, presets, per-song and per-device choices) is stored only on your phone. Backup copies your presets to your clipboard, so you decide where they go. Uninstalling Tonekeeper deletes all of it.</p>
+<h2 id="children">Children</h2>
+<p>Tonekeeper is not aimed at children and collects no data from anyone, children included.</p>
+<h2 id="changes">Changes</h2>
+<p>If this policy ever changes, the new version will be posted on this page with a new date. The rule stays the same: no ads, no tracking.</p>
+<h2 id="contact">Contact</h2>
+<p>Questions? Ask on the <a href="https://discord.gg/FcyJtQF74K">Mortarworks Discord</a>, or use the developer email on Tonekeeper&#39;s Google Play page.</p>
+<div class="pager"><a href="/tonekeeper/">&larr; Overview</a></div>
+<footer>Made by generalwrex (Natop in game) for WoW Forever. Come hang out on <a href="https://discord.gg/FcyJtQF74K">Discord</a>. Found a bug or have an idea? Tell me on <a href="https://discord.gg/FcyJtQF74K">Discord</a>.</footer>
+</main>
+</div>
+</body>
+</html>
