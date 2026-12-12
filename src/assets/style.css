@@ -267,6 +267,7 @@ td img { border: none !important; vertical-align: -4px; margin-right: 4px; }
 /* Click a picture to see it big */
 .zoomable { cursor: zoom-in; }
 #zoom { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 3vh 3vw; background: rgba(8,8,10,.88); backdrop-filter: blur(6px); opacity: 0; transition: opacity .18s; cursor: zoom-out; }
+#zoom[hidden] { display: none; }
 #zoom.on { opacity: 1; }
 #zoom img { max-width: 100%; max-height: 94vh; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.7); transform: scale(.96); transition: transform .18s; }
 #zoom.on img { transform: scale(1); }
