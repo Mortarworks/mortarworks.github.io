@@ -13,7 +13,7 @@ description: Star Courier, a space trading and courier game. Fly six degrees of 
 
 A space trading and courier game. You fly the **Courier Hauler SC-07** between seven worlds: buy cargo where it's cheap, sell it where it's rare, and get parcels there before the clock runs out. Full six degrees of freedom, planets with real gravity, and you can switch the inertia dampeners off and fly it Newtonian.
 
-It's in **closed alpha** right now while the Steam page goes through Valve's review. Want to hear when it's out? Hop in the [Discord](https://discord.gg/FcyJtQF74K).
+It's in **closed alpha** right now while we wait on Valve to set up the Steam side. Want to hear when it's out? Hop in the [Star Courier Discord](https://discord.gg/bkyx8Pt8sN).
 
 ## What's in it
 
