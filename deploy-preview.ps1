@@ -15,7 +15,7 @@ $code = $LASTEXITCODE
 Remove-Item Env:BASE, Env:OUT
 if ($code) { throw 'build failed' }
 $tar = Join-Path $env:TEMP "mortarworks-$Folder.tar"
-tar -cf $tar -C $out .
+& "$env:SystemRoot\System32\tar.exe" -cf $tar -C $out .
 if ($LASTEXITCODE) { throw 'tar failed' }
 scp -q $tar "forgepi:/tmp/mortarworks-$Folder.tar"
 Remove-Item $tar
