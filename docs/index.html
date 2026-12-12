@@ -31,13 +31,14 @@ document.addEventListener("click", function (e) {
   <div class="mw-text">
     <p class="eyebrow">Mortarworks</p>
     <h1>I build <span class="shine" id="mw-word">things.</span></h1>
-    <p class="lead">I'm generalwrex. Apps for your phone, addons for games, and tools that help other people build theirs. Brick by brick, it all lives here.</p>
+    <p class="lead">I'm generalwrex. Games, apps for your phone, addons, and tools that help other people build their own. Brick by brick, it all lives here.</p>
     <p class="buttons">
       <a class="btn big" href="/projects.html">See everything</a>
       <a class="btn ghost big" href="https://discord.gg/FcyJtQF74K">Join the Discord</a>
     </p>
     <div class="lately">
       <span>Lately</span>
+      <a href="/starcourier/" title="Star Courier"><img src="/assets/starcourier/icon-64.png" alt="Star Courier"></a>
       <a href="/tonekeeper/" title="Tonekeeper"><img src="/assets/tonekeeper-64.png" alt="Tonekeeper"></a>
       <a href="/framesmith/" title="Framesmith"><img src="/assets/framesmith-64.png" alt="Framesmith"></a>
       <a href="https://www.curseforge.com/wow/addons/scrollkeeper" title="Scrollkeeper"><img src="/assets/home/scrollkeeper-128.png" alt="Scrollkeeper"></a>
@@ -48,7 +49,22 @@ document.addEventListener("click", function (e) {
   <img class="mw-logo" src="/assets/mortarworks-256.png" alt="">
 </section>
 
+<a class="sc-band" href="/starcourier/">
+  <img class="sc-band-bg" src="/assets/starcourier/cover.jpg" alt="">
+  <div class="sc-band-text">
+    <img src="/assets/starcourier/logo.png" alt="Star Courier">
+    <p>Fly cargo between seven worlds with real gravity. Six degrees of freedom, dampeners optional, pirates included.</p>
+    <span class="sc-badge">Coming soon to Steam</span>
+  </div>
+</a>
+
 <div class="areas">
+  <a class="area violet" href="/projects.html#games">
+    <span class="icons"><img src="/assets/starcourier/icon-64.png" alt=""></span>
+    <h3>Games</h3>
+    <p>My own games. The first one is a space trucker with real physics.</p>
+    <span class="more">Coming soon to Steam &rarr;</span>
+  </a>
   <a class="area teal" href="/projects.html#apps">
     <span class="icons"><img src="/assets/tonekeeper-64.png" alt=""></span>
     <h3>Apps</h3>
@@ -57,7 +73,7 @@ document.addEventListener("click", function (e) {
   </a>
   <a class="area" href="/projects.html#game-addons">
     <span class="icons"><img src="/assets/home/scrollkeeper-128.png" alt=""><img src="/assets/home/gearsync-128.png" alt=""></span>
-    <h3>Game addons</h3>
+    <h3>WoW addons</h3>
     <p>Addons for World of Warcraft Forever that I use every day, free on CurseForge.</p>
     <span class="more">2 addons &rarr;</span>
   </a>
@@ -107,7 +123,7 @@ document.addEventListener("click", function (e) {
   hero.addEventListener("mouseleave", function () { hero.classList.remove("live"); wall.style.removeProperty("--x"); wall.style.removeProperty("--y"); });
   // I build apps. addons. tools. things.
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var words = ["apps.", "addons.", "tools.", "things."], i = 0;
+  var words = ["games.", "apps.", "addons.", "tools.", "things."], i = 0;
   function next() {
     word.classList.add("out");
     setTimeout(function () {

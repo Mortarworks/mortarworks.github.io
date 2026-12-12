@@ -1,11 +1,22 @@
 ---
 title: Projects
-description: Everything made at Mortarworks by generalwrex (Natop in game): apps, World of Warcraft Forever addons and tools for making addons, with links to each one.
+description: Everything made at Mortarworks by generalwrex (Natop in game): games, apps, World of Warcraft Forever addons and tools for making addons, with links to each one.
 ---
 
 # Projects
 
 Everything I make, in one place. Questions or bugs? The [Discord](https://discord.gg/FcyJtQF74K) has a help and a bugs channel for each one.
+
+## Games
+
+<div class="cards">
+  <a class="card" href="/starcourier/">
+    <img class="thumb" src="/assets/starcourier/cover.jpg" alt="" loading="lazy">
+    <h3><img src="/assets/starcourier/icon-64.png" alt=""> Star Courier <span class="tag">Coming soon to Steam</span></h3>
+    <p>A space trading and courier game: six degrees of freedom, seven worlds with real gravity, cargo, contracts and pirates. In closed alpha.</p>
+    <span class="more">See the game &rarr;</span>
+  </a>
+</div>
 
 ## Apps
 
@@ -22,7 +33,7 @@ Everything I make, in one place. Questions or bugs? The [Discord](https://discor
   </div>
 </div>
 
-## Game addons
+## WoW addons
 
 <p class="area-intro">For World of Warcraft Forever. Free on CurseForge. I'm generalwrex there, Natop in game.</p>
 
