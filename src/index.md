@@ -7,7 +7,7 @@ description: Mortarworks is where everything generalwrex makes lives: apps like 
   <div class="mw-wall" aria-hidden="true"></div>
   <div class="mw-text">
     <p class="eyebrow">Mortarworks</p>
-    <h1>I build <span class="shine">things.</span></h1>
+    <h1>I build <span class="shine" id="mw-word">things.</span></h1>
     <p class="lead">I'm generalwrex. Apps for your phone, addons for games, and tools that help other people build theirs. Brick by brick, it all lives here.</p>
     <p class="buttons">
       <a class="btn big" href="/projects.html">See everything</a>
@@ -70,3 +70,29 @@ description: Mortarworks is where everything generalwrex makes lives: apps like 
   </div>
   <a class="btn" href="https://discord.gg/FcyJtQF74K">Join the Discord</a>
 </section>
+
+<script>
+(function () {
+  var hero = document.querySelector(".mw-hero"), wall = document.querySelector(".mw-wall"), word = document.getElementById("mw-word");
+  if (!hero) return;
+  // the light follows the mouse over the wall, and drifts on its own again when the mouse leaves
+  hero.addEventListener("mousemove", function (e) {
+    var r = hero.getBoundingClientRect();
+    wall.style.setProperty("--x", ((e.clientX - r.left) / r.width * 100) + "%");
+    wall.style.setProperty("--y", ((e.clientY - r.top) / r.height * 100) + "%");
+    hero.classList.add("live");
+  });
+  hero.addEventListener("mouseleave", function () { hero.classList.remove("live"); wall.style.removeProperty("--x"); wall.style.removeProperty("--y"); });
+  // I build apps. addons. tools. things.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var words = ["apps.", "addons.", "tools.", "things."], i = 0;
+  function next() {
+    word.classList.add("out");
+    setTimeout(function () {
+      i = (i + 1) % words.length; word.textContent = words[i]; word.classList.remove("out");
+      setTimeout(next, words[i] === "things." ? 4200 : 1500);
+    }, 260);
+  }
+  setTimeout(next, 2600);
+})();
+</script>

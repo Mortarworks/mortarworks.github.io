@@ -161,10 +161,11 @@ td img { border: none !important; vertical-align: -4px; margin-right: 4px; }
 .mw-wall { position: absolute; inset: 0; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Cg fill='none' stroke='%23e2b94f' stroke-width='1.5'%3E%3Cpath d='M0 .75H72M0 18.75H72M.75 0V18M36.75 18V36'/%3E%3C/g%3E%3C/svg%3E");
   opacity: .55;
-  -webkit-mask-image: radial-gradient(circle 260px at var(--x, 20%) 50%, #000 0%, rgba(0,0,0,.15) 60%, rgba(0,0,0,.06) 100%);
-  mask-image: radial-gradient(circle 260px at var(--x, 20%) 50%, #000 0%, rgba(0,0,0,.15) 60%, rgba(0,0,0,.06) 100%);
+  -webkit-mask-image: radial-gradient(circle 260px at var(--x, 20%) var(--y, 50%), #000 0%, rgba(0,0,0,.15) 60%, rgba(0,0,0,.06) 100%);
+  mask-image: radial-gradient(circle 260px at var(--x, 20%) var(--y, 50%), #000 0%, rgba(0,0,0,.15) 60%, rgba(0,0,0,.06) 100%);
   animation: mw-sweep 9s ease-in-out infinite alternate; }
 @property --x { syntax: "<percentage>"; inherits: false; initial-value: 20%; }
+@property --y { syntax: "<percentage>"; inherits: false; initial-value: 50%; }
 @keyframes mw-sweep { from { --x: 8%; } to { --x: 92%; } }
 .mw-text { position: relative; flex: 1; min-width: 0; }
 .eyebrow { margin: 0 0 6px; color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; }
@@ -204,3 +205,8 @@ td img { border: none !important; vertical-align: -4px; margin-right: 4px; }
   .mw-wall, .shine, .mw-logo { animation: none; }
 }
 
+
+/* light follows the mouse; word swap */
+.mw-hero.live .mw-wall { animation: none; opacity: .8; transition: opacity .3s; }
+#mw-word { display: inline-block; transition: opacity .26s, transform .26s, filter .26s; }
+#mw-word.out { opacity: 0; transform: translateY(14px); filter: blur(4px); }
