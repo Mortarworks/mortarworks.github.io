@@ -4,12 +4,13 @@
 # Publishes the committed site (docs/ at HEAD) to https://mortarworks.dev: mortarworks-vps (main) and forgepi (backup),
 # both /srv/site/www behind nginx (hosting\site). GitHub Pages is the other backup: push main for that.
 #   powershell -ExecutionPolicy Bypass -File L:\AISANDBOX\Mortarworks\site\deploy-site.ps1
+param([string[]]$Hosts = @('mortarworks-vps', 'forgepi'))
 $ErrorActionPreference = 'Stop'
 $repo = $PSScriptRoot
 $tar = Join-Path $env:TEMP 'mortarworks-site.tar'
 git -C $repo archive --format=tar -o $tar HEAD docs
 if ($LASTEXITCODE) { throw 'git archive failed' }
-foreach ($h in 'mortarworks-vps', 'forgepi') {
+foreach ($h in $Hosts) {
   ssh $h 'mkdir -p /srv/site'
   scp -q $tar "${h}:/tmp/mortarworks-site.tar"
   scp -q (Join-Path $repo 'hosting\site\docker-compose.yml') "${h}:/srv/site/docker-compose.yml"
