@@ -9,27 +9,93 @@ description: Tonekeeper, an audiophile equalizer for Android. 30-band EQ over th
     <h1>Tonekeeper</h1>
     <p class="lead">An audiophile equalizer for Android. Every switch, dial, graph and meter you could want, for every app on your phone.</p>
     <p class="buttons">
+      <span class="btn soon-btn">Coming soon to Google Play</span>
       <a class="btn ghost" href="https://discord.gg/FcyJtQF74K">Join the Discord</a>
-      <a class="btn ghost" href="/tonekeeper/privacy.html">Privacy policy</a>
     </p>
   </div>
 </section>
 
-Coming soon to Google Play.
+<img class="tk-banner" src="/assets/tonekeeper/banner.jpg" alt="Tonekeeper: the equalizer over a live spectrum">
 
-## What's in it
+<div class="phones">
+  <figure><img src="/assets/tonekeeper/home.jpg" alt="Tonekeeper Home page"><figcaption>Home</figcaption></figure>
+  <figure><img src="/assets/tonekeeper/eq.jpg" alt="30-band equalizer and Smart EQ"><figcaption>EQ</figcaption></figure>
+  <figure><img src="/assets/tonekeeper/dynamics.jpg" alt="Multiband compressor"><figcaption>Dynamics</figcaption></figure>
+  <figure><img src="/assets/tonekeeper/effects.jpg" alt="Bass boost, virtualizer, loudness, stereo and room"><figcaption>Effects</figcaption></figure>
+  <figure><img src="/assets/tonekeeper/meters.jpg" alt="Spectrum, level and VU meters"><figcaption>Meters</figcaption></figure>
+</div>
 
-- **30-band EQ** drawn right over the live spectrum of the song, so you can see what you're shaping. Drag, paint, double-tap to reset, undo and redo.
-- **Smart EQ** listens to the song and evens out what sticks out or is missing, toward a Warm, Balanced or Bright target.
-- **Multiband compressor and limiter** with live transfer curves, for loudness without crackle.
-- **Bass boost, virtualizer, loudness and room** dials, plus balance and output gain.
-- **Meters:** spectrum, LED level with peak hold, analog VU needles, spectrogram, oscilloscope, loudness and dynamics gauges.
-- **Per-song and per-device sound:** your favorite songs and each pair of headphones, car or speaker get their own preset, switched for you.
-- **Headphone correction:** import an AutoEq curve for your exact headphones.
-- **A Home page you build** from tiles, a full guide, and dark themes only.
+Tonekeeper works on everything that plays sound on your phone: Spotify, YouTube, your podcast app, games. Turn it on once and it just sits there making it sound better.
+
+<div class="tk-row">
+  <img src="/assets/tonekeeper/eq.jpg" alt="">
+  <div>
+
+## A 30-band EQ you can see
+
+The bands are drawn right over the live spectrum of whatever's playing, so you see what you're shaping while you shape it. Drag one band or paint across a bunch, double-tap to reset, undo and redo as much as you want.
+
+**Smart EQ** does it for you: hit Listen, play 20 seconds of music, and it works out which frequencies stick out or are missing and sets the bands to even them out. Pick a Warm, Balanced or Bright target.
+
+  </div>
+</div>
+
+<div class="tk-row flip">
+  <img src="/assets/tonekeeper/dynamics.jpg" alt="">
+  <div>
+
+## Loud without the crackle
+
+A **multiband compressor** splits the sound into low, mid and high and evens out each one on its own, with real knobs for threshold, ratio, attack, release, knee, makeup and gate, and a live curve so you see what it's doing. A **limiter** at the end keeps the loud parts from clipping.
+
+This is how you get a phone speaker loud and still clean.
+
+  </div>
+</div>
+
+<div class="tk-row">
+  <img src="/assets/tonekeeper/effects.jpg" alt="">
+  <div>
+
+## Weight, width and room
+
+**Bass boost**, **virtualizer** and **loudness** dials for weight and space. **Balance** and **output gain** for when one side is off or everything's too quiet. And **room** presets, from a small room up to a large hall and a plate, when you want some air around the sound.
+
+  </div>
+</div>
+
+<div class="tk-row flip">
+  <img src="/assets/tonekeeper/meters.jpg" alt="">
+  <div>
+
+## Meters for days
+
+A spectrum, an LED level meter with peak hold, **analog VU needles**, a spectrogram, an oscilloscope, and loudness and dynamics gauges. Watch your music, or just leave the needles bouncing on the screen. No judgment.
+
+  </div>
+</div>
+
+## It remembers your gear
+
+- **Per-device sound:** your headphones, car, speaker and phone speaker each get their own preset, and Tonekeeper switches to the right one when they connect.
+- **Per-song sound:** that one song that's always too bright? Give it its own setting and it loads every time it plays.
+- **Headphone correction:** import an AutoEq curve for your exact headphones and they sound the way they're supposed to.
+- **Presets:** save, name, back up and restore as many as you want.
+
+## Built your way
+
+- **A Home page you build** out of tiles: put the EQ, the meters, now playing, whatever you use most, right up front.
+- **A full guide** built in, including how to get the phone speaker as loud as it'll go.
+- **Dark themes only.** Your eyes will thank you at 2 AM.
 
 ## Free and Pro
 
-Tonekeeper is free with the 30-band EQ, Smart EQ, presets and meters. Pro is a one-time purchase that adds the dynamics, effects, per-song and per-device sound, headphone import, unlimited presets, the analog meters and all themes. You can try Pro free for 7 days.
+Tonekeeper is free with the 30-band EQ, Smart EQ, presets and meters. That's a full equalizer, not a demo.
 
-**No ads, ever.** Not in the free version, not in Pro.
+**Pro** is a one-time purchase, not a subscription. It adds the dynamics, effects, per-song and per-device sound, headphone import, unlimited presets, the analog meters and all themes. You can try Pro free for 7 days first.
+
+**No ads, ever.** Not in the free version, not in Pro. No accounts either, and nothing about you leaves your phone: see the [privacy policy](/tonekeeper/privacy.html).
+
+## Questions or bugs
+
+Come ask on the [Mortarworks Discord](https://discord.gg/FcyJtQF74K).
