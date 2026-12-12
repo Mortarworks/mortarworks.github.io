@@ -3,20 +3,30 @@ title: Mortarworks
 description: Mortarworks is where everything generalwrex makes lives: apps like the Tonekeeper equalizer for Android, game addons, and tools that help people build their own.
 ---
 
-<section class="hero home">
-  <img class="hero-logo" src="/assets/mortarworks-256.png" alt="">
-  <div>
-    <h1>Mortarworks</h1>
-    <p class="lead">I'm generalwrex, and I build things. Apps for your phone, addons for games, and tools that help other people build theirs. It all lives here.</p>
+<section class="mw-hero">
+  <div class="mw-wall" aria-hidden="true"></div>
+  <div class="mw-text">
+    <p class="eyebrow">Mortarworks</p>
+    <h1>I build <span class="shine">things.</span></h1>
+    <p class="lead">I'm generalwrex. Apps for your phone, addons for games, and tools that help other people build theirs. Brick by brick, it all lives here.</p>
     <p class="buttons">
-      <a class="btn" href="/projects.html">See everything</a>
-      <a class="btn ghost" href="https://discord.gg/FcyJtQF74K">Join the Discord</a>
+      <a class="btn big" href="/projects.html">See everything</a>
+      <a class="btn ghost big" href="https://discord.gg/FcyJtQF74K">Join the Discord</a>
     </p>
+    <div class="lately">
+      <span>Lately</span>
+      <a href="/tonekeeper/" title="Tonekeeper"><img src="/assets/tonekeeper-64.png" alt="Tonekeeper"></a>
+      <a href="/framesmith/" title="Framesmith"><img src="/assets/framesmith-64.png" alt="Framesmith"></a>
+      <a href="https://www.curseforge.com/wow/addons/scrollkeeper" title="Scrollkeeper"><img src="/assets/home/scrollkeeper-128.png" alt="Scrollkeeper"></a>
+      <a href="https://www.curseforge.com/wow/addons/wowsims-gear-sync" title="WoWSims Gear Sync"><img src="/assets/home/gearsync-128.png" alt="WoWSims Gear Sync"></a>
+      <a href="https://github.com/Mortarworks/AddonMockeryForever" title="Addon Mockery Forever"><img src="/assets/mortarworks-64.png" alt="Addon Mockery Forever"></a>
+    </div>
   </div>
+  <img class="mw-logo" src="/assets/mortarworks-256.png" alt="">
 </section>
 
 <div class="areas">
-  <a class="area" href="/projects.html#apps">
+  <a class="area teal" href="/projects.html#apps">
     <span class="icons"><img src="/assets/tonekeeper-64.png" alt=""></span>
     <h3>Apps</h3>
     <p>Phone apps that do their one thing really well. No ads, no accounts, nothing collected.</p>
@@ -28,7 +38,7 @@ description: Mortarworks is where everything generalwrex makes lives: apps like 
     <p>Addons for World of Warcraft Forever that I use every day, free on CurseForge.</p>
     <span class="more">2 addons &rarr;</span>
   </a>
-  <a class="area" href="/projects.html#tools-for-makers">
+  <a class="area ember" href="/projects.html#tools-for-makers">
     <span class="icons"><img src="/assets/framesmith-64.png" alt=""><img src="/assets/mortarworks-64.png" alt=""></span>
     <h3>Tools for makers</h3>
     <p>Design, test and ship your own WoW addons, with or without writing code.</p>

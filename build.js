@@ -87,15 +87,14 @@ function layout(page, nav) {
   const sec = page.section && nav[page.section];
   const title = [page.meta.title, sec && sec.name, "Mortarworks"].filter(Boolean)
     .filter((t, i, a) => a.indexOf(t) === i).join(" - ");
-  let side = "", pager = "", links = "", crumb = "";
+  let side = "", pager = "", links = "", crumb = "", menu = "";
   if (sec) {
-    crumb = `<span class="crumb">/ <a href="${sec.pages[0].url}">${esc(sec.name)}</a></span>`;
-    links = `<nav class="links">` +
-      (sec.curse ? `<a href="${sec.curse}">CurseForge</a>` : "") +
+    crumb = `<a class="crumb" href="${sec.pages[0].url}"><img src="${sec.icon}" alt=""><span>${esc(sec.name)}</span></a>`;
+    const own = (sec.curse ? `<a href="${sec.curse}">CurseForge</a>` : "") +
       (sec.play ? `<a href="${sec.play}">Google Play</a>` : "") +
-      (sec.repo ? `<a href="${sec.repo}">GitHub</a><a href="${sec.repo}/issues">Issues</a>` : "") +
-      `<a href="https://discord.gg/FcyJtQF74K">Discord</a></nav>` +
-      `<button class="menu" aria-label="Pages" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>`;
+      (sec.repo ? `<a href="${sec.repo}">GitHub</a><a href="${sec.repo}/issues">Issues</a>` : "");
+    if (own) links = `<nav class="links">${own}</nav><span class="bar-sep"></span>`;
+    menu = `<button class="menu" aria-label="Pages" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>`;
     side = `<aside class="side"><div class="side-title"><img src="${sec.icon}" alt=""> ${esc(sec.name)}</div><nav>` +
       sec.pages.map(p => p.group
         ? `<div class="side-group">${esc(p.group)}</div>`
@@ -125,8 +124,8 @@ function layout(page, nav) {
 </head>
 <body${sec ? ' class="has-side"' : ""}>
 <header class="top">
-<a class="brand" href="/"><img src="/assets/mortarworks-64.png" alt=""> Mortarworks</a>${crumb}
-<span class="grow"></span><a class="all" href="/projects.html"${page.url === "/projects.html" ? ' aria-current="page"' : ""}>Projects</a>${sec ? "" : `<a class="all" href="https://discord.gg/FcyJtQF74K">Discord</a>`}${links}
+<a class="brand" href="/"><img src="/assets/mortarworks-64.png" alt=""><span>Mortarworks</span></a>${crumb}
+<span class="grow"></span>${links}<nav class="site"><a href="/projects.html"${page.url === "/projects.html" ? ' aria-current="page"' : ""}>Projects</a><a class="gold" href="https://discord.gg/FcyJtQF74K">Discord</a></nav>${menu}
 </header>
 <div class="wrap">${side}
 <main class="content">
