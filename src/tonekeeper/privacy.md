@@ -25,7 +25,6 @@ The short version: **Tonekeeper collects nothing.** No accounts, no ads, no trac
 | **Change audio settings** | To apply the equalizer and effects to your phone's sound. |
 | **Notifications** | To show the "Tonekeeper is on" notification with its Turn off and Next preset buttons. Android needs that notification for an app that keeps working in the background. |
 | **Run in the background / start at boot** | So your sound stays the way you set it after you leave the app or restart the phone. |
-| **Bluetooth (nearby devices)** | Only to read the name of the headphones or speaker you're using, so each one can have its own preset. |
 | **Notification access** (optional, you turn it on yourself) | Only to read the title and artist of the song playing, so your favorite songs can have their own sound. Tonekeeper doesn't read your other notifications, and the song info never leaves your phone. |
 | **Internet** | Used only by Google Play to buy and check Tonekeeper Pro. Tonekeeper itself sends nothing. |
 
