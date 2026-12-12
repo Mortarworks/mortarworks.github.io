@@ -94,7 +94,7 @@ Tonekeeper is free with the 30-band EQ, Smart EQ, presets and meters. That's a f
 
 **Pro** is a one-time purchase, not a subscription. It adds the dynamics, effects, per-song and per-device sound, headphone import, unlimited presets, the analog meters and all themes. You can try Pro free for 7 days first.
 
-**No ads, ever.** Not in the free version, not in Pro. No accounts either, and nothing about you leaves your phone: see the [privacy policy](/tonekeeper/privacy.html).
+**No ads, ever.** Not in the free version, not in Pro. No accounts and no tracking either. If you say yes, it sends anonymous usage stats so I can see which features people use, and you can turn that off any time: see the [privacy policy](/tonekeeper/privacy.html).
 
 ## Questions or bugs
 

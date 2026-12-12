@@ -1,21 +1,41 @@
 ---
 title: Privacy policy
-description: Tonekeeper's privacy policy. It collects nothing, has no ads and no accounts, and everything stays on your phone.
+description: Tonekeeper's privacy policy. No ads, no accounts, no tracking. Usage stats only if you say yes, and bug reports only when you send one.
 ---
 
 # Tonekeeper privacy policy
 
-*Effective December 11, 2026.*
+*Effective December 12, 2026.*
 
-The short version: **Tonekeeper collects nothing.** No accounts, no ads, no tracking, no analytics. Your settings and presets stay on your phone.
+The short version: **Tonekeeper has no ads, no accounts and no tracking.** Your settings and presets stay on your phone. If you say yes, it sends anonymous usage stats once a day so I can see which features people use. If you say no, it sends nothing.
 
 ## What Tonekeeper does not do
 
-- It doesn't collect, store or send any personal data.
 - It doesn't show ads, now or ever, in the free version or in Pro.
-- It doesn't use analytics, crash reporting or tracking services.
+- It doesn't use third-party analytics, ad or tracking services.
 - It doesn't need an account or a sign-in.
+- It doesn't collect your name, email, location, contacts, the songs or apps you play, or anything you type into it (preset names included).
 - It doesn't record you. It never uses the microphone.
+
+## Usage stats (only if you say yes)
+
+Tonekeeper asks once, the second time you open it. Nothing is counted or sent until you tap **Share stats**. If you tap **Not now**, it asks again a few opens later. You can turn it off any time in **More > Usage stats**, which also deletes the random ID and everything counted on your phone. **See exactly what's sent** shows you the exact data before it goes anywhere.
+
+If you turn it on, Tonekeeper sends this at most once a day to Mortarworks' own server (reports.mortarworks.dev, over HTTPS, no third parties):
+
+- a random install ID made when you opt in, not tied to any account
+- the app version, and whether it's the Google Play build
+- your phone's maker and model, and the Android version
+- whether you're on free, the trial, Pro, or the trial ended
+- what you're listening through (speaker, headphones, Bluetooth...), the engine mode (all apps or per app) and the theme
+- which audio effects your phone supports (yes or no for each)
+- how many hours since the last send, and how many times each feature was used, counted by fixed feature names: tabs opened, the built-in presets by name, your own presets (just "my preset", never their names), presets saved, AutoEq imports, Smart EQ, Measure, themes picked, the Pro button and trial starts, and bug reports sent
+
+Like any web request, your IP address reaches the server. It's used to stop abuse (rate limiting) and isn't stored with the stats.
+
+## Bug reports (only when you send one)
+
+If you send a bug report from the app, it goes to the same server with what you typed and the details shown on screen before you send it: your phone, Android version, app version, which audio effects your phone supports, recent errors, and your current sound settings. Nothing is sent unless you tap Send.
 
 ## Permissions, and why each one is there
 
@@ -26,7 +46,7 @@ The short version: **Tonekeeper collects nothing.** No accounts, no ads, no trac
 | **Notifications** | To show the "Tonekeeper is on" notification with its Turn off and Next preset buttons. Android needs that notification for an app that keeps working in the background. |
 | **Run in the background / start at boot** | So your sound stays the way you set it after you leave the app or restart the phone. |
 | **Notification access** (optional, you turn it on yourself) | Only to read the title and artist of the song playing, so your favorite songs can have their own sound. Tonekeeper doesn't read your other notifications, and the song info never leaves your phone. |
-| **Internet** | Used only by Google Play to buy and check Tonekeeper Pro. Tonekeeper itself sends nothing. |
+| **Internet** | For Google Play to buy and check Tonekeeper Pro, and to send usage stats (only if you said yes) and bug reports (only when you tap Send). |
 
 ## Buying Pro
 
@@ -38,11 +58,11 @@ Everything you make in Tonekeeper (settings, presets, per-song and per-device ch
 
 ## Children
 
-Tonekeeper is not aimed at children and collects no data from anyone, children included.
+Tonekeeper is not aimed at children and doesn't knowingly collect personal data from anyone, children included.
 
 ## Changes
 
-If this policy ever changes, the new version will be posted on this page with a new date. The rule stays the same: no ads, no tracking.
+If this policy ever changes, the new version will be posted on this page with a new date. The rule stays the same: no ads, no tracking, and stats only if you say yes.
 
 ## Contact
 
