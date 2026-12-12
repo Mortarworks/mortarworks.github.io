@@ -48,7 +48,7 @@ description: Mortarworks is where everything generalwrex makes lives: apps like 
     <p>Phone apps that do their one thing really well. No ads, no accounts, nothing collected.</p>
     <span class="more">1 app, more coming &rarr;</span>
   </a>
-  <a class="area" href="/projects.html#game-addons">
+  <a class="area" href="/projects.html#wow-addons">
     <span class="icons"><img src="/assets/home/scrollkeeper-128.png" alt=""><img src="/assets/home/gearsync-128.png" alt=""></span>
     <h3>WoW addons</h3>
     <p>Addons for World of Warcraft Forever that I use every day, free on CurseForge.</p>
