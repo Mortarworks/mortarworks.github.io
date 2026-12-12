@@ -31,11 +31,11 @@ If you turn it on, Tonekeeper sends this at most once a day to Mortarworks' own 
 - which audio effects your phone supports (yes or no for each)
 - how many hours since the last send, and how many times each feature was used, counted by fixed feature names: tabs opened, the built-in presets by name, your own presets (just "my preset", never their names), presets saved, AutoEq imports, Smart EQ, Measure, themes picked, the Pro button and trial starts, and bug reports sent
 
-Like any web request, your IP address reaches the server. It's used to stop abuse (rate limiting) and isn't stored with the stats.
+Like any web request, your IP address reaches the server. It isn't stored with the stats. It's only held in memory for up to an hour to stop abuse (rate limiting), then dropped. The server sits behind Cloudflare, which sees the IP address as the network in between, under [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
 
 ## Bug reports (only when you send one)
 
-If you send a bug report from the app, it goes to the same server with what you typed and the details shown on screen before you send it: your phone, Android version, app version, which audio effects your phone supports, recent errors, and your current sound settings. Nothing is sent unless you tap Send.
+If you send a bug report from the app, it goes to the same server with what you typed and the details shown on screen before you send it: your phone, Android version, app version, which audio effects your phone supports, recent errors, and your current sound settings. Nothing is sent unless you tap Send. To stop abuse, a bug report keeps the sender's IP address with it, and the IP is deleted along with the report.
 
 ## Permissions, and why each one is there
 

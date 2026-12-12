@@ -49,9 +49,9 @@ document.addEventListener("click", function (e) {
 <li>which audio effects your phone supports (yes or no for each)</li>
 <li>how many hours since the last send, and how many times each feature was used, counted by fixed feature names: tabs opened, the built-in presets by name, your own presets (just &quot;my preset&quot;, never their names), presets saved, AutoEq imports, Smart EQ, Measure, themes picked, the Pro button and trial starts, and bug reports sent</li>
 </ul>
-<p>Like any web request, your IP address reaches the server. It&#39;s used to stop abuse (rate limiting) and isn&#39;t stored with the stats.</p>
+<p>Like any web request, your IP address reaches the server. It isn&#39;t stored with the stats. It&#39;s only held in memory for up to an hour to stop abuse (rate limiting), then dropped. The server sits behind Cloudflare, which sees the IP address as the network in between, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare&#39;s privacy policy</a>.</p>
 <h2 id="bug-reports-only-when-you-send-one">Bug reports (only when you send one)</h2>
-<p>If you send a bug report from the app, it goes to the same server with what you typed and the details shown on screen before you send it: your phone, Android version, app version, which audio effects your phone supports, recent errors, and your current sound settings. Nothing is sent unless you tap Send.</p>
+<p>If you send a bug report from the app, it goes to the same server with what you typed and the details shown on screen before you send it: your phone, Android version, app version, which audio effects your phone supports, recent errors, and your current sound settings. Nothing is sent unless you tap Send. To stop abuse, a bug report keeps the sender&#39;s IP address with it, and the IP is deleted along with the report.</p>
 <h2 id="permissions-and-why-each-one-is-there">Permissions, and why each one is there</h2>
 <table>
 <thead>
