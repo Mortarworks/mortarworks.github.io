@@ -137,6 +137,20 @@ ${page.body}${pager}
 <footer>Made by generalwrex (Natop in game) at Mortarworks. Come hang out on <a href="https://discord.gg/FcyJtQF74K">Discord</a>.${bug}</footer>
 </main>
 </div>
+<div id="zoom" hidden><img alt=""></div>
+<script>
+(() => {
+  const box = document.getElementById("zoom"), big = box.firstElementChild;
+  const pics = document.querySelectorAll(".phones img, .tk-row > img, .shots img, .tk-banner");
+  pics.forEach(img => {
+    img.classList.add("zoomable");
+    img.addEventListener("click", e => { e.preventDefault(); big.src = img.dataset.full || img.src; big.alt = img.alt; box.hidden = false; requestAnimationFrame(() => box.classList.add("on")); });
+  });
+  const close = () => { box.classList.remove("on"); setTimeout(() => { box.hidden = true; }, 180); };
+  box.addEventListener("click", close);
+  addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) close(); });
+})();
+</script>
 </body>
 </html>
 `;

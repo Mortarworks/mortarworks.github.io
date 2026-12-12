@@ -7,7 +7,7 @@
 <meta name="description" content="Tonekeeper, an audiophile equalizer for Android. 30-band EQ over the live spectrum, Smart EQ, multiband compressor, VU meters, per-song and per-device sound. No ads, ever.">
 <link rel="canonical" href="https://mortarworks.dev/tonekeeper/">
 <link rel="icon" href="/assets/tonekeeper-64.png">
-<link rel="stylesheet" href="/assets/style.css?v=03e81e46">
+<link rel="stylesheet" href="/assets/style.css?v=ddeb87ba">
 <script data-goatcounter="https://mortarworks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 document.addEventListener("click", function (e) {
@@ -41,16 +41,16 @@ document.addEventListener("click", function (e) {
 <img class="tk-banner" src="/assets/tonekeeper/banner.jpg" alt="Tonekeeper: the equalizer over a live spectrum">
 
 <div class="phones">
-  <figure><img src="/assets/tonekeeper/home.jpg" alt="Tonekeeper Home page"><figcaption>Home</figcaption></figure>
-  <figure><img src="/assets/tonekeeper/eq.jpg" alt="30-band equalizer and Smart EQ"><figcaption>EQ</figcaption></figure>
-  <figure><img src="/assets/tonekeeper/dynamics.jpg" alt="Multiband compressor"><figcaption>Dynamics</figcaption></figure>
-  <figure><img src="/assets/tonekeeper/effects.jpg" alt="Bass boost, virtualizer, loudness, stereo and room"><figcaption>Effects</figcaption></figure>
-  <figure><img src="/assets/tonekeeper/meters.jpg" alt="Spectrum, level and VU meters"><figcaption>Meters</figcaption></figure>
+  <figure><img src="/assets/tonekeeper/home.jpg" data-full="/assets/tonekeeper/home-full.jpg" alt="Tonekeeper Home page"><figcaption>Home</figcaption></figure>
+  <figure><img src="/assets/tonekeeper/eq.jpg" data-full="/assets/tonekeeper/eq-full.jpg" alt="30-band equalizer and Smart EQ"><figcaption>EQ</figcaption></figure>
+  <figure><img src="/assets/tonekeeper/dynamics.jpg" data-full="/assets/tonekeeper/dynamics-full.jpg" alt="Multiband compressor"><figcaption>Dynamics</figcaption></figure>
+  <figure><img src="/assets/tonekeeper/effects.jpg" data-full="/assets/tonekeeper/effects-full.jpg" alt="Bass boost, virtualizer, loudness, stereo and room"><figcaption>Effects</figcaption></figure>
+  <figure><img src="/assets/tonekeeper/meters.jpg" data-full="/assets/tonekeeper/meters-full.jpg" alt="Spectrum, level and VU meters"><figcaption>Meters</figcaption></figure>
 </div>
 
 <p>Tonekeeper works on everything that plays sound on your phone: Spotify, YouTube, your podcast app, games. Turn it on once and it just sits there making it sound better.</p>
 <div class="tk-row">
-  <img src="/assets/tonekeeper/eq.jpg" alt="">
+  <img src="/assets/tonekeeper/eq.jpg" data-full="/assets/tonekeeper/eq-full.jpg" alt="">
   <div>
 
 <h2 id="a-30-band-eq-you-can-see">A 30-band EQ you can see</h2>
@@ -60,7 +60,7 @@ document.addEventListener("click", function (e) {
 </div>
 
 <div class="tk-row flip">
-  <img src="/assets/tonekeeper/dynamics.jpg" alt="">
+  <img src="/assets/tonekeeper/dynamics.jpg" data-full="/assets/tonekeeper/dynamics-full.jpg" alt="">
   <div>
 
 <h2 id="loud-without-the-crackle">Loud without the crackle</h2>
@@ -70,7 +70,7 @@ document.addEventListener("click", function (e) {
 </div>
 
 <div class="tk-row">
-  <img src="/assets/tonekeeper/effects.jpg" alt="">
+  <img src="/assets/tonekeeper/effects.jpg" data-full="/assets/tonekeeper/effects-full.jpg" alt="">
   <div>
 
 <h2 id="weight-width-and-room">Weight, width and room</h2>
@@ -79,7 +79,7 @@ document.addEventListener("click", function (e) {
 </div>
 
 <div class="tk-row flip">
-  <img src="/assets/tonekeeper/meters.jpg" alt="">
+  <img src="/assets/tonekeeper/meters.jpg" data-full="/assets/tonekeeper/meters-full.jpg" alt="">
   <div>
 
 <h2 id="meters-for-days">Meters for days</h2>
@@ -110,5 +110,19 @@ document.addEventListener("click", function (e) {
 <footer>Made by generalwrex (Natop in game) at Mortarworks. Come hang out on <a href="https://discord.gg/FcyJtQF74K">Discord</a>. Found a bug or have an idea? Tell me on <a href="https://discord.gg/FcyJtQF74K">Discord</a>.</footer>
 </main>
 </div>
+<div id="zoom" hidden><img alt=""></div>
+<script>
+(() => {
+  const box = document.getElementById("zoom"), big = box.firstElementChild;
+  const pics = document.querySelectorAll(".phones img, .tk-row > img, .shots img, .tk-banner");
+  pics.forEach(img => {
+    img.classList.add("zoomable");
+    img.addEventListener("click", e => { e.preventDefault(); big.src = img.dataset.full || img.src; big.alt = img.alt; box.hidden = false; requestAnimationFrame(() => box.classList.add("on")); });
+  });
+  const close = () => { box.classList.remove("on"); setTimeout(() => { box.hidden = true; }, 180); };
+  box.addEventListener("click", close);
+  addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) close(); });
+})();
+</script>
 </body>
 </html>

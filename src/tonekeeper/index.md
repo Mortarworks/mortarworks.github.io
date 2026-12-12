@@ -18,17 +18,17 @@ description: Tonekeeper, an audiophile equalizer for Android. 30-band EQ over th
 <img class="tk-banner" src="/assets/tonekeeper/banner.jpg" alt="Tonekeeper: the equalizer over a live spectrum">
 
 <div class="phones">
-  <figure><img src="/assets/tonekeeper/home.jpg" alt="Tonekeeper Home page"><figcaption>Home</figcaption></figure>
-  <figure><img src="/assets/tonekeeper/eq.jpg" alt="30-band equalizer and Smart EQ"><figcaption>EQ</figcaption></figure>
-  <figure><img src="/assets/tonekeeper/dynamics.jpg" alt="Multiband compressor"><figcaption>Dynamics</figcaption></figure>
-  <figure><img src="/assets/tonekeeper/effects.jpg" alt="Bass boost, virtualizer, loudness, stereo and room"><figcaption>Effects</figcaption></figure>
-  <figure><img src="/assets/tonekeeper/meters.jpg" alt="Spectrum, level and VU meters"><figcaption>Meters</figcaption></figure>
+  <figure><img src="/assets/tonekeeper/home.jpg" data-full="/assets/tonekeeper/home-full.jpg" alt="Tonekeeper Home page"><figcaption>Home</figcaption></figure>
+  <figure><img src="/assets/tonekeeper/eq.jpg" data-full="/assets/tonekeeper/eq-full.jpg" alt="30-band equalizer and Smart EQ"><figcaption>EQ</figcaption></figure>
+  <figure><img src="/assets/tonekeeper/dynamics.jpg" data-full="/assets/tonekeeper/dynamics-full.jpg" alt="Multiband compressor"><figcaption>Dynamics</figcaption></figure>
+  <figure><img src="/assets/tonekeeper/effects.jpg" data-full="/assets/tonekeeper/effects-full.jpg" alt="Bass boost, virtualizer, loudness, stereo and room"><figcaption>Effects</figcaption></figure>
+  <figure><img src="/assets/tonekeeper/meters.jpg" data-full="/assets/tonekeeper/meters-full.jpg" alt="Spectrum, level and VU meters"><figcaption>Meters</figcaption></figure>
 </div>
 
 Tonekeeper works on everything that plays sound on your phone: Spotify, YouTube, your podcast app, games. Turn it on once and it just sits there making it sound better.
 
 <div class="tk-row">
-  <img src="/assets/tonekeeper/eq.jpg" alt="">
+  <img src="/assets/tonekeeper/eq.jpg" data-full="/assets/tonekeeper/eq-full.jpg" alt="">
   <div>
 
 ## A 30-band EQ you can see
@@ -41,7 +41,7 @@ The bands are drawn right over the live spectrum of whatever's playing, so you s
 </div>
 
 <div class="tk-row flip">
-  <img src="/assets/tonekeeper/dynamics.jpg" alt="">
+  <img src="/assets/tonekeeper/dynamics.jpg" data-full="/assets/tonekeeper/dynamics-full.jpg" alt="">
   <div>
 
 ## Loud without the crackle
@@ -54,7 +54,7 @@ This is how you get a phone speaker loud and still clean.
 </div>
 
 <div class="tk-row">
-  <img src="/assets/tonekeeper/effects.jpg" alt="">
+  <img src="/assets/tonekeeper/effects.jpg" data-full="/assets/tonekeeper/effects-full.jpg" alt="">
   <div>
 
 ## Weight, width and room
@@ -65,7 +65,7 @@ This is how you get a phone speaker loud and still clean.
 </div>
 
 <div class="tk-row flip">
-  <img src="/assets/tonekeeper/meters.jpg" alt="">
+  <img src="/assets/tonekeeper/meters.jpg" data-full="/assets/tonekeeper/meters-full.jpg" alt="">
   <div>
 
 ## Meters for days
