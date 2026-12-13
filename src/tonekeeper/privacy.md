@@ -61,7 +61,7 @@ To limit uploads and stop abuse, the server only ever keeps a one-way hash of yo
 | **Change audio settings** | To apply the equalizer and effects to your phone's sound. |
 | **Notifications** | To show the "Tonekeeper is on" notification with its Turn off and Next preset buttons. Android needs that notification for an app that keeps working in the background. |
 | **Run in the background / start at boot** | So your sound stays the way you set it after you leave the app or restart the phone. |
-| **Notification access** (optional, you turn it on yourself) | Only to read the title and artist of the song playing, so your favorite songs can have their own sound. Tonekeeper doesn't read your other notifications, and the song info never leaves your phone. |
+| **Notification access** (optional, you turn it on yourself) | Only to read the title and artist of the song playing, and whether it's playing or paused, so your favorite songs can have their own sound and the music controls bar can show what's playing. Tonekeeper doesn't read your other notifications, and the song info never leaves your phone. Without it, the music controls still work but show no song. |
 | **Internet** | For Google Play to buy and check Tonekeeper Pro, and to send usage stats (only if you said yes) bug reports (only when you tap Send), and Shared Presets (only when you open it). |
 
 ## Buying Pro
