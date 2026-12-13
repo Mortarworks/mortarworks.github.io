@@ -47,7 +47,7 @@ document.addEventListener("click", function (e) {
 <li>whether you&#39;re on free, the trial, Pro, or the trial ended</li>
 <li>what you&#39;re listening through (speaker, headphones, Bluetooth...), the engine mode (all apps or per app) and the theme</li>
 <li>which audio effects your phone supports (yes or no for each)</li>
-<li>how many hours since the last send, and how many times each feature was used, counted by fixed feature names: tabs opened, the built-in presets by name, your own presets (just &quot;my preset&quot;, never their names), presets saved, AutoEq imports, Smart EQ, Measure, themes picked, the Pro button and trial starts, and bug reports sent</li>
+<li>how many hours since the last send, and how many times each feature was used, counted by fixed feature names: tabs opened, Settings and Help opened, the built-in presets by name, your own presets (just &quot;my preset&quot;, never their names), presets saved, EQ tools used, AutoEq imports, Smart EQ (learn and follow), Measure my speakers, Distortion check, the Bluetooth volume tip (fixed or hidden), themes picked, the Pro button and trial starts, bug reports sent, and Shared Presets (opened, presets tried, shared, votes, reports, and the Shared Presets switch turned on or off). Counts only, never names you typed.</li>
 </ul>
 <p>Like any web request, your IP address reaches the server. It isn&#39;t stored with the stats. It&#39;s only held in memory for up to an hour to stop abuse (rate limiting), then dropped. The server sits behind Cloudflare, which sees the IP address as the network in between, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare&#39;s privacy policy</a>.</p>
 <h2 id="bug-reports-only-when-you-send-one">Bug reports (only when you send one)</h2>
@@ -60,7 +60,9 @@ document.addEventListener("click", function (e) {
 <li><strong>Trying, voting on or reporting a preset</strong> sends that action with your share ID.</li>
 </ul>
 <p>Shared presets are public to other Tonekeeper users, so don&#39;t put anything personal in the name or note. You can delete your own any time in <strong>Shared presets &gt; My shared &gt; ••• &gt; Delete</strong>. Reported presets get hidden until I check them.</p>
-<p>To limit uploads per day, the server keeps a one-way hash of your IP address, never the IP itself.</p>
+<p>The server keeps the presets you share until you delete them (or I remove them after reports). It also keeps your votes, tries and reports tied to the random share ID, so it can count them.</p>
+<p>You can turn Shared Presets off in Settings. Off hides it and nothing is sent.</p>
+<p>To limit uploads and stop abuse, the server only ever keeps a one-way hash of your IP address, never the IP itself. The IP passes through Cloudflare like any web request.</p>
 <h2 id="permissions-and-why-each-one-is-there">Permissions, and why each one is there</h2>
 <table>
 <thead>
@@ -115,7 +117,7 @@ document.addEventListener("click", function (e) {
 <h2 id="changes">Changes</h2>
 <p>If this policy ever changes, the new version will be posted on this page with a new date. The rule stays the same: no ads, no tracking, and stats only if you say yes.</p>
 <h2 id="contact">Contact</h2>
-<p>Questions? Ask on the <a href="https://discord.gg/FcyJtQF74K">Mortarworks Discord</a>, or email <a href="mailto:mortarworksdev@gmail.com">mortarworksdev@gmail.com</a>.</p>
+<p>Tonekeeper is made by Mortarworks (generalwrex). Questions? Ask on the <a href="https://discord.gg/FcyJtQF74K">Mortarworks Discord</a>, or email <a href="mailto:mortarworksdev@gmail.com">mortarworksdev@gmail.com</a>.</p>
 <div class="pager"><a href="/tonekeeper/">&larr; Overview</a></div>
 <footer>Made by generalwrex (Natop in game) at Mortarworks. Come hang out on <a href="https://discord.gg/FcyJtQF74K">Discord</a>. Found a bug or have an idea? Tell me on <a href="https://discord.gg/FcyJtQF74K">Discord</a>.</footer>
 </main>

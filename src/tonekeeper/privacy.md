@@ -29,7 +29,7 @@ If you turn it on, Tonekeeper sends this at most once a day to Mortarworks' own 
 - whether you're on free, the trial, Pro, or the trial ended
 - what you're listening through (speaker, headphones, Bluetooth...), the engine mode (all apps or per app) and the theme
 - which audio effects your phone supports (yes or no for each)
-- how many hours since the last send, and how many times each feature was used, counted by fixed feature names: tabs opened, the built-in presets by name, your own presets (just "my preset", never their names), presets saved, AutoEq imports, Smart EQ, Measure, themes picked, the Pro button and trial starts, and bug reports sent
+- how many hours since the last send, and how many times each feature was used, counted by fixed feature names: tabs opened, Settings and Help opened, the built-in presets by name, your own presets (just "my preset", never their names), presets saved, EQ tools used, AutoEq imports, Smart EQ (learn and follow), Measure my speakers, Distortion check, the Bluetooth volume tip (fixed or hidden), themes picked, the Pro button and trial starts, bug reports sent, and Shared Presets (opened, presets tried, shared, votes, reports, and the Shared Presets switch turned on or off). Counts only, never names you typed.
 
 Like any web request, your IP address reaches the server. It isn't stored with the stats. It's only held in memory for up to an hour to stop abuse (rate limiting), then dropped. The server sits behind Cloudflare, which sees the IP address as the network in between, under [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
 
@@ -47,7 +47,11 @@ Shared Presets lets you browse sound presets other people shared, and share your
 
 Shared presets are public to other Tonekeeper users, so don't put anything personal in the name or note. You can delete your own any time in **Shared presets > My shared > ••• > Delete**. Reported presets get hidden until I check them.
 
-To limit uploads per day, the server keeps a one-way hash of your IP address, never the IP itself.
+The server keeps the presets you share until you delete them (or I remove them after reports). It also keeps your votes, tries and reports tied to the random share ID, so it can count them.
+
+You can turn Shared Presets off in Settings. Off hides it and nothing is sent.
+
+To limit uploads and stop abuse, the server only ever keeps a one-way hash of your IP address, never the IP itself. The IP passes through Cloudflare like any web request.
 
 ## Permissions, and why each one is there
 
@@ -94,4 +98,4 @@ If this policy ever changes, the new version will be posted on this page with a 
 
 ## Contact
 
-Questions? Ask on the [Mortarworks Discord](https://discord.gg/FcyJtQF74K), or email [mortarworksdev@gmail.com](mailto:mortarworksdev@gmail.com).
+Tonekeeper is made by Mortarworks (generalwrex). Questions? Ask on the [Mortarworks Discord](https://discord.gg/FcyJtQF74K), or email [mortarworksdev@gmail.com](mailto:mortarworksdev@gmail.com).
