@@ -5,7 +5,7 @@ description: Tonekeeper's privacy policy. No ads, no accounts, no tracking. Usag
 
 # Tonekeeper privacy policy
 
-*Effective December 12, 2026.*
+*Effective December 13, 2026.*
 
 The short version: **Tonekeeper has no ads, no accounts and no tracking.** Your settings and presets stay on your phone. If you say yes, it sends anonymous usage stats once a day so I can see which features people use. If you say no, it sends nothing.
 
@@ -56,6 +56,19 @@ Tonekeeper Pro is bought through Google Play. Google handles the payment under [
 
 Everything you make in Tonekeeper (settings, presets, per-song and per-device choices) is stored only on your phone. Backup copies your presets to your clipboard, so you decide where they go. Uninstalling Tonekeeper deletes all of it.
 
+<h2 id="delete-data">Delete your data</h2>
+
+The only Tonekeeper data that ever reaches my server is:
+
+1. **Usage stats**, only if you said yes. They're tied to a random install ID, not to you.
+2. **Bug reports** you chose to send: your text, device details, and the IP address kept with the report.
+
+**To stop and delete stats on your phone:** in the app, go to More > Usage stats and turn it off. That deletes the random ID and the counts on your phone.
+
+**To delete what's already on the server:** email [mortarworksdev@gmail.com](mailto:mortarworksdev@gmail.com) with your install ID (shown under More > Usage stats > See exactly what's sent) or the date of your bug report. It gets deleted within 30 days.
+
+**Uninstalling Tonekeeper** deletes everything on your phone.
+
 ## Children
 
 Tonekeeper is not aimed at children and doesn't knowingly collect personal data from anyone, children included.
@@ -66,4 +79,4 @@ If this policy ever changes, the new version will be posted on this page with a 
 
 ## Contact
 
-Questions? Ask on the [Mortarworks Discord](https://discord.gg/FcyJtQF74K), or use the developer email on Tonekeeper's Google Play page.
+Questions? Ask on the [Mortarworks Discord](https://discord.gg/FcyJtQF74K), or email [mortarworksdev@gmail.com](mailto:mortarworksdev@gmail.com).
