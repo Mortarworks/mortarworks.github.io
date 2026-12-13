@@ -35,7 +35,7 @@ document.addEventListener("click", function (e) {
 <li>It doesn&#39;t use third-party analytics, ad or tracking services.</li>
 <li>It doesn&#39;t need an account or a sign-in.</li>
 <li>It doesn&#39;t collect your name, email, location, contacts, the songs or apps you play, or anything you type into it (preset names included), unless you choose to share a preset.</li>
-<li>It doesn&#39;t record you. It never uses the microphone.</li>
+<li>It doesn&#39;t record you. It only listens through the microphone when you run <strong>Measure my speakers</strong> or <strong>Distortion check</strong> (Pro tools), only after you tap Start, and only while the test plays. The sound is analyzed on your phone and never saved or sent. Only the result stays on your phone.</li>
 </ul>
 <h2 id="usage-stats-only-if-you-say-yes">Usage stats (only if you say yes)</h2>
 <p>Tonekeeper asks once, the second time you open it. Nothing is counted or sent until you tap <strong>Share stats</strong>. If you tap <strong>Not now</strong>, it asks again a few opens later. You can turn it off any time in <strong>More &gt; Usage stats</strong>, which also deletes the random ID and everything counted on your phone. <strong>See exactly what&#39;s sent</strong> shows you the exact data before it goes anywhere.</p>
@@ -71,7 +71,7 @@ document.addEventListener("click", function (e) {
 </thead>
 <tbody><tr>
 <td><strong>Audio level (&quot;record audio&quot;)</strong></td>
-<td>Android requires this permission for any app that shows meters of what your phone is playing. Tonekeeper uses it only to draw the spectrum, level and VU meters and to let Smart EQ hear the song&#39;s balance. It reads the audio your phone plays, never the microphone, and nothing is saved or sent anywhere. You can say no: the EQ still works, the meters just stay off.</td>
+<td>Android requires this permission for any app that shows meters of what your phone is playing. Tonekeeper uses it only to draw the spectrum, level and VU meters and to let Smart EQ hear the song&#39;s balance. For those, it reads the audio your phone plays, not the microphone. The same permission lets <strong>Measure my speakers</strong> (about 10 seconds of noise) and <strong>Distortion check</strong> (short bass tones, about 40 seconds) listen through your phone&#39;s mic, or a USB mic if one is plugged in, but only while the test runs after you tap Start. The sound is analyzed in memory and never saved or sent. Only the result is kept on your phone: the EQ curve, and for Distortion check the level where your speakers start to break up. With usage stats on, the only thing sent is a count that a test was run. You can say no: the EQ still works, but the meters, Smart EQ and the two tests stay off.</td>
 </tr>
 <tr>
 <td><strong>Change audio settings</strong></td>

@@ -15,7 +15,7 @@ The short version: **Tonekeeper has no ads, no accounts and no tracking.** Your 
 - It doesn't use third-party analytics, ad or tracking services.
 - It doesn't need an account or a sign-in.
 - It doesn't collect your name, email, location, contacts, the songs or apps you play, or anything you type into it (preset names included), unless you choose to share a preset.
-- It doesn't record you. It never uses the microphone.
+- It doesn't record you. It only listens through the microphone when you run **Measure my speakers** or **Distortion check** (Pro tools), only after you tap Start, and only while the test plays. The sound is analyzed on your phone and never saved or sent. Only the result stays on your phone.
 
 ## Usage stats (only if you say yes)
 
@@ -53,7 +53,7 @@ To limit uploads per day, the server keeps a one-way hash of your IP address, ne
 
 | Permission | Why |
 |---|---|
-| **Audio level ("record audio")** | Android requires this permission for any app that shows meters of what your phone is playing. Tonekeeper uses it only to draw the spectrum, level and VU meters and to let Smart EQ hear the song's balance. It reads the audio your phone plays, never the microphone, and nothing is saved or sent anywhere. You can say no: the EQ still works, the meters just stay off. |
+| **Audio level ("record audio")** | Android requires this permission for any app that shows meters of what your phone is playing. Tonekeeper uses it only to draw the spectrum, level and VU meters and to let Smart EQ hear the song's balance. For those, it reads the audio your phone plays, not the microphone. The same permission lets **Measure my speakers** (about 10 seconds of noise) and **Distortion check** (short bass tones, about 40 seconds) listen through your phone's mic, or a USB mic if one is plugged in, but only while the test runs after you tap Start. The sound is analyzed in memory and never saved or sent. Only the result is kept on your phone: the EQ curve, and for Distortion check the level where your speakers start to break up. With usage stats on, the only thing sent is a count that a test was run. You can say no: the EQ still works, but the meters, Smart EQ and the two tests stay off. |
 | **Change audio settings** | To apply the equalizer and effects to your phone's sound. |
 | **Notifications** | To show the "Tonekeeper is on" notification with its Turn off and Next preset buttons. Android needs that notification for an app that keeps working in the background. |
 | **Run in the background / start at boot** | So your sound stays the way you set it after you leave the app or restart the phone. |
