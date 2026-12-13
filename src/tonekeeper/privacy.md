@@ -47,7 +47,7 @@ Shared Presets lets you browse sound presets other people shared, and share your
 
 Shared presets are public to other Tonekeeper users, so don't put anything personal in the name or note. You can delete your own any time in **Shared presets > My shared > ••• > Delete**. Reported presets get hidden until I check them.
 
-The server keeps the presets you share until you delete them (or I remove them after reports). It also keeps your votes, tries and reports tied to the random share ID, so it can count them.
+The server keeps the presets you share until you delete them (or I remove them after reports). You can update a preset you shared, and the server keeps up to its last 20 versions (the sound settings and the name, note, device model and kind you typed) so you can bring an old one back. Old versions are deleted along with the preset when you delete it. It also keeps your votes, tries and reports tied to the random share ID, so it can count them.
 
 You can turn Shared Presets off in Settings. Off hides it and nothing is sent.
 
