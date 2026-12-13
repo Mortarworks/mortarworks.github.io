@@ -28,13 +28,13 @@ document.addEventListener("click", function (e) {
 <main class="content">
 <h1 id="tonekeeper-privacy-policy">Tonekeeper privacy policy</h1>
 <p><em>Effective December 13, 2026.</em></p>
-<p>The short version: <strong>Tonekeeper has no ads, no accounts and no tracking.</strong> Your settings and presets stay on your phone. If you say yes, it sends anonymous usage stats once a day so I can see which features people use. If you say no, it sends nothing.</p>
+<p>The short version: <strong>Tonekeeper has no ads, no accounts and no tracking.</strong> Your settings and presets stay on your phone. If you say yes, it sends anonymous usage stats once a day so I can see which features people use. If you say no, it sends nothing. Shared Presets is optional too: nothing goes out unless you open it.</p>
 <h2 id="what-tonekeeper-does-not-do">What Tonekeeper does not do</h2>
 <ul>
 <li>It doesn&#39;t show ads, now or ever, in the free version or in Pro.</li>
 <li>It doesn&#39;t use third-party analytics, ad or tracking services.</li>
 <li>It doesn&#39;t need an account or a sign-in.</li>
-<li>It doesn&#39;t collect your name, email, location, contacts, the songs or apps you play, or anything you type into it (preset names included).</li>
+<li>It doesn&#39;t collect your name, email, location, contacts, the songs or apps you play, or anything you type into it (preset names included), unless you choose to share a preset.</li>
 <li>It doesn&#39;t record you. It never uses the microphone.</li>
 </ul>
 <h2 id="usage-stats-only-if-you-say-yes">Usage stats (only if you say yes)</h2>
@@ -52,6 +52,15 @@ document.addEventListener("click", function (e) {
 <p>Like any web request, your IP address reaches the server. It isn&#39;t stored with the stats. It&#39;s only held in memory for up to an hour to stop abuse (rate limiting), then dropped. The server sits behind Cloudflare, which sees the IP address as the network in between, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare&#39;s privacy policy</a>.</p>
 <h2 id="bug-reports-only-when-you-send-one">Bug reports (only when you send one)</h2>
 <p>If you send a bug report from the app, it goes to the same server with what you typed and the details shown on screen before you send it: your phone, Android version, app version, which audio effects your phone supports, recent errors, and your current sound settings. Nothing is sent unless you tap Send. To stop abuse, a bug report keeps the sender&#39;s IP address with it, and the IP is deleted along with the report.</p>
+<h2 id="shared-presets-only-if-you-open-it">Shared Presets (only if you open it)</h2>
+<p>Shared Presets lets you browse sound presets other people shared, and share your own. It&#39;s optional, and nothing is sent unless you open it.</p>
+<ul>
+<li><strong>Browsing</strong> sends the filters you pick, plus a random share ID made on your phone. It&#39;s separate from the usage stats ID and not tied to you.</li>
+<li><strong>Sharing a preset</strong> sends its sound settings, plus the name, device model and note you type.</li>
+<li><strong>Trying, voting on or reporting a preset</strong> sends that action with your share ID.</li>
+</ul>
+<p>Shared presets are public to other Tonekeeper users, so don&#39;t put anything personal in the name or note. You can delete your own any time in <strong>Shared presets &gt; My shared &gt; ••• &gt; Delete</strong>. Reported presets get hidden until I check them.</p>
+<p>To limit uploads per day, the server keeps a one-way hash of your IP address, never the IP itself.</p>
 <h2 id="permissions-and-why-each-one-is-there">Permissions, and why each one is there</h2>
 <table>
 <thead>
@@ -82,7 +91,7 @@ document.addEventListener("click", function (e) {
 </tr>
 <tr>
 <td><strong>Internet</strong></td>
-<td>For Google Play to buy and check Tonekeeper Pro, and to send usage stats (only if you said yes) and bug reports (only when you tap Send).</td>
+<td>For Google Play to buy and check Tonekeeper Pro, and to send usage stats (only if you said yes) bug reports (only when you tap Send), and Shared Presets (only when you open it).</td>
 </tr>
 </tbody></table>
 <h2 id="buying-pro">Buying Pro</h2>
@@ -95,9 +104,11 @@ document.addEventListener("click", function (e) {
 <ol>
 <li><strong>Usage stats</strong>, only if you said yes. They&#39;re tied to a random install ID, not to you.</li>
 <li><strong>Bug reports</strong> you chose to send: your text, device details, and the IP address kept with the report.</li>
+<li><strong>Shared Presets</strong>, only if you used it: presets you shared, and your votes, tries and reports tied to a random share ID.</li>
 </ol>
 <p><strong>To stop and delete stats on your phone:</strong> in the app, go to More &gt; Usage stats and turn it off. That deletes the random ID and the counts on your phone.</p>
-<p><strong>To delete what&#39;s already on the server:</strong> email <a href="mailto:mortarworksdev@gmail.com">mortarworksdev@gmail.com</a> with your install ID (shown under More &gt; Usage stats &gt; See exactly what&#39;s sent) or the date of your bug report. It gets deleted within 30 days.</p>
+<p><strong>To delete a preset you shared:</strong> in the app, go to Shared presets &gt; My shared &gt; ••• &gt; Delete.</p>
+<p><strong>To delete what&#39;s already on the server:</strong> email <a href="mailto:mortarworksdev@gmail.com">mortarworksdev@gmail.com</a> with your install ID (shown under More &gt; Usage stats &gt; See exactly what&#39;s sent) or the date of your bug report. The same email covers your Shared Presets votes and share ID. It gets deleted within 30 days.</p>
 <p><strong>Uninstalling Tonekeeper</strong> deletes everything on your phone.</p>
 <h2 id="children">Children</h2>
 <p>Tonekeeper is not aimed at children and doesn&#39;t knowingly collect personal data from anyone, children included.</p>

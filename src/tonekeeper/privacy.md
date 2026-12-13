@@ -7,14 +7,14 @@ description: Tonekeeper's privacy policy. No ads, no accounts, no tracking. Usag
 
 *Effective December 13, 2026.*
 
-The short version: **Tonekeeper has no ads, no accounts and no tracking.** Your settings and presets stay on your phone. If you say yes, it sends anonymous usage stats once a day so I can see which features people use. If you say no, it sends nothing.
+The short version: **Tonekeeper has no ads, no accounts and no tracking.** Your settings and presets stay on your phone. If you say yes, it sends anonymous usage stats once a day so I can see which features people use. If you say no, it sends nothing. Shared Presets is optional too: nothing goes out unless you open it.
 
 ## What Tonekeeper does not do
 
 - It doesn't show ads, now or ever, in the free version or in Pro.
 - It doesn't use third-party analytics, ad or tracking services.
 - It doesn't need an account or a sign-in.
-- It doesn't collect your name, email, location, contacts, the songs or apps you play, or anything you type into it (preset names included).
+- It doesn't collect your name, email, location, contacts, the songs or apps you play, or anything you type into it (preset names included), unless you choose to share a preset.
 - It doesn't record you. It never uses the microphone.
 
 ## Usage stats (only if you say yes)
@@ -37,6 +37,18 @@ Like any web request, your IP address reaches the server. It isn't stored with t
 
 If you send a bug report from the app, it goes to the same server with what you typed and the details shown on screen before you send it: your phone, Android version, app version, which audio effects your phone supports, recent errors, and your current sound settings. Nothing is sent unless you tap Send. To stop abuse, a bug report keeps the sender's IP address with it, and the IP is deleted along with the report.
 
+## Shared Presets (only if you open it)
+
+Shared Presets lets you browse sound presets other people shared, and share your own. It's optional, and nothing is sent unless you open it.
+
+- **Browsing** sends the filters you pick, plus a random share ID made on your phone. It's separate from the usage stats ID and not tied to you.
+- **Sharing a preset** sends its sound settings, plus the name, device model and note you type.
+- **Trying, voting on or reporting a preset** sends that action with your share ID.
+
+Shared presets are public to other Tonekeeper users, so don't put anything personal in the name or note. You can delete your own any time in **Shared presets > My shared > ••• > Delete**. Reported presets get hidden until I check them.
+
+To limit uploads per day, the server keeps a one-way hash of your IP address, never the IP itself.
+
 ## Permissions, and why each one is there
 
 | Permission | Why |
@@ -46,7 +58,7 @@ If you send a bug report from the app, it goes to the same server with what you 
 | **Notifications** | To show the "Tonekeeper is on" notification with its Turn off and Next preset buttons. Android needs that notification for an app that keeps working in the background. |
 | **Run in the background / start at boot** | So your sound stays the way you set it after you leave the app or restart the phone. |
 | **Notification access** (optional, you turn it on yourself) | Only to read the title and artist of the song playing, so your favorite songs can have their own sound. Tonekeeper doesn't read your other notifications, and the song info never leaves your phone. |
-| **Internet** | For Google Play to buy and check Tonekeeper Pro, and to send usage stats (only if you said yes) and bug reports (only when you tap Send). |
+| **Internet** | For Google Play to buy and check Tonekeeper Pro, and to send usage stats (only if you said yes) bug reports (only when you tap Send), and Shared Presets (only when you open it). |
 
 ## Buying Pro
 
@@ -62,10 +74,13 @@ The only Tonekeeper data that ever reaches my server is:
 
 1. **Usage stats**, only if you said yes. They're tied to a random install ID, not to you.
 2. **Bug reports** you chose to send: your text, device details, and the IP address kept with the report.
+3. **Shared Presets**, only if you used it: presets you shared, and your votes, tries and reports tied to a random share ID.
 
 **To stop and delete stats on your phone:** in the app, go to More > Usage stats and turn it off. That deletes the random ID and the counts on your phone.
 
-**To delete what's already on the server:** email [mortarworksdev@gmail.com](mailto:mortarworksdev@gmail.com) with your install ID (shown under More > Usage stats > See exactly what's sent) or the date of your bug report. It gets deleted within 30 days.
+**To delete a preset you shared:** in the app, go to Shared presets > My shared > ••• > Delete.
+
+**To delete what's already on the server:** email [mortarworksdev@gmail.com](mailto:mortarworksdev@gmail.com) with your install ID (shown under More > Usage stats > See exactly what's sent) or the date of your bug report. The same email covers your Shared Presets votes and share ID. It gets deleted within 30 days.
 
 **Uninstalling Tonekeeper** deletes everything on your phone.
 
