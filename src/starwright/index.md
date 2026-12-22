@@ -18,11 +18,13 @@ It's **coming soon to Steam**, and friends are testing it right now. Want to hea
 ## What's in it
 
 - **A ship that needs you.** Pipes leak, panels short out, plugs fall off the wall. Grab your PDA, solve the repair and keep her flying.
+- **A real engine room.** Two levels of catwalks around the main drive, turbines that spin, and hatches you crawl through to reach the engines.
 - **Fly her yourself.** Take the helm, dodge asteroids, jump between sectors, dock at the station or bring her down on a planet.
 - **Raiders.** Man a turret, or pick up a gun when they come aboard.
 - **Planets to walk on.** Red deserts, ice fields, caves, and people who need a ride home.
 - **Spacewalks.** Suit up, clip on and fix the outside of the ship while it's out there.
 - **A crew with names.** Okafor, Vela, Brandt and Bobby live aboard. Talk to them, send them to fix things, sit down with them.
+- **Mods.** Write your own in Lua. They can already add jobs and landing spots, and your friends get them from the host.
 - **Jobs that pay.** Deliveries, rescues and repairs. Or skip work and just roam around.
 
 ## Screenshots
@@ -34,7 +36,8 @@ It's **coming soon to Steam**, and friends are testing it right now. Want to hea
 ![A ringed planet](/assets/starwright/ringed-planet.jpg)
 ![Fixing the dish on a spacewalk](/assets/starwright/spacewalk.jpg)
 ![The crew heads out](/assets/starwright/crew.jpg)
-![Engineering](/assets/starwright/engineering.jpg)
+![The engine room](/assets/starwright/engineering.jpg)
+![The bunks](/assets/starwright/quarters.jpg)
 ![An ice cave with crystals](/assets/starwright/ice.jpg)
 ![Repairing the wiring on the PDA](/assets/starwright/pda.jpg)
 ![The station](/assets/starwright/station.jpg)
