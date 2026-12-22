@@ -31,7 +31,7 @@ It's **coming soon to Steam**, and friends are testing it right now. Want to hea
 
 ![Landed on the red planet](/assets/starwright/landed.jpg)
 ![The bridge](/assets/starwright/bridge.jpg)
-![Shooting at raiders](/assets/starwright/raiders.jpg)
+![A ringed planet](/assets/starwright/ringed-planet.jpg)
 ![Fixing the dish on a spacewalk](/assets/starwright/spacewalk.jpg)
 ![The crew heads out](/assets/starwright/crew.jpg)
 ![Engineering](/assets/starwright/engineering.jpg)
