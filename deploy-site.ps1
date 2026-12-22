@@ -13,6 +13,7 @@ if ($LASTEXITCODE) { throw 'git archive failed' }
 foreach ($h in $Hosts) {
   ssh $h 'mkdir -p /srv/site'
   scp -q $tar "${h}:/tmp/mortarworks-site.tar"
+  scp -q (Join-Path $repo 'hosting\site\default.conf') "${h}:/srv/site/default.conf"
   scp -q (Join-Path $repo 'hosting\site\docker-compose.yml') "${h}:/srv/site/docker-compose.yml"
   if ($LASTEXITCODE) { throw "copy to $h failed" }
   # nginx keeps the old folder after the swap (bind mount), so the container restarts on every deploy
