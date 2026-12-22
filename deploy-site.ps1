@@ -16,7 +16,7 @@ foreach ($h in $Hosts) {
   scp -q (Join-Path $repo 'hosting\site\docker-compose.yml') "${h}:/srv/site/docker-compose.yml"
   if ($LASTEXITCODE) { throw "copy to $h failed" }
   # nginx keeps the old folder after the swap (bind mount), so the container restarts on every deploy
-  ssh $h 'set -e; cd /srv/site; rm -rf www.new; mkdir www.new; tar -xf /tmp/mortarworks-site.tar -C www.new --strip-components=1; rm /tmp/mortarworks-site.tar; rm -rf www; mv www.new www; docker compose up -d >/dev/null 2>&1; docker compose restart web >/dev/null 2>&1; echo $(hostname): $(find www -type f | wc -l) files'
+  ssh $h 'set -e; cd /srv/site; rm -rf www.new; mkdir www.new; tar -xf /tmp/mortarworks-site.tar -C www.new --strip-components=1; rm /tmp/mortarworks-site.tar; if [ -d dev ]; then cp -a dev www.new/dev; fi; rm -rf www; mv www.new www; docker compose up -d >/dev/null 2>&1; docker compose restart web >/dev/null 2>&1; echo $(hostname): $(find www -type f | wc -l) files'
   if ($LASTEXITCODE) { throw "site deploy on $h failed ($LASTEXITCODE)" }
 }
 Remove-Item $tar
