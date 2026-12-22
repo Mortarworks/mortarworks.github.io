@@ -10,10 +10,10 @@ Everything I make, in one place. Questions or bugs? The [Discord](https://discor
 ## Games
 
 <div class="cards">
-  <a class="card" href="/starcourier/">
-    <img class="thumb" src="/assets/starcourier/cover.jpg" alt="" loading="lazy">
-    <h3><img src="/assets/starcourier/icon-64.png" alt=""> Star Courier <span class="tag">Coming soon to Steam</span></h3>
-    <p>A space trading and courier game: six degrees of freedom, seven worlds with real gravity, cargo, contracts and pirates. In closed alpha.</p>
+  <a class="card" href="/starwright/">
+    <img class="thumb" src="/assets/starwright/cover.jpg" alt="" loading="lazy">
+    <h3><img src="/assets/starwright/icon-64.png" alt=""> Starwright <span class="tag">Coming soon to Steam</span></h3>
+    <p>A co-op game about crewing a small spaceship: fly it, fix it, fight off raiders, land on planets. Alone or with friends.</p>
     <span class="more">See the game &rarr;</span>
   </a>
 </div>

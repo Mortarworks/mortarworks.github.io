@@ -15,7 +15,7 @@ description: Mortarworks is where everything generalwrex makes lives: apps like 
     </p>
     <div class="lately">
       <span>Lately</span>
-      <a href="/starcourier/" title="Star Courier"><img src="/assets/starcourier/icon-64.png" alt="Star Courier"></a>
+      <a href="/starwright/" title="Starwright"><img src="/assets/starwright/icon-64.png" alt="Starwright"></a>
       <a href="/tonekeeper/" title="Tonekeeper"><img src="/assets/tonekeeper-64.png" alt="Tonekeeper"></a>
       <a href="/framesmith/" title="Framesmith"><img src="/assets/framesmith-64.png" alt="Framesmith"></a>
       <a href="https://www.curseforge.com/wow/addons/scrollkeeper" title="Scrollkeeper"><img src="/assets/home/scrollkeeper-128.png" alt="Scrollkeeper"></a>
@@ -26,20 +26,20 @@ description: Mortarworks is where everything generalwrex makes lives: apps like 
   <img class="mw-logo" src="/assets/mortarworks-256.png" alt="">
 </section>
 
-<a class="sc-band" href="/starcourier/">
-  <img class="sc-band-bg" src="/assets/starcourier/cover.jpg" alt="">
+<a class="sc-band" href="/starwright/">
+  <img class="sc-band-bg" src="/assets/starwright/cover.jpg" alt="">
   <div class="sc-band-text">
-    <img src="/assets/starcourier/logo.png" alt="Star Courier">
-    <p>Fly cargo between seven worlds with real gravity. Six degrees of freedom, dampeners optional, pirates included.</p>
+    <h2 class="sw-name">Starwright</h2>
+    <p>Crew a small spaceship with your friends. Fly it, fix it, fight off raiders and land on planets.</p>
     <span class="sc-badge">Coming soon to Steam</span>
   </div>
 </a>
 
 <div class="areas">
   <a class="area violet" href="/projects.html#games">
-    <span class="icons"><img src="/assets/starcourier/icon-64.png" alt=""></span>
+    <span class="icons"><img src="/assets/starwright/icon-64.png" alt=""></span>
     <h3>Games</h3>
-    <p>My own games. The first one is a space trucker with real physics.</p>
+    <p>My own games. The first one is a co-op game about keeping a small spaceship alive.</p>
     <span class="more">Coming soon to Steam &rarr;</span>
   </a>
   <a class="area teal" href="/projects.html#apps">

@@ -1,11 +1,11 @@
 {
-  "starcourier": {
-    "name": "Star Courier",
-    "icon": "/assets/starcourier/icon-64.png",
+  "starwright": {
+    "name": "Starwright",
+    "icon": "/assets/starwright/icon-64.png",
     "pages": [
       {
         "title": "Overview",
-        "url": "/starcourier/"
+        "url": "/starwright/"
       }
     ]
   },
