@@ -24,7 +24,7 @@ document.addEventListener("click", function (e) {
 <a class="brand" href="/"><img src="/assets/mortarworks-64.png" alt=""><span>Mortarworks</span></a><a class="crumb" href="/starwright/"><img src="/assets/starwright/icon-64.png" alt=""><span>Starwright</span></a>
 <span class="grow"></span><nav class="site"><a href="/projects.html">Projects</a><a class="gold" href="https://discord.gg/FcyJtQF74K">Discord</a></nav><button class="menu" aria-label="Pages" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
 </header>
-<div class="wrap"><aside class="side"><div class="side-title"><img src="/assets/starwright/icon-64.png" alt=""> Starwright</div><nav><a href="/starwright/" class="on">Overview</a></nav></aside>
+<div class="wrap"><aside class="side"><div class="side-title"><img src="/assets/starwright/icon-64.png" alt=""> Starwright</div><nav><a href="/starwright/" class="on">Overview</a><a href="/starwright/modding.html">Modding API</a></nav></aside>
 <main class="content">
 <section class="sc-hero">
   <img class="sc-cover" src="/assets/starwright/cover.jpg" alt="The Deadlight's engines glowing in front of a planet's rings">
@@ -34,39 +34,50 @@ document.addEventListener("click", function (e) {
   </div>
 </section>
 
-<p>You and your friends crew <strong>The Deadlight</strong>, a small ship that&#39;s always about to break. Somebody flies, somebody fixes, somebody shoots, and somebody forgot to water the plants. Play it in first person, on your own with a crew that helps you out, or online with friends.</p>
-<p>It&#39;s <strong>coming soon to Steam</strong>, and friends are testing it right now. Want to hear when you can play? Hop in the <a href="https://discord.gg/FcyJtQF74K">Discord</a>.</p>
-<h2 id="what-39-s-in-it">What&#39;s in it</h2>
+<p>You and your friends crew <strong>The Deadlight</strong>, a small ship that&#39;s always about to break. Somebody has to man the helm, somebody fixes, somebody shoots, and somebody&#39;s on their PDA while the engine is on fire.</p>
+<p>It&#39;s <strong>coming soon to Steam</strong>, and friends are testing it right now. If something breaks, they send me a bug report without leaving the game. Want in? Join the <a href="https://discord.gg/FcyJtQF74K">Discord</a>.</p>
+<h2 id="what-you-do">What you do</h2>
 <ul>
-<li><strong>A ship that needs you.</strong> Pipes leak, panels short out, plugs fall off the wall. Grab your PDA, solve the repair and keep her flying.</li>
-<li><strong>A real engine room.</strong> Two levels of catwalks around the main drive, turbines that spin, and hatches you crawl through to reach the engines.</li>
-<li><strong>Fly her yourself.</strong> Take the helm, dodge asteroids, jump between sectors, dock at the station or bring her down on a planet.</li>
-<li><strong>Raiders.</strong> Man a turret, or pick up a gun when they come aboard.</li>
-<li><strong>Planets to walk on.</strong> Red deserts, ice fields, caves, and people who need a ride home.</li>
-<li><strong>Spacewalks.</strong> Suit up, clip on and fix the outside of the ship while it&#39;s out there.</li>
-<li><strong>A crew with names.</strong> Okafor, Vela, Brandt and Bobby live aboard. Talk to them, send them to fix things, sit down with them.</li>
-<li><strong>Mods.</strong> Write your own in Lua. They can already add jobs and landing spots, and your friends get them from the host.</li>
-<li><strong>Jobs that pay.</strong> Deliveries, rescues and repairs. Or skip work and just roam around.</li>
+<li><strong>Keep her flying.</strong> Pipes burst, panels short out, fires start, usually all at once. Grab somebody and fix it before it gets worse. Took a hit? Suit up, weld a plate over the hole and paint her again.</li>
+<li><strong>Fight off raiders.</strong> Man the turrets, then hit the armory when they board you: carbines, shotguns, grenades, even a rocket launcher. There&#39;s a firing range next door, so practice first.</li>
+<li><strong>Take jobs, get paid.</strong> Well over a hundred of them: deliveries, rescues, salvage, repairs, and people with very strange cargo. Take several at once, or skip work and go wherever you want.</li>
+<li><strong>Explore a galaxy that doesn&#39;t run out.</strong> Land on planets nobody has mapped, or just beam down, and find out what happened to the people who were there first. Jump through the Rift and there&#39;s a whole new universe.</li>
+<li><strong>Play with friends or on your own.</strong> Your crew, Okafor, Vela, Brandt, Bobby and Novak, each have their own job. They run to fix leaks in every room, talk back and argue with each other. Send the pilot somewhere from your PDA, or message your friends on theirs.</li>
+<li><strong>Live aboard.</strong> Sleep in your bunk, raid the captain&#39;s fridge, lie down in a real med bed when you break a leg. Sit down with the crew at the mess table, and watch them get up and walk off like real people. Crawl through the vents and you come out filthy, so do your laundry.</li>
+<li><strong>Take the pilot&#39;s seat.</strong> Roll her, barrel roll her, thread her through an asteroid field, with a keyboard or a gamepad.</li>
+<li><strong>Respect the airlock.</strong> Suit up and go for a spacewalk. Open the door without a suit and you get one warning, then you&#39;re outside, freezing solid. Your friends get to watch.</li>
+<li><strong>Goof off.</strong> Take selfies, post on SpaceBook, put a song on at the station bar, play air hockey on your PDA, dress up, decorate your locker. The ship will break again soon enough.</li>
 </ul>
+<h2 id="mods">Mods</h2>
+<p>Write your own <strong>planets, jobs, items, letters and events</strong> in Lua. When you host, your friends get your mods automatically. <strong>Want to make your own? Check out the game&#39;s eight planet packs first.</strong> They&#39;re made exactly like a mod, so open one up, copy it and start changing things. The <a href="/starwright/modding.html">modding API</a> has every function and event.</p>
 <h2 id="screenshots">Screenshots</h2>
 <div class="shots">
 
-<p><a class="pic" href="/assets/starwright/landed.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/landed.jpg" alt="Landed on the red planet" loading="lazy"></a>
-<a class="pic" href="/assets/starwright/bridge.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/bridge.jpg" alt="The bridge" loading="lazy"></a>
-<a class="pic" href="/assets/starwright/ringed-planet.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/ringed-planet.jpg" alt="A ringed planet" loading="lazy"></a>
-<a class="pic" href="/assets/starwright/spacewalk.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/spacewalk.jpg" alt="Fixing the dish on a spacewalk" loading="lazy"></a>
-<a class="pic" href="/assets/starwright/crew.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/crew.jpg" alt="The crew heads out" loading="lazy"></a>
-<a class="pic" href="/assets/starwright/engineering.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/engineering.jpg" alt="The engine room" loading="lazy"></a>
-<a class="pic" href="/assets/starwright/quarters.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/quarters.jpg" alt="The bunks" loading="lazy"></a>
-<a class="pic" href="/assets/starwright/ice.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/ice.jpg" alt="An ice cave with crystals" loading="lazy"></a>
-<a class="pic" href="/assets/starwright/pda.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/pda.jpg" alt="Repairing the wiring on the PDA" loading="lazy"></a>
-<a class="pic" href="/assets/starwright/station.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/station.jpg" alt="The station" loading="lazy"></a>
-<a class="pic" href="/assets/starwright/plants.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/plants.jpg" alt="The plant bay" loading="lazy"></a>
-<a class="pic" href="/assets/starwright/flyby.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/flyby.jpg" alt="The Deadlight flying by" loading="lazy"></a></p>
+<p><a class="pic" href="/assets/starwright/landed.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/landed.jpg" alt="The Deadlight on the ground" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/crew.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/crew.jpg" alt="Heading out with the crew" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/engineering.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/engineering.jpg" alt="The engine room, on a good day" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/captain.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/captain.jpg" alt="The captain's cabin" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/armory.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/armory.jpg" alt="Pick something" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/hull-weld.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/hull-weld.jpg" alt="Patching the hull" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/raiders-airlock.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/raiders-airlock.jpg" alt="Raiders coming out of the airlock" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/raider.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/raider.jpg" alt="He's not here to talk" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/frontier-craters.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/frontier-craters.jpg" alt="A planet nobody has mapped" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/ice.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/ice.jpg" alt="What's glowing down there?" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/spacebook.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/spacebook.jpg" alt="Everybody's on SpaceBook" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/bridge.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/bridge.jpg" alt="Your seat" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/pda-apps.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/pda-apps.jpg" alt="Games on your PDA" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/wardrobe.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/wardrobe.jpg" alt="Pick an outfit" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/locker.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/locker.jpg" alt="Make the locker yours" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/ringed-planet.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/ringed-planet.jpg" alt="The view" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/finds.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/finds.jpg" alt="Somebody was here before you" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/star-map.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/star-map.jpg" alt="Where to next?" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/frontier-snow.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/frontier-snow.jpg" alt="Setting down in the snow" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/frontier-violet.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/frontier-violet.jpg" alt="A frozen world" loading="lazy"></a>
+<a class="pic" href="/assets/starwright/frontier-green.jpg" target="_blank" rel="noopener"><img src="/assets/starwright/frontier-green.jpg" alt="Green sky" loading="lazy"></a></p>
 </div>
 
-<p>Everything is from the game, and it&#39;s still changing.</p>
-<div class="pager"><span></span></div>
+<p>All of it is from the game.</p>
+<div class="pager"><span></span><a href="/starwright/modding.html">Modding API &rarr;</a></div>
 <footer>Made by generalwrex (Natop in game) at Mortarworks. Come hang out on <a href="https://discord.gg/FcyJtQF74K">Discord</a>. Found a bug or have an idea? Tell me on <a href="https://discord.gg/FcyJtQF74K">Discord</a>.</footer>
 </main>
 </div>

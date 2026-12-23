@@ -6,6 +6,10 @@
       {
         "title": "Overview",
         "url": "/starwright/"
+      },
+      {
+        "title": "Modding API",
+        "url": "/starwright/modding.html"
       }
     ]
   },

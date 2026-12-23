@@ -11,39 +11,52 @@ description: Starwright, a co-op first-person game about crewing a small spacesh
   </div>
 </section>
 
-You and your friends crew **The Deadlight**, a small ship that's always about to break. Somebody flies, somebody fixes, somebody shoots, and somebody forgot to water the plants. Play it in first person, on your own with a crew that helps you out, or online with friends.
+You and your friends crew **The Deadlight**, a small ship that's always about to break. Somebody has to man the helm, somebody fixes, somebody shoots, and somebody's on their PDA while the engine is on fire.
 
-It's **coming soon to Steam**, and friends are testing it right now. Want to hear when you can play? Hop in the [Discord](https://discord.gg/FcyJtQF74K).
+It's **coming soon to Steam**, and friends are testing it right now. If something breaks, they send me a bug report without leaving the game. Want in? Join the [Discord](https://discord.gg/FcyJtQF74K).
 
-## What's in it
+## What you do
 
-- **A ship that needs you.** Pipes leak, panels short out, plugs fall off the wall. Grab your PDA, solve the repair and keep her flying.
-- **A real engine room.** Two levels of catwalks around the main drive, turbines that spin, and hatches you crawl through to reach the engines.
-- **Fly her yourself.** Take the helm, dodge asteroids, jump between sectors, dock at the station or bring her down on a planet.
-- **Raiders.** Man a turret, or pick up a gun when they come aboard.
-- **Planets to walk on.** Red deserts, ice fields, caves, and people who need a ride home.
-- **Spacewalks.** Suit up, clip on and fix the outside of the ship while it's out there.
-- **A crew with names.** Okafor, Vela, Brandt and Bobby live aboard. Talk to them, send them to fix things, sit down with them.
-- **Mods.** Write your own in Lua. They can already add jobs and landing spots, and your friends get them from the host.
-- **Jobs that pay.** Deliveries, rescues and repairs. Or skip work and just roam around.
+- **Keep her flying.** Pipes burst, panels short out, fires start, usually all at once. Grab somebody and fix it before it gets worse. Took a hit? Suit up, weld a plate over the hole and paint her again.
+- **Fight off raiders.** Man the turrets, then hit the armory when they board you: carbines, shotguns, grenades, even a rocket launcher. There's a firing range next door, so practice first.
+- **Take jobs, get paid.** Well over a hundred of them: deliveries, rescues, salvage, repairs, and people with very strange cargo. Take several at once, or skip work and go wherever you want.
+- **Explore a galaxy that doesn't run out.** Land on planets nobody has mapped, or just beam down, and find out what happened to the people who were there first. Jump through the Rift and there's a whole new universe.
+- **Play with friends or on your own.** Your crew, Okafor, Vela, Brandt, Bobby and Novak, each have their own job. They run to fix leaks in every room, talk back and argue with each other. Send the pilot somewhere from your PDA, or message your friends on theirs.
+- **Live aboard.** Sleep in your bunk, raid the captain's fridge, lie down in a real med bed when you break a leg. Sit down with the crew at the mess table, and watch them get up and walk off like real people. Crawl through the vents and you come out filthy, so do your laundry.
+- **Take the pilot's seat.** Roll her, barrel roll her, thread her through an asteroid field, with a keyboard or a gamepad.
+- **Respect the airlock.** Suit up and go for a spacewalk. Open the door without a suit and you get one warning, then you're outside, freezing solid. Your friends get to watch.
+- **Goof off.** Take selfies, post on SpaceBook, put a song on at the station bar, play air hockey on your PDA, dress up, decorate your locker. The ship will break again soon enough.
+
+## Mods
+
+Write your own **planets, jobs, items, letters and events** in Lua. When you host, your friends get your mods automatically. **Want to make your own? Check out the game's eight planet packs first.** They're made exactly like a mod, so open one up, copy it and start changing things. The [modding API](/starwright/modding.html) has every function and event.
 
 ## Screenshots
 
 <div class="shots">
 
-![Landed on the red planet](/assets/starwright/landed.jpg)
-![The bridge](/assets/starwright/bridge.jpg)
-![A ringed planet](/assets/starwright/ringed-planet.jpg)
-![Fixing the dish on a spacewalk](/assets/starwright/spacewalk.jpg)
-![The crew heads out](/assets/starwright/crew.jpg)
-![The engine room](/assets/starwright/engineering.jpg)
-![The bunks](/assets/starwright/quarters.jpg)
-![An ice cave with crystals](/assets/starwright/ice.jpg)
-![Repairing the wiring on the PDA](/assets/starwright/pda.jpg)
-![The station](/assets/starwright/station.jpg)
-![The plant bay](/assets/starwright/plants.jpg)
-![The Deadlight flying by](/assets/starwright/flyby.jpg)
+![The Deadlight on the ground](/assets/starwright/landed.jpg)
+![Heading out with the crew](/assets/starwright/crew.jpg)
+![The engine room, on a good day](/assets/starwright/engineering.jpg)
+![The captain's cabin](/assets/starwright/captain.jpg)
+![Pick something](/assets/starwright/armory.jpg)
+![Patching the hull](/assets/starwright/hull-weld.jpg)
+![Raiders coming out of the airlock](/assets/starwright/raiders-airlock.jpg)
+![He's not here to talk](/assets/starwright/raider.jpg)
+![A planet nobody has mapped](/assets/starwright/frontier-craters.jpg)
+![What's glowing down there?](/assets/starwright/ice.jpg)
+![Everybody's on SpaceBook](/assets/starwright/spacebook.jpg)
+![Your seat](/assets/starwright/bridge.jpg)
+![Games on your PDA](/assets/starwright/pda-apps.jpg)
+![Pick an outfit](/assets/starwright/wardrobe.jpg)
+![Make the locker yours](/assets/starwright/locker.jpg)
+![The view](/assets/starwright/ringed-planet.jpg)
+![Somebody was here before you](/assets/starwright/finds.jpg)
+![Where to next?](/assets/starwright/star-map.jpg)
+![Setting down in the snow](/assets/starwright/frontier-snow.jpg)
+![A frozen world](/assets/starwright/frontier-violet.jpg)
+![Green sky](/assets/starwright/frontier-green.jpg)
 
 </div>
 
-Everything is from the game, and it's still changing.
+All of it is from the game.
