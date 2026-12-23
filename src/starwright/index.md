@@ -11,30 +11,136 @@ description: Starwright, a co-op first-person game about crewing a small spacesh
   </div>
 </section>
 
+<nav class="sw-links">
+  <a class="hot" href="https://discord.gg/FcyJtQF74K">Join the Discord</a>
+  <a href="/starwright/modding.html">Modding API</a>
+  <a href="#features">Features</a>
+  <a href="#mods">Mods</a>
+  <a href="#screenshots">Screenshots</a>
+</nav>
+
 You and your friends crew **The Deadlight**, a small ship that's always about to break. Somebody has to man the helm, somebody fixes, somebody shoots, and somebody's on their PDA while the engine is on fire.
 
 It's **coming soon to Steam**, and friends are testing it right now. If something breaks, they send me a bug report without leaving the game. Want in? Join the [Discord](https://discord.gg/FcyJtQF74K).
 
-## What you do
+<h2 id="features">What you do</h2>
 
-- **Keep her flying.** Pipes burst, panels short out, fires start, usually all at once. Grab somebody and fix it before it gets worse. Took a hit? Suit up, weld a plate over the hole and paint her again.
-- **Fight off raiders.** Man the turrets, then hit the armory when they board you: carbines, shotguns, a sniper rifle, grenades, even a rocket launcher. The crew grab their pistols and fight next to you. There's a firing range next door, so practice first.
-- **Take jobs, get paid.** Well over a hundred of them: deliveries, rescues, salvage, repairs, and people with very strange cargo. Take several at once, or skip work and go wherever you want.
-- **Explore a galaxy that doesn't run out.** Land on planets nobody has mapped, or just beam down, and find out what happened to the people who were there first. Jump through the Rift and there's a whole new universe.
-- **Play with friends or on your own.** Your crew, Okafor, Vela, Brandt, Bobby and Novak, each have their own job. They run to fix leaks in every room, talk back and argue with each other. Send the pilot somewhere from your PDA, or message your friends on theirs.
-- **Live aboard.** Sleep in your bunk, raid the captain's fridge, cook something that makes you faster or a better shot, lie down in a real med bed when you break a leg. Sit down with the crew at the mess table, and watch them get up and walk off like real people. Crawl through the vents and you come out filthy, so do your laundry.
-- **Take the pilot's seat.** Roll her, barrel roll her, thread her through an asteroid field, with a keyboard or a gamepad.
-- **Respect the airlock.** Suit up and go for a spacewalk. Open the door without a suit and you get one warning, then you're outside, freezing solid. Your friends get to watch.
-- **Goof off.** Take selfies, post on SpaceBook, put a song on at the station bar, play air hockey on your PDA, dress up, decorate your locker. The ship will break again soon enough.
+<section class="sw-row">
+  <img src="/assets/starwright/bridge.jpg" alt="The Deadlight's bridge with the crew at their stations">
+  <div>
+    <h3>Fly her</h3>
+    <p>Take the helm yourself or tell Novak where to go. Every station on the bridge does something, and somebody has to be sitting at it.</p>
+    <ul><li>Fly by hand, with a keyboard or a gamepad</li><li>Pilot, weapons, shields and security stations</li><li>Dock at stations, land on planets, thread an asteroid field</li><li>Jump to another star, or through the Rift into another universe</li></ul>
+  </div>
+</section>
 
-## Mods
+<section class="sw-row flip">
+  <img src="/assets/starwright/engineering.jpg" alt="The engine room">
+  <div>
+    <h3>Fix her</h3>
+    <p>Pipes burst, panels short out and fires start, usually all at once. Every room can break, and you fix it with your hands.</p>
+    <ul><li>Leaks, fires, blown breakers and dead engines</li><li>Power and air for every room</li><li>A machine shop to make the parts you ran out of</li><li>Weld the hull shut from the outside</li></ul>
+  </div>
+</section>
 
-Write your own **planets, jobs, items, letters and events** in Lua. When you host, your friends get your mods automatically. **Want to make your own? Check out the game's eight planet packs first.** They're made exactly like a mod, so open one up, copy it and start changing things. The [modding API](/starwright/modding.html) has every function and event.
+<section class="sw-row">
+  <img src="/assets/starwright/raiders-airlock.jpg" alt="Raiders coming out of the airlock">
+  <div>
+    <h3>Fight</h3>
+    <p>Shoot at them from the turrets. When they board you anyway, grab something from the armory. Your crew fights next to you.</p>
+    <ul><li>Turrets and shields, each with its own station</li><li>Carbine, shotgun, pistol, sniper rifle, rocket launcher and grenades</li><li>Lock the doors and make them work for it</li><li>A firing range to practice on</li></ul>
+  </div>
+</section>
 
-## Screenshots
+<section class="sw-row flip">
+  <img src="/assets/starwright/frontier-snow.jpg" alt="The Deadlight setting down in the snow">
+  <div>
+    <h3>Explore</h3>
+    <p>Planets nobody has mapped, in a galaxy that keeps going. Land the ship or beam down, and see what's there.</p>
+    <ul><li>New planets every time you jump</li><li>Ruins, wrecks and people with a story</li><li>Spacewalks around your own ship</li><li>Bring back samples, salvage and things you shouldn't touch</li></ul>
+  </div>
+</section>
+
+<section class="sw-row">
+  <img src="/assets/starwright/engines.jpg" alt="The Deadlight docked at a station">
+  <div>
+    <h3>Get paid</h3>
+    <p>Dock, walk around, talk to people and pick up work. Well over a hundred jobs, and you can take several at once.</p>
+    <ul><li>Deliveries, rescues, salvage and repairs</li><li>Shops, a clinic, a bar with a jukebox</li><li>People who remember what you did</li><li>A transporter pad to beam over with</li></ul>
+  </div>
+</section>
+
+<section class="sw-row flip">
+  <img src="/assets/starwright/kitchen.jpg" alt="The kitchen">
+  <div>
+    <h3>Live aboard</h3>
+    <p>It's a home too. Sleep, cook, work out, do your laundry, and decorate the place.</p>
+    <ul><li>Cook food that makes you faster or a better shot</li><li>Grow plants, they make your air</li><li>A gym, a medbay with real med beds, and showers</li><li>Pick your look, your clothes and what's in your locker</li></ul>
+  </div>
+</section>
+
+<section class="sw-row">
+  <img src="/assets/starwright/crew.jpg" alt="Heading out with the crew">
+  <div>
+    <h3>Your crew</h3>
+    <p>Okafor keeps the engines going, Vela patches you up, Brandt does a bit of everything, Bobby runs security and Novak flies. They do their jobs, argue, eat with you and grab a gun when it gets bad.</p>
+    <ul><li>Play alone with all five of them</li><li>Friends join and take over their jobs</li><li>Ask them to do things, or message them on your PDA</li><li>They pick their own clothes too</li></ul>
+  </div>
+</section>
+
+<section class="sw-row flip">
+  <img src="/assets/starwright/pda-apps.jpg" alt="Games and apps on the PDA">
+  <div>
+    <h3>Goof off</h3>
+    <p>The PDA has your jobs, map and messages. It also has a camera, games and SpaceBook, which is where the crew spends most of the emergency.</p>
+    <ul><li>Selfies, posts and comments</li><li>Air hockey and arcade games on your PDA</li><li>Put a song on at the station bar</li><li>Dress up, sit down, do nothing for a while</li></ul>
+  </div>
+</section>
+
+<h2>Also in there</h2>
+
+<div class="sw-cards">
+<div><b>Co-op or solo</b><p>The crew fills every empty seat, and you can turn them off if you want it harder.</p></div>
+<div><b>Host it yourself</b><p>Host from the game and send friends your code. No server to rent.</p></div>
+<div><b>Real space</b><p>No suit, no air, no second chance. You get one warning at the airlock.</p></div>
+<div><b>Injuries</b><p>Break a leg and you limp to the medbay. Lie down and let the bed fix you.</p></div>
+<div><b>Transporter</b><p>Get everybody on the pad and beam down.</p></div>
+<div><b>Ship's computer</b><p>It talks, it warns you, and it does the boring half of the work.</p></div>
+<div><b>Security cameras</b><p>Watch the ship from one desk, and see who's sticking their face in the camera.</p></div>
+<div><b>Random trouble</b><p>Asteroids, dust storms, breakdowns and visitors. No two shifts go the same.</p></div>
+<div><b>Achievements</b><p>For the good stuff and for the really dumb stuff.</p></div>
+<div><b>Gamepad and Steam Deck</b><p>Made to play on both.</p></div>
+<div><b>Lots of settings</b><p>Graphics, controls, difficulty, and how often things break.</p></div>
+<div><b>Your own save</b><p>Your ship, your credits and your mess are there when you come back.</p></div>
+</div>
+
+<h2 id="mods">Mods</h2>
+
+Write your own **planets, jobs, items, letters and events** in Lua. When you host, your friends get your mods automatically. The game's own eight planet packs are made exactly like a mod, so open one up, copy it and start changing things.
+
+<nav class="sw-links">
+  <a class="hot" href="/starwright/modding.html">Read the modding API</a>
+  <a href="/starwright/modding.html#your-first-mod">Your first mod</a>
+  <a href="/starwright/modding.html#jobs-2">Jobs</a>
+  <a href="/starwright/modding.html#planets">Planets</a>
+  <a href="/starwright/modding.html#items">Items</a>
+  <a href="/starwright/modding.html#events">Events</a>
+</nav>
+
+<h2 id="screenshots">Screenshots</h2>
+
 
 <div class="shots">
 
+![Docked, engines warm](/assets/starwright/engines.jpg)
+![Out by the rings](/assets/starwright/cruising.jpg)
+![Security sees everything](/assets/starwright/security.jpg)
+![Say hi to the camera](/assets/starwright/camera.jpg)
+![Lunch](/assets/starwright/kitchen.jpg)
+![The plant bay, also known as the air supply](/assets/starwright/plants.jpg)
+![Stand on the pad and hope](/assets/starwright/porter.jpg)
+![Leg day](/assets/starwright/gym.jpg)
+![The bridge from the pilot's seat](/assets/starwright/bridge-new.jpg)
 ![The Deadlight on the ground](/assets/starwright/landed.jpg)
 ![Heading out with the crew](/assets/starwright/crew.jpg)
 ![The engine room, on a good day](/assets/starwright/engineering.jpg)
