@@ -18,7 +18,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
 ## What you do
 
 - **Keep her flying.** Pipes burst, panels short out, fires start, usually all at once. Grab somebody and fix it before it gets worse. Took a hit? Suit up, weld a plate over the hole and paint her again.
-- **Fight off raiders.** Man the turrets, then hit the armory when they board you: carbines, shotguns, grenades, even a rocket launcher. There's a firing range next door, so practice first.
+- **Fight off raiders.** Man the turrets, then hit the armory when they board you: carbines, shotguns, a sniper rifle, grenades, even a rocket launcher. The crew grab their pistols and fight next to you. There's a firing range next door, so practice first.
 - **Take jobs, get paid.** Well over a hundred of them: deliveries, rescues, salvage, repairs, and people with very strange cargo. Take several at once, or skip work and go wherever you want.
 - **Explore a galaxy that doesn't run out.** Land on planets nobody has mapped, or just beam down, and find out what happened to the people who were there first. Jump through the Rift and there's a whole new universe.
 - **Play with friends or on your own.** Your crew, Okafor, Vela, Brandt, Bobby and Novak, each have their own job. They run to fix leaks in every room, talk back and argue with each other. Send the pilot somewhere from your PDA, or message your friends on theirs.
@@ -39,7 +39,8 @@ Write your own **planets, jobs, items, letters and events** in Lua. When you hos
 ![Heading out with the crew](/assets/starwright/crew.jpg)
 ![The engine room, on a good day](/assets/starwright/engineering.jpg)
 ![The captain's cabin](/assets/starwright/captain.jpg)
-![Pick something](/assets/starwright/armory.jpg)
+![Pick something](/assets/starwright/armory-racks.jpg)
+![Practice first](/assets/starwright/firing-range.jpg)
 ![Patching the hull](/assets/starwright/hull-weld.jpg)
 ![Raiders coming out of the airlock](/assets/starwright/raiders-airlock.jpg)
 ![He's not here to talk](/assets/starwright/raider.jpg)
