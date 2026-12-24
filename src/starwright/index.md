@@ -30,7 +30,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Fly her</h3>
     <p>Take the helm yourself or tell Novak where to go. Every station on the bridge does something, and somebody has to be sitting at it.</p>
-    <ul><li>Fly by hand, with a keyboard or a gamepad</li><li>Pilot, weapons, shields and security stations</li><li>Dock at stations, land on planets, thread an asteroid field</li><li>Jump to another star, or through the Rift into another universe</li></ul>
+    <ul><li>Fly by hand, with a keyboard or a gamepad</li><li>Pilot, weapons, shields and security stations</li><li>Dock at stations, land anywhere, shoot asteroids for ore and scrap</li><li>Jump to another star, or through the Rift into another universe</li></ul>
   </div>
 </section>
 
@@ -39,7 +39,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Fix her</h3>
     <p>Pipes burst, panels short out and fires start, usually all at once. Every room can break, and you fix it with your hands.</p>
-    <ul><li>Leaks, fires, blown breakers and dead engines</li><li>Power and air for every room</li><li>A machine shop to make the parts you ran out of</li><li>Weld the hull shut from the outside</li></ul>
+    <ul><li>Leaks, fires, blown breakers and dead engines</li><li>Power and air for every room</li><li>A machine shop to make the parts you ran out of</li><li>Weld the hull shut from the outside</li><li>Crawl through the vents, deck to deck, to the Mechanical Room</li></ul>
   </div>
 </section>
 
@@ -48,7 +48,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Fight</h3>
     <p>Shoot at them from the turrets. When they board you anyway, grab something from the armory. Your crew fights next to you.</p>
-    <ul><li>Turrets and shields, each with its own station</li><li>Carbine, shotgun, pistol, sniper rifle, rocket launcher and grenades</li><li>Lock the doors and make them work for it</li><li>A firing range to practice on</li></ul>
+    <ul><li>Turrets and shields, each with its own station</li><li>Carbine, shotgun, pistol, sniper rifle, rocket launcher and grenades</li><li>Raiders find you on the ground too</li><li>A firing range to practice on</li></ul>
   </div>
 </section>
 
@@ -57,7 +57,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Explore</h3>
     <p>Planets nobody has mapped, in a galaxy that keeps going. Land the ship or beam down, and see what's there.</p>
-    <ul><li>New planets every time you jump</li><li>Ruins, wrecks and people with a story</li><li>Spacewalks around your own ship</li><li>Bring back samples, salvage and things you shouldn't touch</li></ul>
+    <ul><li>New planets every time you jump</li><li>Ruins, wrecks and people with a story</li><li>Set down on lava, if you're quick</li><li>Heat, cold and storms that need a spacesuit</li><li>Bases built into asteroids, and a market on a moon</li><li>Spacewalks around your own ship</li><li>Bring back samples, salvage and things you shouldn't touch</li></ul>
   </div>
 </section>
 
@@ -66,7 +66,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Get paid</h3>
     <p>Dock, walk around, talk to people and pick up work. Well over a hundred jobs, and you can take several at once.</p>
-    <ul><li>Deliveries, rescues, salvage and repairs</li><li>Shops, a clinic, a bar with a jukebox</li><li>People who remember what you did</li><li>A transporter pad to beam over with</li></ul>
+    <ul><li>Deliveries, rescues, salvage and repairs</li><li>Packages that beam in don't just sit on the pad: somebody from the crew carries them to the storage table, or you do it yourself</li><li>Buy upgrades for the ship, different ones in every shop</li><li>Shops, a clinic, a bar with a jukebox</li><li>People who remember what you did</li><li>A transporter pad to beam over with</li></ul>
   </div>
 </section>
 
@@ -75,7 +75,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Live aboard</h3>
     <p>It's a home too. Sleep, cook, work out, do your laundry, and decorate the place.</p>
-    <ul><li>Cook food that makes you faster or a better shot</li><li>Grow plants, they make your air</li><li>A gym, a medbay with real med beds, and showers</li><li>Pick your look, your clothes and what's in your locker</li></ul>
+    <ul><li>Cook food that makes you faster or a better shot</li><li>Grow plants, they make your air</li><li>A gym, a medbay with real med beds, and showers</li><li>Pick your clothes, your haircut and your mustache</li></ul>
   </div>
 </section>
 
@@ -116,7 +116,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
 
 <h2 id="mods">Mods</h2>
 
-Write your own **planets, jobs, items, letters and events** in Lua. When you host, your friends get your mods automatically. The game's own eight planet packs are made exactly like a mod, so open one up, copy it and start changing things.
+Write your own **planets, jobs, items, letters and events** in Lua. Mods can tell whole stories: in the first one, raiders kidnap one of your crew, who has to break out while everyone else comes to the rescue. When you host, your friends get your mods automatically. The game's own eight planet packs are made exactly like a mod, so open one up, copy it and start changing things.
 
 <nav class="sw-links">
   <a class="hot" href="/starwright/modding.html">Read the modding API</a>
@@ -142,6 +142,8 @@ Write your own **planets, jobs, items, letters and events** in Lua. When you hos
 ![Leg day](/assets/starwright/gym.jpg)
 ![The bridge from the pilot's seat](/assets/starwright/bridge-new.jpg)
 ![The Deadlight on the ground](/assets/starwright/landed.jpg)
+![The Mechanical Room, at the end of the vents](/assets/starwright/mechanical-room.jpg)
+![This was a bad place to land](/assets/starwright/lava.jpg)
 ![Heading out with the crew](/assets/starwright/crew.jpg)
 ![The engine room, on a good day](/assets/starwright/engineering.jpg)
 ![The captain's cabin](/assets/starwright/captain.jpg)

@@ -12,8 +12,8 @@ const slug = s => s.toLowerCase().replace(/`/g, "").replace(/[^\w\- ]/g, "").tri
 const GROUPS = [
   ["Getting started", { "Your first mod": "", "mod.json": "" }],
   ["API reference", { "Your mod": "mod", "Events": "", "The game's tables": "Game, Crew, Jobs...", "Jobs": "Jobs.add", "Planets": "Planets.addPlanet",
-    "Landing sites": "Planets.addLandingSite", "Items": "Planets.addItem", "Screens": "", "Keys": "", "The ship": "Ship", "Mail": "Letters", "Red alerts": "",
-    "Pictures and sounds": "", "Settings": "", "Chat commands": "", "The logbook": "", "Data files": "" }],
+    "Landing sites": "Planets.addLandingSite", "Items": "Planets.addItem", "Screens": "", "Keys": "", "The ship": "Ship", "Mail": "Letters", "Red alerts": "", "Scenarios": "",
+    "Pictures and sounds": "", "Settings": "", "Chat commands": "", "The logbook": "", "Saving data": "", "Pages from the internet": "", "Data files": "" }],
   ["Sharing your mod", { "Playing together": "Co-op", "When something goes wrong": "Finding mistakes", "Getting ready for the Steam Workshop": "Steam Workshop", "What mods can't do": "Limits" }],
 ];
 // What each part is about, as code, on top of it.
