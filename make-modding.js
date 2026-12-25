@@ -10,7 +10,7 @@ const slug = s => s.toLowerCase().replace(/`/g, "").replace(/[^\w\- ]/g, "").tri
 
 // The page's order, and what each part is called in the list on the left.
 const GROUPS = [
-  ["Getting started", { "Your first mod": "", "mod.json": "" }],
+  ["Getting started", { "Your first mod": "", "mod.json": "", "The Lua editor": "" }],
   ["API reference", { "Your mod": "mod", "Events": "", "The game's tables": "Game, Crew, Jobs...", "Jobs": "Jobs.add", "Planets": "Planets.addPlanet",
     "Landing sites": "Planets.addLandingSite", "Items": "Planets.addItem", "Screens": "", "Keys": "", "The ship": "Ship", "Mail": "Letters", "Red alerts": "", "Scenarios": "",
     "Pictures and sounds": "", "Settings": "", "Chat commands": "", "The logbook": "", "Saving data": "", "Pages from the internet": "", "Data files": "" }],
