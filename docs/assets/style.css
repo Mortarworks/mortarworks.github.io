@@ -266,11 +266,22 @@ td img { border: none !important; vertical-align: -4px; margin-right: 4px; }
 
 /* Click a picture to see it big */
 .zoomable { cursor: zoom-in; }
-#zoom { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 3vh 3vw; background: rgba(8,8,10,.88); backdrop-filter: blur(6px); opacity: 0; transition: opacity .18s; cursor: zoom-out; }
-#zoom[hidden] { display: none; }
+#zoom { position: fixed; inset: 0; z-index: 100; background: rgba(8,8,10,.94); opacity: 0; transition: opacity .18s; }
+#zoom[hidden], #zoom [hidden] { display: none; }
 #zoom.on { opacity: 1; }
-#zoom img { max-width: 100%; max-height: 94vh; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.7); transform: scale(.96); transition: transform .18s; }
-#zoom.on img { transform: scale(1); }
+html.zoomed, html.zoomed body { overflow: hidden; }
+/* One picture per screen: a swipe always stops at the next one. */
+#zoom .strip { position: absolute; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+#zoom .strip::-webkit-scrollbar { display: none; }
+#zoom .slide { flex: 0 0 100%; height: 100%; box-sizing: border-box; padding: 58px 12px 62px; display: flex; align-items: center; justify-content: center; scroll-snap-align: center; scroll-snap-stop: always; cursor: zoom-out; }
+#zoom .slide img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.7); cursor: default; }
+#zoom button { position: absolute; z-index: 1; width: 48px; height: 48px; padding: 0; border: 1px solid #333c49; border-radius: 50%; background: rgba(20,24,30,.8); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; touch-action: manipulation; }
+#zoom button:hover { border-color: #f0982d; }
+#zoom .z-x { top: calc(6px + env(safe-area-inset-top)); right: 12px; }
+#zoom .z-go { top: 50%; margin-top: -26px; width: 52px; height: 52px; font-size: 32px; }
+#zoom .z-back { left: 14px; }
+#zoom .z-next { right: 14px; }
+#zoom .z-text { position: absolute; left: 0; right: 0; bottom: calc(18px + env(safe-area-inset-bottom)); margin: 0; padding: 0 16px; text-align: center; color: #d8dde4; font-size: 16px; white-space: pre-wrap; pointer-events: none; }
 
 /* Starwright: its name in letters, over the picture */
 .sw-name { margin: 0; padding: 0; border: none; font-size: clamp(34px, 6vw, 64px); line-height: 1; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.75); }

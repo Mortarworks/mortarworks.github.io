@@ -7,7 +7,7 @@
 <meta name="description" content="Elements, nesting, anchors, guides and properties in Framesmith.">
 <link rel="canonical" href="https://mortarworks.dev/framesmith/designing.html">
 <link rel="icon" href="/assets/framesmith-64.png">
-<link rel="stylesheet" href="/assets/style.css?v=fff63852">
+<link rel="stylesheet" href="/assets/style.css?v=573d2ee4">
 <script data-goatcounter="https://mortarworks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 document.addEventListener("click", function (e) {
@@ -200,18 +200,67 @@ document.addEventListener("click", function (e) {
 <footer>Made by generalwrex (Natop in game) at Mortarworks. Come hang out on <a href="https://discord.gg/FcyJtQF74K">Discord</a>. Found a bug or have an idea? <a href="https://github.com/Mortarworks/Framesmith/issues/new/choose">Open an issue</a>.</footer>
 </main>
 </div>
-<div id="zoom" hidden><img alt=""></div>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Pictures" hidden><div class="strip"></div><button class="z-x" aria-label="Close">&#10005;</button><button class="z-go z-back" aria-label="Previous picture">&#8249;</button><button class="z-go z-next" aria-label="Next picture">&#8250;</button><p class="z-text"></p></div>
 <script>
+// Pictures open full screen in a strip that scrolls sideways, so a finger can swipe through them (iPad, phone),
+// and arrows, keys or the buttons do the same on a PC. Pictures that belong together are in one strip.
 (() => {
-  const box = document.getElementById("zoom"), big = box.firstElementChild;
-  const pics = document.querySelectorAll(".phones img, .tk-row > img, .shots img, .tk-banner");
-  pics.forEach(img => {
+  const box = document.getElementById("zoom"), strip = box.querySelector(".strip"), text = box.querySelector(".z-text");
+  const back = box.querySelector(".z-back"), next = box.querySelector(".z-next");
+  const groups = new Map();
+  let opener = null, at = 0, count = 0;
+  document.querySelectorAll(".phones img, .tk-row > img, .sw-row > img, .shots img, .tk-banner").forEach(img => {
+    const key = img.closest(".shots, .phones") || document.body;
+    if (!groups.has(key)) groups.set(key, []);
+    const group = groups.get(key), index = group.push(img) - 1;
     img.classList.add("zoomable");
-    img.addEventListener("click", e => { e.preventDefault(); big.src = img.dataset.full || img.src; big.alt = img.alt; box.hidden = false; requestAnimationFrame(() => box.classList.add("on")); });
+    img.addEventListener("click", e => { e.preventDefault(); open(group, index, img); });
   });
-  const close = () => { box.classList.remove("on"); setTimeout(() => { box.hidden = true; }, 180); };
-  box.addEventListener("click", close);
-  addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) close(); });
+  // The picture in view and the ones beside it are loaded, the rest wait until they're close.
+  const show = index => {
+    at = index;
+    [at, at + 1, at - 1].forEach(i => { const pic = strip.children[i] && strip.children[i].firstElementChild; if (pic && !pic.src) pic.src = pic.dataset.src; });
+    text.textContent = strip.children[at].firstElementChild.alt + (count > 1 ? "  " + (at + 1) + " / " + count : "");
+    back.hidden = at === 0; next.hidden = at >= count - 1;
+  };
+  const go = (index, smooth) => {
+    if (index < 0 || index >= count) return;
+    strip.scrollTo({ left: index * strip.clientWidth, behavior: smooth ? "smooth" : "instant" });
+    show(index);
+  };
+  const open = (group, index, from) => {
+    opener = from; count = group.length;
+    strip.replaceChildren(...group.map(img => {
+      const slide = document.createElement("div"), pic = document.createElement("img");
+      slide.className = "slide"; pic.dataset.src = img.dataset.full || img.src; pic.alt = img.alt; pic.draggable = false;
+      slide.append(pic); return slide;
+    }));
+    box.hidden = false; document.documentElement.classList.add("zoomed");
+    go(index, false);
+    box.querySelector(".z-x").focus({ preventScroll: true });
+    requestAnimationFrame(() => box.classList.add("on"));
+  };
+  const close = () => {
+    box.classList.remove("on"); document.documentElement.classList.remove("zoomed");
+    setTimeout(() => { box.hidden = true; strip.replaceChildren(); }, 180);
+    // Back on the page, the last picture looked at is in view.
+    if (opener) opener.scrollIntoView({ block: "nearest" });
+  };
+  strip.addEventListener("scroll", () => {
+    if (box.hidden || !strip.clientWidth || !strip.children.length) return;
+    const index = Math.min(count - 1, Math.max(0, Math.round(strip.scrollLeft / strip.clientWidth)));
+    if (index !== at) show(index);
+  }, { passive: true });
+  // Turning the iPad changes the width: stay on the same picture.
+  let turning = 0;
+  new ResizeObserver(() => { if (!box.hidden) { const keep = turning ? turning.keep : at; if (turning) clearTimeout(turning.timer); strip.scrollTo({ left: keep * strip.clientWidth, behavior: "instant" }); turning = { keep, timer: setTimeout(() => { go(keep, false); turning = 0; }, 250) }; } }).observe(strip);
+  box.addEventListener("click", e => { if (e.target.closest(".z-back")) go(at - 1, true); else if (e.target.closest(".z-next")) go(at + 1, true); else if (e.target.tagName !== "IMG") close(); });
+  addEventListener("keydown", e => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1, true); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1, true); }
+  });
 })();
 </script>
 </body>
