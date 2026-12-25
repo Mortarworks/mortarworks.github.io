@@ -14,6 +14,7 @@ description: Starwright, a co-op first-person game about crewing a small spacesh
 <nav class="sw-links">
   <a class="hot" href="https://discord.gg/FcyJtQF74K">Join the Discord</a>
   <a href="/starwright/modding.html">Modding API</a>
+  <a href="/starwright/privacy.html">Privacy</a>
   <a href="#features">Features</a>
   <a href="#mods">Mods</a>
   <a href="#screenshots">Screenshots</a>

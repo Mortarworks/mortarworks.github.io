@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starwright privacy - Starwright - Mortarworks</title>
+<meta name="description" content="What Starwright sends to us, when, what it never sends, and how to have it deleted.">
+<link rel="canonical" href="https://mortarworks.dev/starwright/privacy.html">
+<link rel="icon" href="/assets/starwright/icon-64.png">
+<link rel="stylesheet" href="/assets/style.css?v=573d2ee4">
+<script data-goatcounter="https://mortarworks.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a, button");
+  if (!a || !window.goatcounter || !window.goatcounter.count) return;
+  var href = a.getAttribute("href") || "";
+  var where = href ? (href.charAt(0) === "#" ? location.pathname + href : href) : (a.getAttribute("aria-label") || a.textContent.trim()).slice(0, 60);
+  window.goatcounter.count({ path: "click: " + where, title: (a.textContent || "").trim().slice(0, 80) + " (on " + location.pathname + ")", event: true });
+});
+</script>
+</head>
+<body class="has-side">
+<header class="top">
+<a class="brand" href="/"><img src="/assets/mortarworks-64.png" alt=""><span>Mortarworks</span></a><a class="crumb" href="/starwright/"><img src="/assets/starwright/icon-64.png" alt=""><span>Starwright</span></a>
+<span class="grow"></span><nav class="site"><a href="/projects.html">Projects</a><a class="gold" href="https://discord.gg/FcyJtQF74K">Discord</a></nav><button class="menu" aria-label="Pages" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
+</header>
+<div class="wrap"><aside class="side"><div class="side-title"><img src="/assets/starwright/icon-64.png" alt=""> Starwright</div><nav><a href="/starwright/">Overview</a><a href="/starwright/modding.html">Modding API</a></nav></aside>
+<main class="content">
+<h1 id="starwright-privacy">Starwright privacy</h1>
+<p>Starwright sends us two kinds of things: bug reports, when you press Send, and usage stats, if you said yes to them. This page says what&#39;s in them. Last changed: December 25, 2026.</p>
+<h2 id="bug-reports">Bug reports</h2>
+<p>Starwright only sends a bug report when you press Send. Before that, the window shows you what&#39;s in it.</p>
+<p><strong>What we get</strong></p>
+<ul>
+<li>What you typed, and the kind of problem you picked.</li>
+<li>A screenshot, if you leave it switched on. Look at it first: it shows what was on your screen, and that can include other players&#39; names and chat.</li>
+<li>The game version, your operating system, graphics card, processor and memory.</li>
+<li>Where you were in the game, your job, your mods and your settings.</li>
+<li>The last 300 lines of the game&#39;s log. Before it&#39;s sent, the game takes out user names, computer names, email and internet addresses, passwords, join codes and Steam IDs. It works by rules, so something unusual could slip through.</li>
+<li>If you play on Steam: your own Steam name and Steam ID, so we can write back or say thanks. The window shows them. We never send anybody else&#39;s.</li>
+</ul>
+<p><strong>What we use it for</strong>
+Fixing the game, and writing back to you about it. We don&#39;t sell reports, and we don&#39;t use them for ads. Only the people working on Starwright can read them.</p>
+<p><strong>Where it is and how long</strong>
+On our own server in the United States, and on the computers of the people working on the game. Reports are deleted after 90 days, or earlier when we run out of room. Reports from our testers stay until we don&#39;t need them anymore.</p>
+<p>Your internet address isn&#39;t saved with a report. The server remembers it for about an hour, in memory only, so nobody can flood us.</p>
+<p><strong>Having it deleted</strong>
+Write to <a href="mailto:privacy@mortarworks.dev">privacy@mortarworks.dev</a> with the number the game showed you after sending. Without the number, tell us about when you sent it and what it said, or your Steam ID, and we&#39;ll look for it. Reports that couldn&#39;t be sent are only on your own computer; the game lets you send them later, or delete the folder <code>Saved/BugReports</code>.</p>
+<h2 id="usage-stats-and-automatic-error-reports">Usage stats and automatic error reports</h2>
+<p>The first time you start Starwright, it asks if it may send these. Nothing is gathered, saved or sent unless you say yes. The game is the same if you say no. You can change your answer at any time in Settings &gt; Network, and &quot;See what&#39;s sent&quot; shows you the messages themselves, there and before you answer.</p>
+<p><strong>What we get about each session</strong></p>
+<ul>
+<li>A random ID the game makes up when you say yes, so we can count players without knowing who they are. It isn&#39;t made from your name, your Steam account or your PC. Each session has a random number of its own too.</li>
+<li>The date (not the time), how many sessions you&#39;ve played, for how many minutes in total, and whether you were new to the game when you said yes.</li>
+<li>The game&#39;s version and build, and whether you have Windows, Linux or a Steam Deck.</li>
+<li>Your graphics card and its driver version, processor, memory and the size of the game&#39;s picture.</li>
+<li>Your graphics settings: quality, ray tracing, upscaler, render scale, V-Sync, frame rate limit, window mode and graphics API.</li>
+<li>Your average fps.</li>
+<li>How long the session was, the most players in it, how many minutes were alone, on a local network or online, and whether the game closed properly.</li>
+<li>How often you used certain parts of the game: places, jobs, crew stories, minigames, machines and repairs. It&#39;s a fixed list. Anything from a mod only counts as &quot;other&quot;, or not at all.</li>
+<li>Which first steps you&#39;ve done, such as walking, using something, taking a job, or landing.</li>
+</ul>
+<p><strong>What we get when the game crashes or notices an error</strong></p>
+<ul>
+<li>The error message and, if there is one, the list of the game&#39;s functions that were running. Before it&#39;s sent, the game takes out player names, folders, words in quotes, internet addresses and Steam IDs. It works by rules, so something unusual could slip through.</li>
+<li>How often it happened, the game&#39;s version and build, Windows, Linux or Steam Deck, graphics card and driver, processor, memory, which map you were on, and whether you had mods on (not which).</li>
+<li>The random ID isn&#39;t in it. The game sends at most three errors per session, and one report for a crash.</li>
+</ul>
+<p>If you have the tester password in the game, it&#39;s sent along so we can count testers separately. It isn&#39;t saved with the message.</p>
+<p><strong>What we never get this way</strong>
+Your name, your Steam name or Steam ID, what you or anybody else writes, your files, your PC&#39;s name, or which mods you have.</p>
+<p><strong>Your internet address</strong>
+Every message on the internet comes from an address, so our server sees it when a message arrives. It isn&#39;t saved. The server remembers it for about an hour, in memory only, so nobody can flood us.</p>
+<p><strong>What we use it for</strong>
+To see which PCs to tune the game for, which parts of it people play, where new players stop, and what to fix. We don&#39;t sell it, we don&#39;t use it for ads, and we don&#39;t give it to anybody else.</p>
+<p><strong>Where it is and how long</strong>
+On our own server in the United States. The messages about sessions are deleted after 90 days, or earlier when we run out of room. What stays are totals per day, such as &quot;120 players, 14 with this graphics card&quot;, without any ID. An error&#39;s report is deleted 90 days after the last time that error happened.</p>
+<p><strong>Stopping, and having it deleted</strong>
+Switch it off in Settings &gt; Network: nothing is sent from then on, and the game deletes your random ID and everything that was still waiting on your PC. To have what we already got deleted too, copy your ID from &quot;See what&#39;s sent&quot; <em>before</em> you switch it off, and write to <a href="mailto:privacy@mortarworks.dev">privacy@mortarworks.dev</a> with it. Without that ID we can&#39;t tell which messages are yours.</p>
+
+<footer>Made by generalwrex (Natop in game) at Mortarworks. Come hang out on <a href="https://discord.gg/FcyJtQF74K">Discord</a>. Found a bug or have an idea? Tell me on <a href="https://discord.gg/FcyJtQF74K">Discord</a>.</footer>
+</main>
+</div>
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Pictures" hidden><div class="strip"></div><button class="z-x" aria-label="Close">&#10005;</button><button class="z-go z-back" aria-label="Previous picture">&#8249;</button><button class="z-go z-next" aria-label="Next picture">&#8250;</button><p class="z-text"></p></div>
+<script>
+// Pictures open full screen in a strip that scrolls sideways, so a finger can swipe through them (iPad, phone),
+// and arrows, keys or the buttons do the same on a PC. Pictures that belong together are in one strip.
+(() => {
+  const box = document.getElementById("zoom"), strip = box.querySelector(".strip"), text = box.querySelector(".z-text");
+  const back = box.querySelector(".z-back"), next = box.querySelector(".z-next");
+  const groups = new Map();
+  let opener = null, at = 0, count = 0;
+  document.querySelectorAll(".phones img, .tk-row > img, .sw-row > img, .shots img, .tk-banner").forEach(img => {
+    const key = img.closest(".shots, .phones") || document.body;
+    if (!groups.has(key)) groups.set(key, []);
+    const group = groups.get(key), index = group.push(img) - 1;
+    img.classList.add("zoomable");
+    img.addEventListener("click", e => { e.preventDefault(); open(group, index, img); });
+  });
+  // The picture in view and the ones beside it are loaded, the rest wait until they're close.
+  const show = index => {
+    at = index;
+    [at, at + 1, at - 1].forEach(i => { const pic = strip.children[i] && strip.children[i].firstElementChild; if (pic && !pic.src) pic.src = pic.dataset.src; });
+    text.textContent = strip.children[at].firstElementChild.alt + (count > 1 ? "  " + (at + 1) + " / " + count : "");
+    back.hidden = at === 0; next.hidden = at >= count - 1;
+  };
+  const go = (index, smooth) => {
+    if (index < 0 || index >= count) return;
+    strip.scrollTo({ left: index * strip.clientWidth, behavior: smooth ? "smooth" : "instant" });
+    show(index);
+  };
+  const open = (group, index, from) => {
+    opener = from; count = group.length;
+    strip.replaceChildren(...group.map(img => {
+      const slide = document.createElement("div"), pic = document.createElement("img");
+      slide.className = "slide"; pic.dataset.src = img.dataset.full || img.src; pic.alt = img.alt; pic.draggable = false;
+      slide.append(pic); return slide;
+    }));
+    box.hidden = false; document.documentElement.classList.add("zoomed");
+    go(index, false);
+    box.querySelector(".z-x").focus({ preventScroll: true });
+    requestAnimationFrame(() => box.classList.add("on"));
+  };
+  const close = () => {
+    box.classList.remove("on"); document.documentElement.classList.remove("zoomed");
+    setTimeout(() => { box.hidden = true; strip.replaceChildren(); }, 180);
+    // Back on the page, the last picture looked at is in view.
+    if (opener) opener.scrollIntoView({ block: "nearest" });
+  };
+  strip.addEventListener("scroll", () => {
+    if (box.hidden || !strip.clientWidth || !strip.children.length) return;
+    const index = Math.min(count - 1, Math.max(0, Math.round(strip.scrollLeft / strip.clientWidth)));
+    if (index !== at) show(index);
+  }, { passive: true });
+  // Turning the iPad changes the width: stay on the same picture.
+  let turning = 0;
+  new ResizeObserver(() => { if (!box.hidden) { const keep = turning ? turning.keep : at; if (turning) clearTimeout(turning.timer); strip.scrollTo({ left: keep * strip.clientWidth, behavior: "instant" }); turning = { keep, timer: setTimeout(() => { go(keep, false); turning = 0; }, 250) }; } }).observe(strip);
+  box.addEventListener("click", e => { if (e.target.closest(".z-back")) go(at - 1, true); else if (e.target.closest(".z-next")) go(at + 1, true); else if (e.target.tagName !== "IMG") close(); });
+  addEventListener("keydown", e => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1, true); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1, true); }
+  });
+})();
+</script>
+</body>
+</html>
