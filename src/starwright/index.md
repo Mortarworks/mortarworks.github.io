@@ -30,7 +30,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Fly her</h3>
     <p>Take the helm yourself or tell Novak where to go. Every station on the bridge does something, and somebody has to be sitting at it.</p>
-    <ul><li>Fly by hand, with a keyboard or a gamepad</li><li>Pilot, weapons, shields and security stations</li><li>Dock at stations, land anywhere, shoot asteroids for ore and scrap</li><li>Jump to another star, or through the Rift into another universe</li></ul>
+    <ul><li>Fly by hand, with a keyboard or a gamepad</li><li>Pilot, weapons, shields and security stations</li><li>Sit in the captain's chair and two screens swing out to your hands, showing your ship and your crew</li><li>Dock at stations, land anywhere, shoot asteroids for ore and scrap</li><li>Jump to another star, or through the Rift into another universe</li></ul>
   </div>
 </section>
 
@@ -48,7 +48,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Fight</h3>
     <p>Shoot at them from the turrets. When they board you anyway, grab something from the armory. Your crew fights next to you.</p>
-    <ul><li>Turrets and shields, each with its own station</li><li>Carbine, shotgun, pistol, sniper rifle, rocket launcher and grenades</li><li>Raiders find you on the ground too</li><li>A firing range to practice on</li></ul>
+    <ul><li>Turrets and shields, each with its own station</li><li>Carbine, shotgun, pistol, sniper rifle, rocket launcher and grenades</li><li>Raiders come after you between jobs, with just enough warning to get to your guns</li><li>Raiders find you on the ground too</li><li>A firing range to practice on</li></ul>
   </div>
 </section>
 
@@ -57,7 +57,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Explore</h3>
     <p>Planets nobody has mapped, in a galaxy that keeps going. Land the ship or beam down, and see what's there.</p>
-    <ul><li>New planets every time you jump</li><li>Ruins, wrecks and people with a story</li><li>Set down on lava, if you're quick</li><li>Heat, cold and storms that need a spacesuit</li><li>Bases built into asteroids, and a market on a moon</li><li>Spacewalks around your own ship</li><li>Bring back samples, salvage and things you shouldn't touch</li></ul>
+    <ul><li>Drive the ship's own six-wheeled rover down the ramp with three friends or crew, and take it into caves</li><li>New planets every time you jump</li><li>Ruins, wrecks and people with a story</li><li>Set down on lava, if you're quick</li><li>Heat, cold and storms that need a spacesuit</li><li>Bases built into asteroids, and a market on a moon</li><li>Spacewalks around your own ship</li><li>Bring back samples, salvage and things you shouldn't touch</li></ul>
   </div>
 </section>
 
@@ -110,6 +110,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
 <div><b>Random trouble</b><p>Asteroids, dust storms, breakdowns and visitors. No two shifts go the same.</p></div>
 <div><b>Achievements</b><p>For the good stuff and for the really dumb stuff.</p></div>
 <div><b>Gamepad and Steam Deck</b><p>Made to play on both.</p></div>
+<div><b>Mute and block</b><p>Somebody bothering you? Block them, and you won't see what they type, even if they change their name.</p></div>
 <div><b>Lots of settings</b><p>Graphics, controls, difficulty, and how often things break.</p></div>
 <div><b>Your own save</b><p>Your ship, your credits and your mess are there when you come back.</p></div>
 </div>
@@ -141,6 +142,8 @@ Write your own **planets, jobs, items, letters and events** in Lua. Mods can tel
 ![Stand on the pad and hope](/assets/starwright/porter.jpg)
 ![Leg day](/assets/starwright/gym.jpg)
 ![The bridge from the pilot's seat](/assets/starwright/bridge-new.jpg)
+![Everybody in](/assets/starwright/rover.jpg)
+![The captain's chair](/assets/starwright/captain-screens.jpg)
 ![The Deadlight on the ground](/assets/starwright/landed.jpg)
 ![The Mechanical Room, at the end of the vents](/assets/starwright/mechanical-room.jpg)
 ![This was a bad place to land](/assets/starwright/lava.jpg)
