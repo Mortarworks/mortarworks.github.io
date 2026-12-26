@@ -5,6 +5,17 @@ const { marked } = require(require.resolve("marked", { paths: ["L:/AISANDBOX/Mor
 const GUIDE = process.argv[2] || "L:/AISANDBOX/StarwrightCopies/game-test/MODDING.md";
 let md = fs.readFileSync(GUIDE, "utf8").replace(/\r\n/g, "\n").split("\n## Coming later")[0];
 
+// Steam isn't switched on in the game yet, so nobody can upload to the Workshop or get mods from it. Until then the page
+// says so instead of what the guide says about it. Once it works: true.
+const WORKSHOP = false;
+if (!WORKSHOP) {
+  const swap = (find, text) => { if (!find.test(md)) throw new Error("the guide changed, look at the Workshop parts: " + find); md = md.replace(find, () => text); };
+  swap(/- Mods that are on the Steam Workshop come from there[\s\S]*?sent by the host's game\.\n/, "- The mods are sent by the host's game, and they're only used in that game.\n");
+  swap(/That's also where it is for mods from the Workshop and for a host's mods\./, "That's also where it is for a host's mods.");
+  swap(/When you play through Steam, your own mods have[\s\S]*?one Workshop item:/, "You can't upload mods from the game yet. This is how to lay one out so it's ready: one mod is one folder, and that\nfolder is one Workshop item.");
+  swap(/### Uploading it\n[\s\S]*?(?=\n## What mods can't do)/, "Only put in what you made yourself or are allowed to share.\n");
+}
+
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const slug = s => s.toLowerCase().replace(/`/g, "").replace(/[^\w\- ]/g, "").trim().replace(/ /g, "-");
 
@@ -13,7 +24,7 @@ const GROUPS = [
   ["Getting started", { "Your first mod": "", "mod.json": "", "The Lua editor": "" }],
   ["API reference", { "Your mod": "mod", "Events": "", "The game's tables": "Game, Crew, Jobs...", "Jobs": "Jobs.add", "Planets": "Planets.addPlanet",
     "Landing sites": "Planets.addLandingSite", "Items": "Planets.addItem", "Screens": "", "Keys": "", "The ship": "Ship", "Mail": "Letters", "Red alerts": "", "Scenarios": "",
-    "Pictures and sounds": "", "Settings": "", "Chat commands": "", "The logbook": "", "Saving data": "", "Pages from the internet": "", "Data files": "" }],
+    "Pictures and sounds": "", "Settings": "", "Chat commands": "", "Saved data": "", "Saving data": "", "Pages from the internet": "", "Data files": "" }],
   ["Sharing your mod", { "Playing together": "Co-op", "When something goes wrong": "Finding mistakes", "Getting ready for the Steam Workshop": "Steam Workshop", "What mods can't do": "Limits" }],
 ];
 // What each part is about, as code, on top of it.
@@ -25,7 +36,7 @@ const CALLS = {
   "Red alerts": ["mod:alert{ title, call, ... } -> alert", "alert:start() -> started"],
   "Pictures and sounds": ["mod:sound(file, volume)", "screen:picture(file, options) -> widget"],
   "Settings": ["mod.settings.<id> -> value"], "Chat commands": ["mod:command(name, about, fn)"],
-  "The logbook": ["mod.logbook -> table"], "Data files": ["mod:data(file) -> table"], "Dialogs": ["mod:dialog{ title, text, player, choices } -> shown"],
+  "Saved data": ["mod.savedData -> table"], "Data files": ["mod:data(file) -> table"], "Dialogs": ["mod:dialog{ title, text, player, choices } -> shown"],
 };
 
 // Colors for Lua and JSON.

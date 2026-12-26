@@ -31,7 +31,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Fly her</h3>
     <p>Take the helm yourself or tell Novak where to go. Every station on the bridge does something, and somebody has to be sitting at it.</p>
-    <ul><li>Fly by hand, with a keyboard or a gamepad</li><li>Pilot, weapons, shields and security stations</li><li>Sit in the captain's chair and two screens swing out to your hands, showing your ship and your crew</li><li>Dock at stations, land anywhere, shoot asteroids for ore and scrap</li><li>Jump to another star, or through the Rift into another universe</li></ul>
+    <ul><li>Fly by hand, with a keyboard or a gamepad</li><li>Pilot, weapons, shields and security stations, with real buttons, switches and sliders</li><li>Sit in the captain's chair and two screens swing out to your hands, showing your ship and your crew</li><li>Dock at stations, land anywhere, shoot asteroids for ore and scrap</li><li>Other ships fly past, dock and jump away, and some of them say hi</li><li>Jump to another star, or through the Rift into another universe</li></ul>
   </div>
 </section>
 
@@ -40,7 +40,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Fix her</h3>
     <p>Pipes burst, panels short out and fires start, usually all at once. Every room can break, and you fix it with your hands.</p>
-    <ul><li>Leaks, fires, blown breakers and dead engines</li><li>Power and air for every room</li><li>A machine shop to make the parts you ran out of</li><li>Weld the hull shut from the outside</li><li>Crawl through the vents, deck to deck, to the Mechanical Room</li></ul>
+    <ul><li>Leaks, fires, blown breakers and dead engines</li><li>Power and air for every room</li><li>No power? Pull the doors open by hand</li><li>A machine shop to make the parts you ran out of</li><li>Weld the hull shut from the outside</li><li>Answer a distress call and get somebody else's dead ship running again</li><li>Crawl through the vents, deck to deck, to the Mechanical Room</li></ul>
   </div>
 </section>
 
@@ -49,7 +49,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Fight</h3>
     <p>Shoot at them from the turrets. When they board you anyway, grab something from the armory. Your crew fights next to you.</p>
-    <ul><li>Turrets and shields, each with its own station</li><li>Carbine, shotgun, pistol, sniper rifle, rocket launcher and grenades</li><li>Raiders come after you between jobs, with just enough warning to get to your guns</li><li>Raiders find you on the ground too</li><li>A firing range to practice on</li></ul>
+    <ul><li>Turrets and shields, each with its own station</li><li>Carbine, shotgun, pistol, sniper rifle, rocket launcher and grenades</li><li>Raiders come after you between jobs, with just enough warning to get to your guns</li><li>Raiders find you on the ground too</li><li>Zoomed in, your aim moves with your breathing. Crouch or hold your breath</li><li>A firing range to practice on. The sign says no grenades, and there's a reason for it</li></ul>
   </div>
 </section>
 
@@ -58,7 +58,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Explore</h3>
     <p>Planets nobody has mapped, in a galaxy that keeps going. Land the ship or beam down, and see what's there.</p>
-    <ul><li>Drive the ship's own six-wheeled rover down the ramp with three friends or crew, and take it into caves</li><li>New planets every time you jump</li><li>Ruins, wrecks and people with a story</li><li>Set down on lava, if you're quick</li><li>Heat, cold and storms that need a spacesuit</li><li>Bases built into asteroids, and a market on a moon</li><li>Spacewalks around your own ship</li><li>Bring back samples, salvage and things you shouldn't touch</li></ul>
+    <ul><li>Drive the ship's own six-wheeled rover down the ramp with three friends or crew, and take it into caves</li><li>Make the rover yours: paint, lights, tires, motors and a cargo box</li><li>New planets every time you jump</li><li>Ruins, wrecks and people with a story</li><li>Set down on lava, if you're quick</li><li>Heat, cold and storms that need a spacesuit</li><li>Bases built into asteroids, and a market on a moon</li><li>Fly into the Hollow Moon and walk around its harbor. Philippa runs the place from the office above the docks. Fix her elevator and she'll want a word with you</li><li>Spacewalks around your own ship</li><li>Bring back samples, salvage and things you shouldn't touch</li></ul>
   </div>
 </section>
 
@@ -67,7 +67,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Get paid</h3>
     <p>Dock, walk around, talk to people and pick up work. Well over a hundred jobs, and you can take several at once.</p>
-    <ul><li>Deliveries, rescues, salvage and repairs</li><li>Packages that beam in don't just sit on the pad: somebody from the crew carries them to the storage table, or you do it yourself</li><li>Buy upgrades for the ship, different ones in every shop</li><li>Shops, a clinic, a bar with a jukebox</li><li>People who remember what you did</li><li>A transporter pad to beam over with</li></ul>
+    <ul><li>Deliveries, rescues, salvage and repairs</li><li>People ask you for help in person. Talk it over, ask for more money, or say no</li><li>Finish a med run and your own med cabinet is full again</li><li>Packages that beam in don't just sit on the pad: somebody from the crew carries them to the storage table, or you do it yourself</li><li>Buy upgrades for the ship, different ones in every shop</li><li>Shops, a clinic, a bar with a jukebox</li><li>People who remember what you did</li><li>A transporter pad to beam over with</li></ul>
   </div>
 </section>
 
@@ -85,7 +85,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Your crew</h3>
     <p>Okafor keeps the engines going, Vela patches you up, Brandt does a bit of everything, Bobby runs security and Novak flies. They do their jobs, argue, eat with you and grab a gun when it gets bad.</p>
-    <ul><li>Play alone with all five of them</li><li>Friends join and take over their jobs</li><li>Ask them to do things, or message them on your PDA</li><li>They pick their own clothes too</li></ul>
+    <ul><li>Play alone with all five of them</li><li>Every one of them has a story you can help with, and they get better at something when you do</li><li>Friends join and take over their jobs</li><li>Ask them to do things, or message them on your PDA</li><li>They pick their own clothes too</li></ul>
   </div>
 </section>
 
@@ -103,22 +103,25 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
 <div class="sw-cards">
 <div><b>Co-op or solo</b><p>The crew fills every empty seat, and you can turn them off if you want it harder.</p></div>
 <div><b>Host it yourself</b><p>Host from the game and send friends your code. No server to rent.</p></div>
-<div><b>Real space</b><p>No suit, no air, no second chance. You get one warning at the airlock.</p></div>
+<div><b>Real space</b><p>No suit, no air, no second chance. You get one warning at the airlock. Open the cargo door out there and it pulls you right out.</p></div>
+<div><b>Solar flares</b><p>Hide behind a planet or a big asteroid, or charge the shields. If one gets through, all the power is out for 40 seconds.</p></div>
 <div><b>Injuries</b><p>Break a leg and you limp to the medbay. Lie down and let the bed fix you.</p></div>
 <div><b>Transporter</b><p>Get everybody on the pad and beam down.</p></div>
 <div><b>Ship's computer</b><p>It talks, it warns you, and it does the boring half of the work.</p></div>
 <div><b>Security cameras</b><p>Watch the ship from one desk, and see who's sticking their face in the camera.</p></div>
 <div><b>Random trouble</b><p>Asteroids, dust storms, breakdowns and visitors. No two shifts go the same.</p></div>
 <div><b>Achievements</b><p>For the good stuff and for the really dumb stuff.</p></div>
-<div><b>Gamepad and Steam Deck</b><p>Made to play on both.</p></div>
+<div><b>Gamepad and Steam Deck</b><p>Made to play on both. On the Deck you can tap the ship's screens and the rover's controls.</p></div>
 <div><b>Mute and block</b><p>Somebody bothering you? Block them, and you won't see what they type, even if they change their name.</p></div>
 <div><b>Lots of settings</b><p>Graphics, controls, difficulty, and how often things break.</p></div>
-<div><b>Your own save</b><p>Your ship, your credits and your mess are there when you come back.</p></div>
+<div><b>Your own save</b><p>Your ship, your credits and your mess are there when you come back. It saves by itself every five minutes. Lose the ship and you're back at your last save.</p></div>
+<div><b>Co-op saves</b><p>Co-op has its own saves, and you can bring your single player ship along.</p></div>
+<div><b>Stuck?</b><p>Respawn from the pause menu. The host can also end the mission there, and everybody's back on the ship.</p></div>
 </div>
 
 <h2 id="mods">Mods</h2>
 
-Write your own **planets, jobs, items, letters and events** in Lua. Mods can tell whole stories: in the first one, raiders kidnap one of your crew, who has to break out while everyone else comes to the rescue. When you host, your friends get your mods automatically. The game's own eight planet packs are made exactly like a mod, so open one up, copy it and start changing things.
+Write your own **planets, jobs, items, letters and events** in Lua. Mods can tell whole stories: in the first one, raiders kidnap one of your crew, who has to break out while everyone else comes to the rescue. When you join a friend's game, you see its mods first and decide before anything is downloaded. The game's own eight planet packs are made exactly like a mod, so open one up, copy it and start changing things.
 
 <nav class="sw-links">
   <a class="hot" href="/starwright/modding.html">Read the modding API</a>
@@ -144,6 +147,7 @@ Write your own **planets, jobs, items, letters and events** in Lua. Mods can tel
 ![Leg day](/assets/starwright/gym.jpg)
 ![The bridge from the pilot's seat](/assets/starwright/bridge-new.jpg)
 ![Everybody in](/assets/starwright/rover.jpg)
+![Same rover, after the shop](/assets/starwright/rover-shop.jpg)
 ![The captain's chair](/assets/starwright/captain-screens.jpg)
 ![The Deadlight on the ground](/assets/starwright/landed.jpg)
 ![The Mechanical Room, at the end of the vents](/assets/starwright/mechanical-room.jpg)
