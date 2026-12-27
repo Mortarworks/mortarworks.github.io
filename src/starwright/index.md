@@ -4,7 +4,7 @@ description: Starwright, a co-op first-person game about crewing a small spacesh
 ---
 
 <section class="sc-hero">
-  <img class="sc-cover" src="/assets/starwright/cover.jpg" alt="The Deadlight's engines glowing in front of a planet's rings">
+  <img class="sc-cover" src="/assets/starwright/ship-and-planet.jpg" alt="The Deadlight flying past a planet and its rings">
   <div class="sc-over">
     <h1 class="sw-name">Starwright</h1>
     <p class="sc-badge">Coming soon to Steam</p>
@@ -27,7 +27,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
 <h2 id="features">What you do</h2>
 
 <section class="sw-row">
-  <img src="/assets/starwright/bridge.jpg" alt="The Deadlight's bridge with the crew at their stations">
+  <img src="/assets/starwright/bridge-crew.jpg" alt="The Deadlight's bridge, with a ringed planet outside">
   <div>
     <h3>Fly her</h3>
     <p>Take the helm yourself or tell Novak where to go. Every station on the bridge does something, and somebody has to be sitting at it.</p>
@@ -63,7 +63,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
 </section>
 
 <section class="sw-row">
-  <img src="/assets/starwright/engines.jpg" alt="The Deadlight docked at a station">
+  <img src="/assets/starwright/moon-market.jpg" alt="A market inside a moon">
   <div>
     <h3>Get paid</h3>
     <p>Dock, walk around, talk to people and pick up work. Well over a hundred jobs, and you can take several at once.</p>
@@ -81,7 +81,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
 </section>
 
 <section class="sw-row">
-  <img src="/assets/starwright/crew.jpg" alt="Heading out with the crew">
+  <img src="/assets/starwright/crew-and-buck.jpg" alt="The crew and Buck on the bridge">
   <div>
     <h3>Your crew</h3>
     <p>Okafor keeps the engines going, Vela patches you up, Brandt does a bit of everything, Bobby runs security and Novak flies. They do their jobs, argue, eat with you and grab a gun when it gets bad.</p>
@@ -90,6 +90,15 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
 </section>
 
 <section class="sw-row flip">
+  <img src="/assets/starwright/buck.jpg" alt="Buck, the ship's dog, on the bridge">
+  <div>
+    <h3>Buck</h3>
+    <p>Buck is the ship's dog, a yellow Lab, and he runs the place. He follows you around, fetches, steals your bed and hates showers.</p>
+    <ul><li>Pet him. You'll want to</li><li>Throw something and he brings it back</li><li>He's always fine. You can't lose him, sell him or leave him behind</li></ul>
+  </div>
+</section>
+
+<section class="sw-row">
   <img src="/assets/starwright/pda-apps.jpg" alt="Games and apps on the PDA">
   <div>
     <h3>Goof off</h3>
@@ -137,22 +146,28 @@ Write your own **planets, jobs, items, letters and events** in Lua. Mods can tel
 
 <div class="shots">
 
+![Out by the rings](/assets/starwright/ship-and-planet.jpg)
+![Buck, on his way to something important](/assets/starwright/buck-running.jpg)
+![Novak at the helm](/assets/starwright/helm.jpg)
+![Everybody's here](/assets/starwright/crew-and-buck.jpg)
+![Main street](/assets/starwright/hallway.jpg)
+![Leg day, supervised](/assets/starwright/buck-gym.jpg)
+![There's a market in this moon](/assets/starwright/moon-market.jpg)
+![Your bed. Buck's bed](/assets/starwright/buck-bed.jpg)
+![Arcade night](/assets/starwright/arcade.jpg)
+![The bridge](/assets/starwright/bridge-crew.jpg)
 ![Docked, engines warm](/assets/starwright/engines.jpg)
-![Out by the rings](/assets/starwright/cruising.jpg)
 ![Security sees everything](/assets/starwright/security.jpg)
 ![Say hi to the camera](/assets/starwright/camera.jpg)
 ![Lunch](/assets/starwright/kitchen.jpg)
 ![The plant bay, also known as the air supply](/assets/starwright/plants.jpg)
 ![Stand on the pad and hope](/assets/starwright/porter.jpg)
-![Leg day](/assets/starwright/gym.jpg)
-![The bridge from the pilot's seat](/assets/starwright/bridge-new.jpg)
 ![Everybody in](/assets/starwright/rover.jpg)
 ![Same rover, after the shop](/assets/starwright/rover-shop.jpg)
 ![The captain's chair](/assets/starwright/captain-screens.jpg)
 ![The Deadlight on the ground](/assets/starwright/landed.jpg)
 ![The Mechanical Room, at the end of the vents](/assets/starwright/mechanical-room.jpg)
 ![This was a bad place to land](/assets/starwright/lava.jpg)
-![Heading out with the crew](/assets/starwright/crew.jpg)
 ![The engine room, on a good day](/assets/starwright/engineering.jpg)
 ![The captain's cabin](/assets/starwright/captain.jpg)
 ![Pick something](/assets/starwright/armory-racks.jpg)
@@ -163,7 +178,6 @@ Write your own **planets, jobs, items, letters and events** in Lua. Mods can tel
 ![A planet nobody has mapped](/assets/starwright/frontier-craters.jpg)
 ![What's glowing down there?](/assets/starwright/ice.jpg)
 ![Everybody's on SpaceBook](/assets/starwright/spacebook.jpg)
-![Your seat](/assets/starwright/bridge.jpg)
 ![Games on your PDA](/assets/starwright/pda-apps.jpg)
 ![Pick an outfit](/assets/starwright/wardrobe.jpg)
 ![Make the locker yours](/assets/starwright/locker.jpg)
