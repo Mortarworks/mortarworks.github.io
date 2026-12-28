@@ -94,6 +94,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
   <div>
     <h3>Buck</h3>
     <p>Buck is the ship's dog, a yellow Lab, and he runs the place. He follows you around, fetches, steals your bed and hates showers.</p>
+    <p>He learned it from two real dogs, Kirra and Niels. They're on Instagram: <a href="https://www.instagram.com/kirraandnielsfurever/">Kirra and Niels Forever</a>.</p>
     <ul><li>Pet him. You'll want to</li><li>Throw something and he brings it back</li><li>He's always fine. You can't lose him, sell him or leave him behind</li></ul>
   </div>
 </section>
