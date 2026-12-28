@@ -27,7 +27,7 @@ description: Mortarworks is where everything generalwrex makes lives: apps like 
 </section>
 
 <a class="sc-band" href="/starwright/">
-  <img class="sc-band-bg" src="/assets/starwright/cover.jpg" alt="">
+  <img class="sc-band-bg" src="/assets/starwright/engines-lit.jpg" alt="">
   <div class="sc-band-text">
     <h2 class="sw-name">Starwright</h2>
     <p>Crew a small spaceship with your friends. Fly it, fix it, fight off raiders and land on planets.</p>

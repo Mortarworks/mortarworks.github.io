@@ -11,7 +11,7 @@ Everything I make, in one place. Questions or bugs? The [Discord](https://discor
 
 <div class="cards">
   <a class="card" href="/starwright/">
-    <img class="thumb" src="/assets/starwright/cover.jpg" alt="" loading="lazy">
+    <img class="thumb" src="/assets/starwright/engines-lit.jpg" alt="" loading="lazy">
     <h3><img src="/assets/starwright/icon-64.png" alt=""> Starwright <span class="tag">Coming soon to Steam</span></h3>
     <p>A co-op game about crewing a small spaceship: fly it, fix it, fight off raiders, land on planets. Alone or with friends.</p>
     <span class="more">See the game &rarr;</span>

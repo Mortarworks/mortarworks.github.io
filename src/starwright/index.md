@@ -36,7 +36,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
 </section>
 
 <section class="sw-row flip">
-  <img src="/assets/starwright/engineering.jpg" alt="The engine room">
+  <img src="/assets/starwright/engine-room.jpg" alt="The engine room">
   <div>
     <h3>Fix her</h3>
     <p>Pipes burst, panels short out and fires start, usually all at once. Every room can break, and you fix it with your hands.</p>
@@ -45,7 +45,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
 </section>
 
 <section class="sw-row">
-  <img src="/assets/starwright/raiders-airlock.jpg" alt="Raiders coming out of the airlock">
+  <img src="/assets/starwright/dogfight.jpg" alt="A raider ship blowing up behind the Deadlight">
   <div>
     <h3>Fight</h3>
     <p>Shoot at them from the turrets. When they board you anyway, grab something from the armory. Your crew fights next to you.</p>
@@ -54,7 +54,7 @@ It's **coming soon to Steam**, and friends are testing it right now. If somethin
 </section>
 
 <section class="sw-row flip">
-  <img src="/assets/starwright/frontier-snow.jpg" alt="The Deadlight setting down in the snow">
+  <img src="/assets/starwright/landing.jpg" alt="The Deadlight landing on a red planet">
   <div>
     <h3>Explore</h3>
     <p>Planets nobody has mapped, in a galaxy that keeps going. Land the ship or beam down, and see what's there.</p>
@@ -148,15 +148,19 @@ Write your own **planets, jobs, items, letters and events** in Lua. Mods can tel
 
 ![Out by the rings](/assets/starwright/ship-and-planet.jpg)
 ![Buck, on his way to something important](/assets/starwright/buck-running.jpg)
+![Engines lit](/assets/starwright/engines-lit.jpg)
 ![Novak at the helm](/assets/starwright/helm.jpg)
+![Bobby's guns](/assets/starwright/turret.jpg)
+![Late for something](/assets/starwright/bridge-run.jpg)
+![The Deadlight, side on](/assets/starwright/broadside.jpg)
 ![Everybody's here](/assets/starwright/crew-and-buck.jpg)
 ![Main street](/assets/starwright/hallway.jpg)
 ![Leg day, supervised](/assets/starwright/buck-gym.jpg)
 ![There's a market in this moon](/assets/starwright/moon-market.jpg)
-![Your bed. Buck's bed](/assets/starwright/buck-bed.jpg)
+![Your bed. Buck's bed](/assets/starwright/buck-on-bed.jpg)
 ![Arcade night](/assets/starwright/arcade.jpg)
 ![The bridge](/assets/starwright/bridge-crew.jpg)
-![Docked, engines warm](/assets/starwright/engines.jpg)
+![Coming in to dock](/assets/starwright/docking.jpg)
 ![Security sees everything](/assets/starwright/security.jpg)
 ![Say hi to the camera](/assets/starwright/camera.jpg)
 ![Lunch](/assets/starwright/kitchen.jpg)
@@ -165,10 +169,10 @@ Write your own **planets, jobs, items, letters and events** in Lua. Mods can tel
 ![Everybody in](/assets/starwright/rover.jpg)
 ![Same rover, after the shop](/assets/starwright/rover-shop.jpg)
 ![The captain's chair](/assets/starwright/captain-screens.jpg)
-![The Deadlight on the ground](/assets/starwright/landed.jpg)
+![Almost down](/assets/starwright/red-planet.jpg)
 ![The Mechanical Room, at the end of the vents](/assets/starwright/mechanical-room.jpg)
 ![This was a bad place to land](/assets/starwright/lava.jpg)
-![The engine room, on a good day](/assets/starwright/engineering.jpg)
+![The engine room, on a good day](/assets/starwright/engine-room.jpg)
 ![The captain's cabin](/assets/starwright/captain.jpg)
 ![Pick something](/assets/starwright/armory-racks.jpg)
 ![Practice first](/assets/starwright/firing-range.jpg)
